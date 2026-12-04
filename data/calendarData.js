@@ -6,6 +6,7 @@
 export const CHANNEL_INFO = {
   name: 'ImArixu',
   twitchUrl: 'https://www.twitch.tv/imarixu',
+  creatorCode: 'ARIXU',
   headline: 'CALENDARIO DE ADVIENTO',
   subheadline: '¡Descubre tu sorpresa cada día!',
   closingRibbon: '¡Que empiece la magia de la Navidad!'

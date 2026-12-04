@@ -4,7 +4,7 @@
  * modal de día, Modo Moderador (sandbox) y notificaciones Toast.
  */
 
-import { CALENDAR_DAYS } from '../data/calendarData.js';
+import { CALENDAR_DAYS, CHANNEL_INFO } from '../data/calendarData.js';
 import { store } from './store.js';
 import { createSnowAtmosphere } from './atmosphere.js';
 import {
@@ -486,6 +486,44 @@ function boot() {
         } else {
           showToast(`Día ${day} marcado como pendiente${scopeSuffix}`, { variant: 'info' });
         }
+        break;
+      }
+
+      case 'copy-creator-code': {
+        const code = CHANNEL_INFO.creatorCode || 'ARIXU';
+        const copied = await copyTextToClipboard(code);
+        if (!copied) {
+          showToast(`No se pudo copiar automáticamente. Código: ${code}`, { variant: 'warning' });
+          break;
+        }
+
+        const labelEl = actionEl.querySelector('[data-copy-label]');
+        if (labelEl) {
+          if (!actionEl.dataset.originalCopyLabel) {
+            actionEl.dataset.originalCopyLabel = labelEl.textContent || `Copiar ${code}`;
+          }
+          labelEl.textContent = '¡Copiado!';
+        }
+
+        actionEl.classList.remove('is-copied');
+        void actionEl.offsetWidth;
+        actionEl.classList.add('is-copied');
+
+        const existingTimer = copyResetTimers.get(actionEl);
+        if (existingTimer) {
+          window.clearTimeout(existingTimer);
+        }
+
+        const timerId = window.setTimeout(() => {
+          actionEl.classList.remove('is-copied');
+          if (labelEl && actionEl.dataset.originalCopyLabel) {
+            labelEl.textContent = actionEl.dataset.originalCopyLabel;
+          }
+          copyResetTimers.delete(actionEl);
+        }, 2000);
+        copyResetTimers.set(actionEl, timerId);
+
+        showToast(`Código ${code} copiado para la tienda`, { variant: 'success' });
         break;
       }
 

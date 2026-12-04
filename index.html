@@ -31,47 +31,18 @@
     <div class="winter-atmosphere" aria-hidden="true">
       <div class="sky-backdrop"></div>
 
+      <img
+        class="winter-bg-image"
+        src="./assets/bg-mama-noel-renos.jpg"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="winter-bg-scrim"></div>
+
       <div class="sky-aurora"></div>
 
       <canvas id="snow-canvas" class="snow-canvas"></canvas>
-
-      <div class="winter-hills">
-        <svg
-          class="winter-hills-svg"
-          viewBox="0 0 1440 240"
-          preserveAspectRatio="none"
-          focusable="false"
-        >
-          <defs>
-            <linearGradient id="hill-back-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1d3566" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#0b1530" stop-opacity="0.96" />
-            </linearGradient>
-            <linearGradient id="hill-mid-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#27477d" stop-opacity="0.82" />
-              <stop offset="100%" stop-color="#0a132c" stop-opacity="0.98" />
-            </linearGradient>
-            <linearGradient id="hill-front-grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.22" />
-              <stop offset="28%" stop-color="#19305e" stop-opacity="0.94" />
-              <stop offset="100%" stop-color="#081026" stop-opacity="1" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,152 C210,82 410,176 690,118 C960,62 1190,150 1440,104 L1440,240 L0,240 Z"
-            fill="url(#hill-back-grad)"
-          />
-          <path
-            d="M0,178 C290,112 520,204 820,148 C1080,100 1280,168 1440,136 L1440,240 L0,240 Z"
-            fill="url(#hill-mid-grad)"
-          />
-          <path
-            d="M0,202 C240,154 470,224 760,182 C1040,142 1260,198 1440,174 L1440,240 L0,240 Z"
-            fill="url(#hill-front-grad)"
-          />
-        </svg>
-        <div class="village-glow" aria-hidden="true"></div>
-      </div>
 
       <div class="fairy-lights">
         <svg

@@ -4,7 +4,7 @@
  * y cuadrícula artesanal de las 24 casillas (6×4 en escritorio).
  */
 
-import { CALENDAR_DAYS } from '../../data/calendarData.js';
+import { CALENDAR_DAYS, CHANNEL_INFO } from '../../data/calendarData.js';
 import { renderIllustration, renderUiIcon } from '../../data/illustrations.js';
 
 const FILTER_OPTIONS = Object.freeze([
@@ -238,6 +238,8 @@ export function renderCalendarView(state = {}, stats = {}, storeApi = null) {
           .join('')
       : `<div class="calendar-empty">No hay casillas en esta categoría.</div>`;
 
+  const creatorCode = CHANNEL_INFO.creatorCode || 'ARIXU';
+
   return `
     <section
       id="panel-calendar"
@@ -245,6 +247,47 @@ export function renderCalendarView(state = {}, stats = {}, storeApi = null) {
       role="tabpanel"
       aria-labelledby="tab-calendar"
     >
+      <aside class="creator-code-banner" aria-label="Código de creador ${escapeHtml(creatorCode)} en la tienda">
+        <div class="creator-code-garland" aria-hidden="true"></div>
+        <span class="creator-code-ornament creator-code-ornament--left" aria-hidden="true">
+          ${renderIllustration('candyCane', 'creator-code-ornament-svg')}
+        </span>
+        <span class="creator-code-ornament creator-code-ornament--right" aria-hidden="true">
+          ${renderIllustration('mistletoe', 'creator-code-ornament-svg')}
+        </span>
+
+        <div class="creator-code-content">
+          <div class="creator-code-art" aria-hidden="true">
+            ${renderIllustration('redGoldBauble', 'creator-code-bauble-svg')}
+          </div>
+
+          <div class="creator-code-copy">
+            <span class="creator-code-kicker">
+              ${renderUiIcon('sparkles', 'creator-code-kicker-icon')}
+              <span>Tienda de Fortnite · Código de Creador</span>
+            </span>
+            <p class="creator-code-headline">
+              Apoya el canal usando el código
+              <strong class="creator-code-tag">${escapeHtml(creatorCode)}</strong>
+              en la tienda
+            </p>
+            <p class="creator-code-note">
+              ¡Gracias por apoyar a ${escapeHtml(CHANNEL_INFO.name)} estas Navidades!
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="creator-code-copy-btn"
+          data-action="copy-creator-code"
+          aria-label="Copiar código ${escapeHtml(creatorCode)} para la tienda"
+        >
+          ${renderUiIcon('copy')}
+          <span data-copy-label>Copiar ${escapeHtml(creatorCode)}</span>
+        </button>
+      </aside>
+
       <div class="calendar-toolbar">
         <div class="toolbar-top-row">
           <div class="progress-block">

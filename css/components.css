@@ -15,6 +15,251 @@
   gap: 20px;
 }
 
+/* ==========================================================================
+   0. Apartado informativo festivo: Código de Creador ARIXU en la tienda
+   ========================================================================== */
+
+.creator-code-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 22px 16px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 64% 90% at 12% 20%, rgba(220, 38, 56, 0.28) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 90% at 88% 82%, rgba(56, 178, 121, 0.22) 0%, transparent 68%),
+    linear-gradient(135deg, rgba(16, 24, 58, 0.88) 0%, rgba(28, 18, 46, 0.9) 52%, rgba(12, 34, 32, 0.88) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 223, 112, 0.48);
+  box-shadow:
+    var(--shadow-md),
+    0 0 28px rgba(255, 214, 102, 0.16),
+    inset 0 1px 0 rgba(255, 248, 214, 0.26);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Cenefa superior navideña estilo bastón de caramelo y oro */
+.creator-code-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2638 0px,
+    #dc2638 10px,
+    #fff6d6 10px,
+    #fff6d6 16px,
+    #1b8a4b 16px,
+    #1b8a4b 26px,
+    #ffd452 26px,
+    #ffd452 32px
+  );
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.creator-code-ornament {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.22;
+  filter: drop-shadow(0 4px 10px rgba(4, 8, 22, 0.45));
+}
+
+.creator-code-ornament--left {
+  left: -10px;
+  bottom: -14px;
+  width: 68px;
+  height: 68px;
+  transform: rotate(-16deg);
+}
+
+.creator-code-ornament--right {
+  right: 12px;
+  top: -6px;
+  width: 62px;
+  height: 44px;
+  opacity: 0.34;
+  transform: rotate(10deg);
+}
+
+.creator-code-ornament-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.creator-code-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.creator-code-art {
+  width: 56px;
+  height: 56px;
+  padding: 5px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 223, 112, 0.24) 0%, rgba(10, 16, 43, 0.72) 100%);
+  border: 1.5px solid rgba(255, 223, 112, 0.46);
+  box-shadow: 0 6px 16px rgba(4, 8, 22, 0.45);
+  flex-shrink: 0;
+}
+
+.creator-code-bauble-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.creator-code-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.creator-code-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.creator-code-kicker-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.creator-code-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.24rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fffdf8;
+}
+
+.creator-code-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #fff5b8 0%, #ffd447 52%, #e89b14 100%);
+  border: 1.5px solid #fffbe0;
+  color: #2b1502;
+  font-family: var(--font-display);
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow:
+    0 0 18px rgba(255, 214, 102, 0.46),
+    0 4px 10px rgba(4, 8, 22, 0.35);
+}
+
+.creator-code-note {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.creator-code-copy-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(220, 38, 56, 0.92) 0%, rgba(158, 18, 34, 0.95) 100%);
+  border: 1.5px solid rgba(255, 230, 128, 0.68);
+  color: #fffaf0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(158, 18, 34, 0.42);
+  transition:
+    transform var(--dur-fast) var(--ease-elastic),
+    background var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.creator-code-copy-btn:hover {
+  transform: translateY(-2px);
+  border-color: #fff6c9;
+  filter: brightness(1.08);
+}
+
+.creator-code-copy-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.creator-code-copy-btn.is-copied {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border-color: #86efac;
+  color: #ffffff;
+}
+
+.creator-code-copy-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .creator-code-banner {
+    padding: 16px 15px 14px;
+    gap: 12px;
+  }
+
+  .creator-code-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .creator-code-copy-btn {
+    width: 100%;
+  }
+}
+
+html[data-fx="off"] .creator-code-copy-btn {
+  transition: none !important;
+}
+
+html[data-fx="off"] .creator-code-copy-btn:hover,
+html[data-fx="off"] .creator-code-copy-btn:active {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-code-copy-btn {
+    transition: none !important;
+  }
+
+  .creator-code-copy-btn:hover,
+  .creator-code-copy-btn:active {
+    transform: none !important;
+  }
+}
+
 .calendar-toolbar {
   display: flex;
   flex-direction: column;
