@@ -12,7 +12,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 const VALID_TABS = Object.freeze(['calendar']);
 const VALID_FX_MODES = Object.freeze(['full', 'soft', 'off']);
-const VALID_CATEGORIES = Object.freeze(['all', ...Object.keys(CATEGORIES)]);
+const VALID_CATEGORIES = Object.freeze(['all']);
 const TOTAL_DAYS = CALENDAR_DAYS.length;
 const DEFAULT_FALLBACK_DAY = 1;
 

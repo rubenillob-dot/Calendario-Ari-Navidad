@@ -4,15 +4,11 @@
  * y cuadrícula artesanal de las 24 casillas (6×4 en escritorio).
  */
 
-import { CALENDAR_DAYS, CATEGORIES } from '../../data/calendarData.js';
+import { CALENDAR_DAYS } from '../../data/calendarData.js';
 import { renderIllustration, renderUiIcon } from '../../data/illustrations.js';
 
 const FILTER_OPTIONS = Object.freeze([
-  { id: 'all', label: 'Todos' },
-  { id: 'setup', label: CATEGORIES.setup.shortLabel },
-  { id: 'twitch', label: CATEGORIES.twitch.shortLabel },
-  { id: 'gold', label: CATEGORIES.gold.shortLabel },
-  { id: 'special', label: CATEGORIES.special.shortLabel }
+  { id: 'all', label: 'Todos' }
 ]);
 
 function escapeHtml(value) {
