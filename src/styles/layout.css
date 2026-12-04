@@ -1,0 +1,599 @@
+/* ==========================================================================
+   Layout & Shell Architecture · Calendario de Adviento ImArixu
+   Header editorial, navegación segmentada con indicador deslizante, footer y toasts.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Contenedor principal (.app-shell)
+   -------------------------------------------------------------------------- */
+.app-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-top: clamp(1rem, 2.4vw, 1.85rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.2vw, 1.85rem);
+}
+
+.app-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Site Header · Identidad editorial de ImArixu
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  padding: clamp(0.95rem, 1.8vw, 1.25rem) clamp(1.05rem, 2vw, 1.5rem);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(25, 34, 52, 0.82) 0%,
+      rgba(14, 20, 32, 0.86) 100%
+    );
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  overflow: hidden;
+}
+
+/* Filete superior dorado sutil */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 10%;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(247, 227, 176, 0.42) 50%,
+    transparent 100%
+  );
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.brand-emblem {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-300);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(247, 227, 176, 0.24), transparent 65%),
+    linear-gradient(145deg, rgba(28, 36, 56, 0.95), rgba(14, 19, 32, 0.98));
+  border: 1px solid var(--gold-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.14),
+    0 8px 20px -8px rgba(232, 196, 116, 0.35);
+}
+
+.brand-emblem::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--crimson-400);
+  box-shadow: 0 0 8px rgba(229, 89, 115, 0.75);
+}
+
+.brand-emblem svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.brand-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.brand-eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--emerald-400);
+  box-shadow: 0 0 8px rgba(66, 201, 155, 0.7);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.62rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* Acciones del header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.44rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 27, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.header-status-pill strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.header-status-pill.is-preview {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold-300);
+}
+
+.header-status-pill .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-400);
+  flex-shrink: 0;
+}
+
+.header-status-pill.is-preview .status-dot {
+  background: var(--gold-400);
+}
+
+.header-status-sep {
+  opacity: 0.4;
+}
+
+/* Botones de utilidad del header */
+.header-control-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 36px;
+  padding: 0 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(17, 23, 36, 0.72);
+  border: 1px solid var(--border-subtle);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.header-control-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold-400);
+}
+
+.header-control-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-glass-hover);
+  border-color: var(--border-default);
+}
+
+.header-control-btn:active {
+  transform: translateY(1px);
+}
+
+.header-control-btn--mod svg {
+  color: var(--text-muted);
+}
+
+.header-control-btn--mod.is-active {
+  color: var(--gold-300);
+  background: rgba(232, 196, 116, 0.16);
+  border-color: var(--gold-border);
+  box-shadow: 0 0 0 1px rgba(232, 196, 116, 0.18);
+}
+
+.header-control-btn--mod.is-active svg {
+  color: var(--gold-400);
+}
+
+/* Enlace CTA directo a Twitch */
+.header-twitch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #754de8 0%, #5c37cf 100%);
+  border: 1px solid rgba(203, 186, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 20px -8px rgba(135, 99, 245, 0.62);
+  transition:
+    transform var(--dur-fast) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-fast) var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.header-twitch-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.header-twitch-link .twitch-ext-icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0.82;
+}
+
+.header-twitch-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 24px -8px rgba(135, 99, 245, 0.72);
+}
+
+.header-twitch-link:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Navegación por Pestañas (.tab-nav-shell & .tab-list)
+   Alineada al píxel con createTabIndicator tanto en .tab-nav-shell como .tab-list
+   -------------------------------------------------------------------------- */
+.tab-nav-shell {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 19, 31, 0.8);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  overflow: hidden;
+}
+
+.tab-list {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Indicador deslizante controlado por motion.js */
+.tab-list > .tab-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: var(--radius-pill);
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 196, 116, 0.22) 0%,
+    rgba(232, 196, 116, 0.1) 100%
+  );
+  border: 1px solid var(--gold-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.18),
+    0 6px 16px -6px rgba(232, 196, 116, 0.35);
+}
+
+.tab-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.tab-btn:hover:not([aria-selected='true']) {
+  color: var(--text-primary);
+  background: rgba(245, 243, 238, 0.04);
+}
+
+.tab-btn[aria-selected='true'],
+.tab-btn.is-active {
+  color: var(--text-primary);
+}
+
+.tab-btn:focus-visible {
+  border-radius: var(--radius-pill);
+  outline-offset: 2px;
+}
+
+.tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-smooth);
+}
+
+.tab-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tab-btn[aria-selected='true'] .tab-icon,
+.tab-btn.is-active .tab-icon {
+  color: var(--gold-400);
+}
+
+.tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  background: rgba(245, 243, 238, 0.06);
+  border: 1px solid var(--border-hairline);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.tab-btn[aria-selected='true'] .tab-badge,
+.tab-btn.is-active .tab-badge {
+  color: var(--gold-300);
+  background: rgba(232, 196, 116, 0.16);
+  border-color: rgba(232, 196, 116, 0.3);
+}
+
+.tab-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Site Footer · Pie minimalista de cierre
+   -------------------------------------------------------------------------- */
+.site-footer {
+  margin-top: clamp(1rem, 2.5vw, 1.8rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-brand strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.footer-dot {
+  opacity: 0.45;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.footer-link,
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(17, 23, 36, 0.52);
+  border: 1px solid var(--border-hairline);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.footer-link svg,
+.footer-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.footer-link:hover,
+.footer-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-default);
+  background: var(--bg-glass-hover);
+}
+
+.footer-link--twitch:hover {
+  color: var(--twitch-400);
+  border-color: var(--twitch-border);
+}
+
+/* Nota: Los estilos canónicos de #toast-root / .toast-item viven en moderator.css
+   (centrados abajo para no solaparse con .mod-pill / .mod-drawer). */
+
+/* --------------------------------------------------------------------------
+   Responsive · Tablet y Móvil
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .site-header {
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 0.9rem 0.95rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .brand-emblem {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+  }
+
+  .brand-emblem svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .brand-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .header-status-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header-twitch-link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .tab-nav-shell {
+    width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .tab-list {
+    justify-content: flex-start;
+  }
+
+  .tab-btn {
+    padding: 0.48rem 0.82rem;
+    font-size: 0.8rem;
+    gap: 0.38rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-control-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .header-twitch-link {
+    flex: 1 1 100%;
+  }
+}

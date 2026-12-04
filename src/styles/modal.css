@@ -1,0 +1,666 @@
+/* ==========================================================================
+   Modal de Apertura del Día · Calendario de Adviento ImArixu
+   Cabecera festiva por categoría, medallón de revelación con ancla para chispas,
+   condiciones rápidas, anuncio copiable Twitch/Discord y barra de moderación.
+   ========================================================================== */
+
+/* Bloqueo limpio del scroll de fondo mientras el modal permanece abierto */
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  background: var(--bg-overlay);
+  backdrop-filter: var(--blur-heavy);
+  -webkit-backdrop-filter: var(--blur-heavy);
+}
+
+/* Capa clicable detrás del diálogo (no captura clics dentro de .modal-dialog) */
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 630px;
+  max-height: min(90dvh, 860px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 28, 45, 0.98) 0%,
+    rgba(11, 16, 27, 0.99) 100%
+  );
+  border: 1px solid var(--accent-border, var(--border-default));
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  outline: none;
+}
+
+.modal-dialog.is-special {
+  box-shadow:
+    0 0 0 1px rgba(232, 196, 116, 0.3),
+    var(--shadow-modal);
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera festiva teñida según categoría
+   -------------------------------------------------------------------------- */
+.modal-header {
+  position: relative;
+  padding: 1.25rem 1.45rem 1.15rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background:
+    radial-gradient(
+      95% 120% at 50% -10%,
+      var(--accent-soft, var(--gold-soft)) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(25, 34, 54, 0.65) 0%,
+      rgba(15, 21, 35, 0.35) 100%
+    );
+}
+
+.modal-header::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-main, var(--gold-400)),
+    transparent
+  );
+  opacity: 0.72;
+}
+
+.modal-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.modal-header-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.modal-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.64rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: rgba(11, 16, 27, 0.72);
+  border: 1px solid var(--border-default);
+}
+
+.modal-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.26rem 0.66rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-bright, var(--gold-300));
+  background: var(--accent-soft, var(--gold-soft));
+  border: 1px solid var(--accent-border, var(--gold-border));
+}
+
+.modal-cat-pill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.modal-special-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.64rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+}
+
+.modal-close-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  background: rgba(11, 16, 27, 0.65);
+  border: 1px solid var(--border-subtle);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-smooth);
+}
+
+.modal-close-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal-close-btn:hover {
+  color: var(--text-primary);
+  background: rgba(245, 243, 238, 0.1);
+  border-color: var(--border-strong);
+  transform: rotate(90deg);
+}
+
+/* Hero con medallón de revelación */
+.modal-hero {
+  margin-top: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+/* Ancla de chispas (overflow visible obligatorio para triggerRevealSpark) */
+.modal-emblem {
+  position: relative;
+  flex-shrink: 0;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  color: var(--accent-bright, var(--gold-300));
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      var(--accent-soft, var(--gold-soft)) 0%,
+      rgba(13, 19, 32, 0.96) 72%
+    );
+  border: 1.5px solid var(--accent-border, var(--gold-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 28px -10px var(--accent-glow, rgba(232, 196, 116, 0.42));
+}
+
+.modal-emblem svg {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.modal-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.5vw, 1.68rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.42;
+}
+
+/* --------------------------------------------------------------------------
+   Cuerpo desplazable del modal
+   -------------------------------------------------------------------------- */
+.modal-body {
+  padding: 1.25rem 1.45rem 1.4rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.modal-reward-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modal-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-bright, var(--gold-300));
+  background: var(--accent-soft, var(--gold-soft));
+  border: 1px solid var(--accent-border, var(--gold-border));
+}
+
+.modal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(245, 243, 238, 0.05);
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-status-pill svg {
+  width: 13px;
+  height: 13px;
+  color: var(--emerald-400);
+}
+
+.modal-status-pill.is-opened {
+  color: var(--emerald-400);
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+}
+
+/* Mini-banner dorado si el día aporta Ticket Dorado */
+.modal-ticket-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    rgba(232, 196, 116, 0.18) 0%,
+    rgba(207, 160, 73, 0.07) 100%
+  );
+  border: 1px solid var(--gold-border);
+}
+
+.modal-ticket-banner__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+}
+
+.modal-ticket-banner__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal-ticket-banner__text {
+  font-size: 0.83rem;
+  color: var(--gold-300);
+  line-height: 1.4;
+}
+
+.modal-ticket-banner__text strong {
+  color: #fff8e6;
+}
+
+.modal-description {
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  opacity: 0.94;
+  line-height: 1.62;
+}
+
+/* Cita breve de ImArixu */
+.streamer-note {
+  position: relative;
+  padding: 0.82rem 1rem 0.82rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(232, 196, 116, 0.06);
+  border: 1px solid rgba(232, 196, 116, 0.18);
+  border-left: 3px solid var(--gold-400);
+}
+
+.streamer-note__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.streamer-note__author {
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+/* Condiciones rápidas */
+.modal-section-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(11, 16, 27, 0.62);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.modal-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.modal-section-title svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-400);
+}
+
+.modal-conditions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modal-conditions-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.44;
+}
+
+.modal-conditions-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.12rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--emerald-400);
+  background: var(--emerald-soft);
+}
+
+.modal-conditions-check svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Bloque de anuncio listo para Twitch / Discord */
+.modal-announcement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modal-announcement-preview {
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 10, 17, 0.75);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  word-break: break-word;
+  user-select: all;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-copy svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-copy:hover {
+  background: rgba(232, 196, 116, 0.24);
+}
+
+.btn-copy.is-copied {
+  color: var(--text-dark);
+  background: var(--emerald-400);
+  border-color: var(--emerald-400);
+}
+
+/* Acciones principales del modal */
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.2rem;
+}
+
+.modal-twitch-btn {
+  flex: 1 1 220px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #754de8 0%, #5c37cf 100%);
+  border: 1px solid rgba(212, 198, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 26px -10px rgba(135, 99, 245, 0.68);
+  transition:
+    transform var(--dur-fast) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth);
+}
+
+.modal-twitch-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.modal-twitch-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.modal-secondary-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(245, 243, 238, 0.05);
+  border: 1px solid var(--border-subtle);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth);
+}
+
+.modal-secondary-btn:hover {
+  color: var(--text-primary);
+  background: rgba(245, 243, 238, 0.1);
+  border-color: var(--border-default);
+}
+
+/* --------------------------------------------------------------------------
+   Barra inferior discreta de Modo Moderador dentro del Modal
+   -------------------------------------------------------------------------- */
+.modal-mod-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  background: rgba(8, 12, 20, 0.92);
+  border-top: 1px solid rgba(232, 196, 116, 0.24);
+}
+
+.modal-mod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.76rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(24, 32, 50, 0.72);
+  border: 1px solid var(--border-subtle);
+  transition:
+    color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    background-color var(--dur-fast) var(--ease-smooth);
+}
+
+.modal-mod-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.modal-mod-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--gold-border);
+  background: rgba(232, 196, 116, 0.14);
+}
+
+.modal-mod-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.modal-mod-btn--toggle {
+  color: var(--gold-300);
+  border-color: rgba(232, 196, 116, 0.32);
+  background: rgba(232, 196, 116, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive · Sheet cómodo en móvil
+   -------------------------------------------------------------------------- */
+@media (max-width: 580px) {
+  /* Bloqueo limpio del scroll de fondo mientras el modal permanece abierto */
+body.modal-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: 0;
+  }
+
+  .modal-header {
+    padding: 1.05rem 1.1rem 1rem;
+  }
+
+  .modal-body {
+    padding: 1.05rem 1.1rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .modal-hero {
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .modal-emblem {
+    width: 60px;
+    height: 60px;
+  }
+
+  .modal-emblem svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .modal-secondary-btn {
+    width: 100%;
+  }
+
+  .modal-mod-bar {
+    padding: 0.68rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .modal-mod-btn--toggle {
+    order: -1;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
