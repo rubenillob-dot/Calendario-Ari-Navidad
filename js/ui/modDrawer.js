@@ -103,12 +103,12 @@ export function renderModDrawer(
     ? `
       <div class="mod-danger-confirm" role="alert">
         <p class="mod-danger-copy">
-          ¿Seguro? Esto cerrará los 24 días en el progreso real guardado en este navegador (reset a 0 / ${totalDays}).
+          ¿Seguro? Esto restaurará el progreso real guardado en este navegador al estado inicial (días 1–4 abiertos: 4 / ${totalDays}).
         </p>
         <div class="mod-danger-actions">
           <button type="button" class="mod-btn mod-btn--danger-solid" data-action="mod-restore-real-confirm">
             ${renderUiIcon('rotate')}
-            <span>Confirmar (0/${totalDays})</span>
+            <span>Confirmar (4/${totalDays})</span>
           </button>
           <button type="button" class="mod-btn" data-action="mod-restore-real-cancel">
             Cancelar
@@ -119,7 +119,7 @@ export function renderModDrawer(
     : `
       <button type="button" class="mod-btn mod-btn--danger" data-action="mod-restore-real-arm">
         ${renderUiIcon('rotate')}
-        <span>Cerrar todos los días (reset 0/${totalDays})</span>
+        <span>Restaurar estado inicial (1–4 abiertos)</span>
       </button>
     `;
 

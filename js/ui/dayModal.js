@@ -61,6 +61,7 @@ export function renderDayModal(
   if (!dayObj) return '';
 
   const themeKey = resolveModalTheme(dayObj, { isOpened, mysteryHidden });
+  const isMinimalOpened = Boolean(isOpened && dayObj.hidePrize && !mysteryHidden);
   const category = CATEGORIES[dayObj.category] || { label: 'Sorpresa Navideña' };
   const conditions = Array.isArray(dayObj.howToParticipate) ? dayObj.howToParticipate : [];
   const prevDay = Math.max(1, dayObj.day - 1);
@@ -88,7 +89,13 @@ export function renderDayModal(
         o desactives el modo misterio desde el panel de moderación.
       </div>
     `
-    : `
+    : isMinimalOpened
+      ? `
+      <p class="modal-description modal-description--minimal" id="modal-day-desc">
+        Esta casilla ya ha sido abierta.
+      </p>
+    `
+      : `
       <p class="modal-description" id="modal-day-desc">${escapeHtml(dayObj.description)}</p>
 
       ${
@@ -189,8 +196,8 @@ export function renderDayModal(
             <div class="modal-header-top">
               <div class="modal-pills">
                 <span class="modal-day-pill">Día ${dayObj.day} · ${escapeHtml(dayObj.dateLabel)}</span>
-                <span class="modal-cat-pill">${escapeHtml(category.label)}</span>
-                ${!mysteryHidden && dayObj.valueTag ? `<span class="modal-value-pill">${escapeHtml(dayObj.valueTag)}</span>` : ''}
+                ${!isMinimalOpened ? `<span class="modal-cat-pill">${escapeHtml(category.label)}</span>` : ''}
+                ${!mysteryHidden && !isMinimalOpened && dayObj.valueTag ? `<span class="modal-value-pill">${escapeHtml(dayObj.valueTag)}</span>` : ''}
               </div>
 
               <button
@@ -203,30 +210,38 @@ export function renderDayModal(
               </button>
             </div>
 
-            <div class="modal-stage" data-burst-origin>
-              <div class="modal-stage-halo">
-                ${
-                  mysteryHidden
-                    ? `<div class="modal-artwork mystery-emblem" aria-hidden="true">
-                        <span>?</span>
-                        <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
-                      </div>`
-                    : `<div class="modal-artwork">
-                        ${renderIllustration(dayObj.icon, 'modal-artwork-svg')}
-                      </div>`
-                }
+            ${
+              isMinimalOpened
+                ? `<div class="modal-stage modal-stage--minimal" data-burst-origin>
+                    <h2 class="modal-stamp modal-stamp--solo${isJustOpened ? ' is-fresh-stamp' : ''}" id="modal-day-title">
+                      YA ABIERTO
+                    </h2>
+                  </div>`
+                : `<div class="modal-stage" data-burst-origin>
+                    <div class="modal-stage-halo">
+                      ${
+                        mysteryHidden
+                          ? `<div class="modal-artwork mystery-emblem" aria-hidden="true">
+                              <span>?</span>
+                              <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
+                            </div>`
+                          : `<div class="modal-artwork">
+                              ${renderIllustration(dayObj.icon, 'modal-artwork-svg')}
+                            </div>`
+                      }
 
-                ${
-                  isOpened
-                    ? `<span class="modal-stamp${isJustOpened ? ' is-fresh-stamp' : ''}">YA ABIERTO</span>`
-                    : ''
-                }
-              </div>
+                      ${
+                        isOpened
+                          ? `<span class="modal-stamp${isJustOpened ? ' is-fresh-stamp' : ''}">YA ABIERTO</span>`
+                          : ''
+                      }
+                    </div>
 
-              <h2 class="modal-title" id="modal-day-title">
-                ${escapeHtml(mysteryHidden ? 'Sorpresa bloqueada' : dayObj.title)}
-              </h2>
-            </div>
+                    <h2 class="modal-title" id="modal-day-title">
+                      ${escapeHtml(mysteryHidden ? 'Sorpresa bloqueada' : dayObj.title)}
+                    </h2>
+                  </div>`
+            }
           </div>
 
           <div class="modal-body">

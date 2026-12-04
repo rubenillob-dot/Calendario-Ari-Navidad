@@ -269,6 +269,25 @@
   pointer-events: none;
 }
 
+.modal-stage--minimal {
+  min-height: 112px;
+  padding: 20px 0 14px;
+}
+
+.modal-stamp--solo {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  --stamp-rot: -6deg;
+  padding: 10px 24px;
+  font-size: clamp(1.1rem, 2.8vw, 1.38rem);
+  letter-spacing: 0.1em;
+}
+
+.modal-description--minimal {
+  text-align: center;
+}
+
 .modal-title {
   margin-top: 12px;
   font-family: var(--font-display);
@@ -565,6 +584,12 @@
     right: -6px;
     font-size: 0.78rem;
     padding: 5px 11px;
+  }
+
+  .modal-stamp--solo {
+    right: auto;
+    font-size: 1.05rem;
+    padding: 9px 18px;
   }
 
   .modal-mod-bar {

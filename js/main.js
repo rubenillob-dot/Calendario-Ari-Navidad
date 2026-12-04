@@ -447,9 +447,11 @@ function boot() {
           const dayObj = findDayByNumber(day);
           const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
           showToast(
-            dayObj
-              ? `¡Día ${day} abierto! ${dayObj.title}${scopeSuffix}`
-              : `¡Día ${day} abierto!${scopeSuffix}`,
+            dayObj?.hidePrize
+              ? `Día ${day}: YA ABIERTO${scopeSuffix}`
+              : dayObj
+                ? `¡Día ${day} abierto! ${dayObj.title}${scopeSuffix}`
+                : `¡Día ${day} abierto!${scopeSuffix}`,
             { variant: 'success' }
           );
         }
@@ -681,7 +683,7 @@ function boot() {
       case 'mod-restore-real-confirm': {
         confirmRestoreReal = false;
         store.restoreRealInitial();
-        showToast('Todos los días cerrados · Progreso real en 0 / 24', { variant: 'success' });
+        showToast('Progreso real restaurado · Días 1–4 abiertos (4 / 24)', { variant: 'success' });
         break;
       }
 

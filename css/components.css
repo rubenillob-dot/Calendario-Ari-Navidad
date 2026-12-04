@@ -1076,6 +1076,32 @@ html[data-fx="off"] .creator-code-copy-btn:active {
   transform: rotate(var(--stamp-rot));
 }
 
+/* Casilla abierta solo con sello "YA ABIERTO" centrado y sin premio a la vista */
+.opened-stamp-anchor--center {
+  align-items: center;
+  justify-content: center;
+  padding: 28px 12px 12px;
+}
+
+.opened-stamp--solo {
+  --stamp-rot: -7deg;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  letter-spacing: 0.08em;
+  box-shadow:
+    0 0 0 2.5px var(--stamp-red),
+    0 10px 22px rgba(74, 8, 16, 0.52),
+    inset 0 1px 0 rgba(255, 205, 210, 0.45);
+}
+
+@media (max-width: 639px) {
+  .opened-stamp--solo {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+}
+
 /* Estado Modo Misterio del Moderador */
 .advent-card.is-mystery {
   --card-bg:

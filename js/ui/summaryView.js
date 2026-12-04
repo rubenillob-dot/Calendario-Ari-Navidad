@@ -85,15 +85,16 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
           statusLabel = 'Cerrada';
         }
 
+        const isMinimalOpened = Boolean(isOpened && dayObj.hidePrize);
         const displayTitle = isOpened
           ? dayObj.title
           : isMystery
             ? 'Sorpresa bloqueada'
             : 'Sorpresa cerrada';
         const metaParts = [dayObj.dateLabel];
-        if (isOpened && dayObj.valueTag) {
+        if (!isMinimalOpened && isOpened && dayObj.valueTag) {
           metaParts.push(dayObj.valueTag);
-        } else if (isOpened && dayObj.badge) {
+        } else if (!isMinimalOpened && isOpened && dayObj.badge) {
           metaParts.push(dayObj.badge);
         }
 
