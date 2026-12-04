@@ -33,7 +33,7 @@ function getEffectiveCurrentDay(state = {}, stats = {}, storeApi = null) {
   if (Number.isFinite(Number(stats.effectiveCurrentDay))) {
     return Number(stats.effectiveCurrentDay);
   }
-  return state.mod?.enabled ? Number(state.mod?.simulatedDay ?? 4) : 4;
+  return state.mod?.enabled ? Number(state.mod?.simulatedDay ?? 1) : 1;
 }
 
 /**
@@ -70,16 +70,19 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
             : dayObj.day <= effectiveCurrentDay;
 
         let statusClass = 'summary-status-pill--pending';
-        let statusLabel = 'Próximamente';
+        let statusLabel = 'Por abrir';
         if (isOpened) {
           statusClass = 'summary-status-pill--opened';
           statusLabel = 'YA ABIERTO';
         } else if (isMystery) {
           statusClass = 'summary-status-pill--pending';
           statusLabel = 'Misterio';
-        } else if (isAvailable) {
+        } else if (dayObj.day === effectiveCurrentDay) {
           statusClass = 'summary-status-pill--ready';
-          statusLabel = 'Disponible';
+          statusLabel = 'HOY';
+        } else if (dayObj.day < effectiveCurrentDay || isAvailable) {
+          statusClass = 'summary-status-pill--pending';
+          statusLabel = 'Por abrir';
         }
 
         const displayTitle = isMystery ? 'Sorpresa bloqueada' : dayObj.title;

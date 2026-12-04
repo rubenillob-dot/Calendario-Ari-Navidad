@@ -295,6 +295,24 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+/* Destaque limpio y cálido cuando la casilla de HOY aún está cerrada */
+.advent-card.is-today.is-closed {
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 2px rgba(255, 230, 128, 0.58),
+    0 0 26px rgba(255, 77, 109, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -10px 22px rgba(4, 8, 22, 0.32);
+}
+
+.advent-card.is-today.is-closed:hover {
+  box-shadow:
+    0 18px 36px rgba(3, 6, 18, 0.68),
+    0 0 0 2px rgba(255, 230, 128, 0.8),
+    0 0 32px rgba(255, 77, 109, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
 /* Capa de nieve ondulada interior en el borde superior */
 .card-snow-cap {
   position: absolute;
@@ -647,7 +665,7 @@
   text-shadow: 0 2px 10px rgba(10, 14, 42, 0.85);
 }
 
-/* Fallback temático si los días 1-4 se cierran en sandbox */
+/* Fallback temático dorado cálido (compatibilidad) */
 .advent-card.theme-opened-gold {
   --card-bg:
     radial-gradient(ellipse 82% 56% at 50% 35%, rgba(255, 232, 140, 0.3) 0%, transparent 70%),

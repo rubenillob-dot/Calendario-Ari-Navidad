@@ -75,7 +75,7 @@ export function renderDayModal(
         data-day="${dayObj.day}"
       >
         ${renderUiIcon(isOpened ? 'rotate' : 'sparkles')}
-        <span>${isOpened ? 'Marcar como pendiente' : 'Abrir esta casilla'}</span>
+        <span>${isOpened ? 'Cerrar casilla' : 'Abrir esta casilla'}</span>
       </button>
     `
     : '';

@@ -23,7 +23,7 @@ Web 100% estática e interactiva del **Calendario de Adviento Navideño (días 1
 │   └── illustrations.js     # 20 ilustraciones SVG festivas a todo color + 18 iconos UI
 └── js/
     ├── main.js              # Orquestador principal, eventos, atajos y portapapeles
-    ├── store.js             # Persistencia localStorage (días 1–4 abiertos por defecto) y sandbox Mod
+    ├── store.js             # Persistencia localStorage (0/24 cerrados por defecto) y sandbox Mod
     ├── atmosphere.js        # Motor Canvas 2D (requestAnimationFrame) de nieve y bokeh cálido
     ├── motion.js            # Indicador deslizante de pestañas, glint de puntero y bursts festivos
     └── ui/
@@ -62,6 +62,6 @@ Luego abre `http://localhost:8080`.
 
 ## Atajos útiles
 
-- **`Shift + M`** (o botón discreto **Moderador**): abre el **Modo Preview / Moderador** en sandbox aislado para probar cualquier día (1–24), simular fechas de diciembre, activar el Modo Misterio en directo o restaurar el estado inicial (días 1–4 abiertos).
+- **`Shift + M`** (o botón discreto **Moderador**): abre el **Modo Preview / Moderador** en sandbox aislado para probar cualquier día (1–24), simular fechas de diciembre, abrir/cerrar días manualmente, activar el Modo Misterio en directo o cerrar todos los días (reset a 0/24).
 - **`Esc`**: cierra el modal o el panel de moderador.
 - **`←` / `→`**: navega entre pestañas (en la barra de tabs) o entre días dentro del modal en Modo Moderador.

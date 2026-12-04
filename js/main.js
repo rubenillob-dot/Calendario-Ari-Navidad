@@ -141,6 +141,7 @@ function boot() {
 
   // Estado local de UI (no persistido)
   let confirmRestoreReal = false;
+  let modGridMode = 'toggle';
   let lastFocusedBeforeModal = null;
 
   function applyFxSync(fxMode) {
@@ -191,7 +192,8 @@ function boot() {
       state.mod.sandboxOpenedDays.join(','),
       state.realOpenedDays.join(','),
       state.selectedDay ?? '',
-      confirmRestoreReal
+      confirmRestoreReal,
+      modGridMode
     ].join('|');
 
     if (!force && modKey === lastModKey) return;
@@ -209,6 +211,10 @@ function boot() {
       if (labelEl) {
         labelEl.textContent = `Día ${state.mod.simulatedDay}`;
       }
+      const untilBtn = modRoot.querySelector('[data-mod-until-btn]');
+      if (untilBtn) {
+        untilBtn.textContent = `Abrir 1–${state.mod.simulatedDay}`;
+      }
       const dayButtons = modRoot.querySelectorAll('.mod-day-btn[data-day]');
       for (const btn of dayButtons) {
         const d = Number(btn.getAttribute('data-day'));
@@ -219,7 +225,10 @@ function boot() {
     }
 
     lastModKey = modKey;
-    modRoot.innerHTML = renderModDrawer(state, stats, { confirmRestore: confirmRestoreReal });
+    modRoot.innerHTML = renderModDrawer(state, stats, {
+      confirmRestore: confirmRestoreReal,
+      gridMode: modGridMode
+    });
   }
 
   function renderAll(state = store.getState()) {
@@ -437,14 +446,18 @@ function boot() {
       case 'open-day': {
         const day = Number(actionEl.getAttribute('data-day'));
         if (!Number.isInteger(day)) break;
-        if (store.getState().selectedDay === null) {
+        const currentState = store.getState();
+        if (currentState.selectedDay === null) {
           lastFocusedBeforeModal = actionEl;
         }
-        const { freshlyOpened } = store.selectDay(day);
+        const { freshlyOpened } = store.selectDay(day, { autoOpen: true });
         if (freshlyOpened) {
           const dayObj = findDayByNumber(day);
+          const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
           showToast(
-            dayObj ? `¡Día ${day} abierto! ${dayObj.title}` : `¡Día ${day} abierto!`,
+            dayObj
+              ? `¡Día ${day} abierto! ${dayObj.title}${scopeSuffix}`
+              : `¡Día ${day} abierto!${scopeSuffix}`,
             { variant: 'success' }
           );
         }
@@ -545,7 +558,7 @@ function boot() {
           targetDay = wrapDay(current + Number(deltaAttr));
         }
 
-        store.selectDay(targetDay);
+        store.selectDay(targetDay, { autoOpen: false });
         break;
       }
 
@@ -557,13 +570,34 @@ function boot() {
         break;
       }
 
+      case 'mod-set-grid-mode': {
+        const nextMode = actionEl.getAttribute('data-mode') === 'inspect' ? 'inspect' : 'toggle';
+        if (modGridMode !== nextMode) {
+          modGridMode = nextMode;
+          renderModSlot(store.getState(), store.getStats(), true);
+        }
+        break;
+      }
+
       case 'mod-jump-day': {
         const day = Number(actionEl.getAttribute('data-day'));
         if (!Number.isInteger(day)) break;
-        if (store.getState().selectedDay === null) {
-          lastFocusedBeforeModal = actionEl;
+        const currentState = store.getState();
+        if (modGridMode === 'toggle') {
+          const { opened } = store.toggleDayOpened(day);
+          const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
+          showToast(
+            opened
+              ? `Día ${day} abierto${scopeSuffix}`
+              : `Día ${day} cerrado${scopeSuffix}`,
+            { variant: opened ? 'success' : 'info', duration: 2000 }
+          );
+        } else {
+          if (currentState.selectedDay === null) {
+            lastFocusedBeforeModal = actionEl;
+          }
+          store.selectDay(day, { autoOpen: false });
         }
-        store.selectDay(day);
         break;
       }
 
@@ -576,21 +610,28 @@ function boot() {
         break;
       }
 
-      case 'mod-restore-sandbox': {
+      case 'mod-open-until-day': {
         if (!store.getState().mod.enabled) {
           store.setModEnabled(true);
         }
-        store.restoreSandboxInitial();
-        showToast('Sandbox restaurado al estado inicial (Días 1–4)', { variant: 'info' });
+        const simDay = store.getState().mod.simulatedDay;
+        store.openUntilDaySandbox(simDay);
+        showToast(
+          simDay === 1
+            ? 'Sandbox: Día 1 marcado como abierto'
+            : `Sandbox: Días 1–${simDay} marcados como abiertos`,
+          { variant: 'info' }
+        );
         break;
       }
 
+      case 'mod-restore-sandbox':
       case 'mod-clear-sandbox': {
         if (!store.getState().mod.enabled) {
           store.setModEnabled(true);
         }
         store.clearSandbox();
-        showToast('Sandbox vaciado (0/24 abiertos)', { variant: 'info' });
+        showToast('Sandbox reiniciado: todos los días cerrados (0 / 24)', { variant: 'info' });
         break;
       }
 
@@ -610,7 +651,7 @@ function boot() {
       case 'mod-restore-real-confirm': {
         confirmRestoreReal = false;
         store.restoreRealInitial();
-        showToast('Progreso real restaurado al estado inicial (Días 1–4)', { variant: 'success' });
+        showToast('Todos los días cerrados · Progreso real en 0 / 24', { variant: 'success' });
         break;
       }
 
@@ -767,7 +808,7 @@ function boot() {
       if (!activeInTabs) {
         event.preventDefault();
         const delta = event.key === 'ArrowLeft' ? -1 : 1;
-        store.selectDay(wrapDay(state.selectedDay + delta));
+        store.selectDay(wrapDay(state.selectedDay + delta), { autoOpen: false });
         return;
       }
     }

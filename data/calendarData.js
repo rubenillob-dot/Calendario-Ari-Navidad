@@ -11,7 +11,7 @@ export const CHANNEL_INFO = {
   closingRibbon: '¡Que empiece la magia de la Navidad!'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4];
+export const DEFAULT_OPENED_DAYS = [];
 
 export const CATEGORIES = {
   setup: {
@@ -48,94 +48,94 @@ export const CALENDAR_DAYS = [
   {
     day: 1,
     dateLabel: '1 de diciembre',
-    title: 'Ya abierto',
-    shortTitle: 'Ya abierto',
+    title: 'Encendido Navideño del Setup',
+    shortTitle: 'Encendido Navideño',
     category: 'setup',
-    theme: 'opened-gold',
-    icon: 'openedStar',
-    defaultOpened: true,
+    theme: 'setup',
+    icon: 'redGoldBauble',
+    defaultOpened: false,
     valueTag: null,
-    badge: 'Día inaugurado',
+    badge: 'Inauguración',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡El pistoletazo de salida del Adviento de ImArixu! Esta primera casilla ya fue abierta y reclamada en directo para encender oficialmente el espíritu navideño en el canal.',
+      '¡Arranca oficialmente el Calendario de Adviento de ImArixu! Encendemos las primeras luces navideñas del setup en directo para inaugurar 24 días llenos de magia, retos y sorpresas con el chat.',
     howToParticipate: [
-      'Esta sorpresa inaugural ya se disfrutó y quedó registrada en los inicios del calendario.',
-      'Revisa las próximas casillas para no perderte ni un sorteo ni dinámica en directo.',
-      'Activa las notificaciones en Twitch para entrar puntual cada día.'
+      'Acompaña a ImArixu en el directo inaugural del 1 de diciembre en Twitch.',
+      'Ayuda desde el chat a elegir el primer toque luminoso y festivo del escenario.',
+      'Activa las notificaciones del canal para no perderte ninguna de las 24 casillas.'
     ],
     announcement:
-      '🎄✨ ¡El Día 1 del Calendario de Adviento de ImArixu ya está abierto e inaugurado! Seguimos abriendo sorpresas cada día en directo 👉 https://www.twitch.tv/imarixu'
+      '🎄✨ ¡Arranca el Calendario de Adviento de ImArixu! Día 1: Encendido Navideño del Setup en directo. ¡Vente al estreno de las 24 sorpresas! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 2,
     dateLabel: '2 de diciembre',
-    title: 'Ya abierto',
-    shortTitle: 'Ya abierto',
+    title: 'Partidas Navideñas con el Chat',
+    shortTitle: 'Partidas con el Chat',
     category: 'twitch',
-    theme: 'opened-gold',
-    icon: 'openedStar',
-    defaultOpened: true,
+    theme: 'twitch',
+    icon: 'twitchSquad',
+    defaultOpened: false,
     valueTag: null,
-    badge: 'Día reclamado',
+    badge: 'Comunidad Twitch',
     ticketEntries: 0,
     isFinale: false,
     description:
-      'Segunda casilla del calendario ya desvelada y reclamada junto a la comunidad en el stream de ImArixu. El adviento ya está a toda marcha.',
+      '¡Escuadrón navideño abierto a la comunidad! Compartimos partidas y rondas temáticas con seguidores y suscriptores del canal para calentar motores en esta primera semana de diciembre.',
     howToParticipate: [
-      'Sorpresa del Día 2 ya reclamada en los primeros directos de diciembre.',
-      'Sigue acumulando momentos en el chat para las jornadas de Twitch y Subs.',
-      'Consulta la pestaña de Ticket Dorado y Reglas para preparar los próximos días.'
+      'Sigue el canal de Twitch de ImArixu y pásate por el directo del 2 de diciembre.',
+      'Apúntate en el chat cuando Ari abra los huecos del escuadrón navideño.',
+      'Ven con tu mejor vibra festiva y disfruta jugando en comunidad.'
     ],
     announcement:
-      '⭐🎁 ¡El Día 2 del Calendario de Adviento de ImArixu ya fue abierto y reclamado en directo! ¡No te pierdas las siguientes casillas! 👉 https://www.twitch.tv/imarixu'
+      '💜🎄 ¡Día 2 del Calendario de Adviento de ImArixu! Hoy toca Partidas Navideñas con el Chat en directo. ¡Vente al lobby con la comunidad! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 3,
     dateLabel: '3 de diciembre',
-    title: 'Ya abierto',
-    shortTitle: 'Ya abierto',
+    title: 'Reto Invernal en Fortnite',
+    shortTitle: 'Reto Invernal Fortnite',
     category: 'special',
-    theme: 'opened-gold',
-    icon: 'openedStar',
-    defaultOpened: true,
+    theme: 'frost',
+    icon: 'redGoldGift',
+    defaultOpened: false,
     valueTag: null,
-    badge: 'Día reclamado',
+    badge: 'Especial Fortnite',
     ticketEntries: 0,
     isFinale: false,
     description:
-      'Tercera parada navideña completada en el calendario de ImArixu. Otra casilla marcada con estrella dorada mientras nos acercamos a los premios fuertes.',
+      '¡Desafío especial helado en Fortnite! El chat decide las reglas invernales de la partida (armas de un solo color, zonas nevadas o retos exprés) para poner a prueba a Ari en directo.',
     howToParticipate: [
-      'Esta casilla ya se abrió y completó en los inicios del Adviento.',
-      'Recuerda tener a Ari agregada con al menos 48 horas de antelación en Epic Games si quieres optar a premios de Fortnite.',
-      '¡Nos vemos en el próximo directo para abrir el siguiente día!'
+      'Entra al directo del 3 de diciembre y propón el reto invernal en el chat.',
+      'Vota junto a la comunidad la norma especial que tendrá que cumplir Ari.',
+      'Aprovecha para agregar a Ari en Epic Games con 48h de antelación para los próximos sorteos de paVos.'
     ],
     announcement:
-      '❄️⭐ ¡Día 3 completado y reclamado en el Calendario de Adviento de ImArixu! Quedan muchísimas sorpresas por abrir 👉 https://www.twitch.tv/imarixu'
+      '❄️🎮 ¡Día 3 del Calendario de Adviento de ImArixu! Hoy toca Reto Invernal en Fortnite elegido por el chat en directo 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 4,
     dateLabel: '4 de diciembre',
-    title: 'Ya abierto',
-    shortTitle: 'Ya abierto',
+    title: 'Estrella Dorada · Bonus Chat',
+    shortTitle: 'Estrella Dorada',
     category: 'gold',
-    theme: 'opened-gold',
+    theme: 'gold',
     icon: 'openedStar',
-    defaultOpened: true,
+    defaultOpened: false,
     valueTag: null,
-    badge: 'Día reclamado',
+    badge: 'Bonus Dorado',
     ticketEntries: 0,
     isFinale: false,
     description:
-      'Cuarta casilla ya desbloqueada y reclamada por el chat. Con los primeros cuatro días iluminados, ¡arranca el grueso de decoraciones, privadas, paVos y Tickets Dorados!',
+      '¡Primera jornada dorada del calendario! Celebramos el arranque de la semana con una dinámica especial de Estrella Dorada en el chat, menciones destacadas y calentamiento rumbo a los 3 Tickets Dorados.',
     howToParticipate: [
-      'El Día 4 ya fue reclamado durante el arranque del calendario navideño.',
-      'A partir del Día 5 te esperan todas las casillas nuevas del tablón.',
-      'Explora el calendario completo y prepárate para los días de Ticket Dorado y el gran final.'
+      'Conéctate al stream del 4 de diciembre y participa en la dinámica dorada del chat.',
+      'Revisa la pestaña de Ticket Dorado y Reglas para conocer las fechas clave (días 10, 16, 18, 22 y 24).',
+      'Mantente activo en el directo para desbloquear el bonus especial de la noche.'
     ],
     announcement:
-      '🌟🎄 ¡Día 4 ya abierto en el Calendario de Adviento de ImArixu! ¡A partir de aquí vienen todas las sorpresas grandes en directo! 👉 https://www.twitch.tv/imarixu'
+      '🌟🎄 ¡Día 4 del Calendario de Adviento de ImArixu! Hoy abrimos la Estrella Dorada · Bonus Chat en directo. ¡Pásate a celebrarlo con nosotros! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 5,

@@ -6,7 +6,7 @@
 import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendarData.js';
 
 export const STORAGE_KEYS = Object.freeze({
-  OPENED_DAYS: 'imarixu_adviento_opened_v2',
+  OPENED_DAYS: 'imarixu_adviento_opened_v3',
   FX_MODE: 'imarixu_adviento_fx_v2'
 });
 
@@ -14,7 +14,7 @@ const VALID_TABS = Object.freeze(['calendar', 'summary', 'rules']);
 const VALID_FX_MODES = Object.freeze(['full', 'soft', 'off']);
 const VALID_CATEGORIES = Object.freeze(['all', ...Object.keys(CATEGORIES)]);
 const TOTAL_DAYS = CALENDAR_DAYS.length;
-const DEFAULT_FALLBACK_DAY = 4;
+const DEFAULT_FALLBACK_DAY = 1;
 
 /**
  * Normaliza un número de día válido (1..24) o devuelve null si no es válido.
@@ -49,7 +49,7 @@ function sanitizeDays(list) {
 /**
  * Calcula el día actual de diciembre del evento (1..24).
  * En diciembre devuelve el día real acotado a [1, 24].
- * Fuera de diciembre devuelve 4 para mantener coherencia con los días 1–4 ya abiertos.
+ * Fuera de diciembre devuelve 1 para señalar el inicio del calendario.
  * @param {Date} [date=new Date()]
  * @returns {number}
  */
@@ -129,7 +129,7 @@ function prefersReducedMotion(override) {
 
 /**
  * Carga los días reales abiertos desde localStorage.
- * Si no existe clave guardada, arranca con DEFAULT_OPENED_DAYS ([1, 2, 3, 4]).
+ * Si no existe clave guardada, arranca con DEFAULT_OPENED_DAYS ([] = 0/24 abiertos).
  * Si existe explícitamente '[]', respeta el array vacío.
  * @param {Storage | null} storage
  * @returns {number[]}
@@ -266,17 +266,23 @@ export function createStore(options = {}) {
   function isDayAvailableToOpen(day) {
     const validDay = normalizeDay(day);
     if (validDay === null) return false;
-    return validDay <= getEffectiveCurrentDay() || (state.mod.enabled && state.mod.unlockAll);
+    if (state.mod.enabled) {
+      return validDay <= state.mod.simulatedDay || state.mod.unlockAll;
+    }
+    return true;
   }
 
   /**
    * Abre el modal del día indicado.
-   * En modo real, si el día está disponible y aún no abierto, lo marca abierto automáticamente.
-   * En modo moderador o si el día es futuro, abre el modal limpio para inspección sin bloquear.
+   * Por defecto (autoOpen = true), si la casilla está cerrada y disponible (y no oculta
+   * por Modo Misterio), la registra como abierta al instante (persistiendo en localStorage
+   * en modo real o actualizando el sandbox en Modo Moderador).
+   * Con autoOpen = false, abre el modal limpio solo para inspección.
    * @param {number} day
+   * @param {{ autoOpen?: boolean }} [options]
    * @returns {{ day: number | null, freshlyOpened: boolean }}
    */
-  function selectDay(day) {
+  function selectDay(day, { autoOpen = true } = {}) {
     const validDay = normalizeDay(day);
     if (validDay === null) {
       return { day: null, freshlyOpened: false };
@@ -285,12 +291,24 @@ export function createStore(options = {}) {
     state.selectedDay = validDay;
     let freshlyOpened = false;
 
-    if (!state.mod.enabled && !isDayOpened(validDay) && isDayAvailableToOpen(validDay)) {
-      state.realOpenedDays = sanitizeDays([...state.realOpenedDays, validDay]);
-      if (!sandboxDirty) {
-        state.mod.sandboxOpenedDays = [...state.realOpenedDays];
+    const isMysteryBlocked = Boolean(
+      state.mod.enabled &&
+        state.mod.mysteryFuture &&
+        !isDayOpened(validDay) &&
+        validDay > state.mod.simulatedDay
+    );
+
+    if (autoOpen && !isDayOpened(validDay) && isDayAvailableToOpen(validDay) && !isMysteryBlocked) {
+      if (state.mod.enabled) {
+        state.mod.sandboxOpenedDays = sanitizeDays([...state.mod.sandboxOpenedDays, validDay]);
+        sandboxDirty = true;
+      } else {
+        state.realOpenedDays = sanitizeDays([...state.realOpenedDays, validDay]);
+        if (!sandboxDirty) {
+          state.mod.sandboxOpenedDays = [...state.realOpenedDays];
+        }
+        persistRealOpenedDays();
       }
-      persistRealOpenedDays();
       state.justOpenedDay = validDay;
       freshlyOpened = true;
     } else {
@@ -461,6 +479,19 @@ export function createStore(options = {}) {
     notify();
   }
 
+  function openUntilDaySandbox(targetDay = state.mod.simulatedDay) {
+    const parsed = Number(targetDay);
+    const limit = Number.isFinite(parsed)
+      ? Math.min(TOTAL_DAYS, Math.max(1, Math.trunc(parsed)))
+      : state.mod.simulatedDay;
+    state.mod.sandboxOpenedDays = CALENDAR_DAYS.filter((entry) => entry.day <= limit).map(
+      (entry) => entry.day
+    );
+    state.justOpenedDay = null;
+    sandboxDirty = true;
+    notify();
+  }
+
   function restoreSandboxInitial() {
     state.mod.sandboxOpenedDays = sanitizeDays(DEFAULT_OPENED_DAYS);
     state.justOpenedDay = null;
@@ -556,6 +587,7 @@ export function createStore(options = {}) {
     setModUnlockAll,
     setModMysteryFuture,
     openAllSandbox,
+    openUntilDaySandbox,
     restoreSandboxInitial,
     clearSandbox,
     applySandboxToReal,

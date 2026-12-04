@@ -51,7 +51,7 @@ function getEffectiveCurrentDay(state = {}, stats = {}, storeApi = null) {
   if (Number.isFinite(Number(stats.effectiveCurrentDay))) {
     return Number(stats.effectiveCurrentDay);
   }
-  return state.mod?.enabled ? Number(state.mod?.simulatedDay ?? 4) : 4;
+  return state.mod?.enabled ? Number(state.mod?.simulatedDay ?? 1) : 1;
 }
 
 function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery }) {
@@ -65,7 +65,7 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
     themeClass,
     `card-variant-${variantNum}`,
     'is-entering',
-    isOpened ? 'is-opened' : '',
+    isOpened ? 'is-opened' : isMystery ? '' : 'is-closed',
     isToday ? 'is-today' : '',
     isJustOpened ? 'is-just-opened' : ''
   ]
@@ -77,8 +77,8 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
     : isMystery
       ? 'Sorpresa bloqueada'
       : isToday
-        ? 'Disponible hoy'
-        : 'Ver sorpresa';
+        ? 'Disponible hoy · Haz clic para abrir'
+        : 'Cerrado · Haz clic para abrir';
 
   const ariaLabel = isMystery
     ? `Día ${dayObj.day}, ${dayObj.dateLabel}: Sorpresa bloqueada`

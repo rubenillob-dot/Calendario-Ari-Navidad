@@ -19,12 +19,16 @@ function escapeHtml(value) {
  * Renderiza el drawer o la píldora flotante del Modo Moderador.
  * @param {object} state
  * @param {object} stats
- * @param {{ confirmRestore?: boolean }} [options]
+ * @param {{ confirmRestore?: boolean, gridMode?: 'toggle' | 'inspect' }} [options]
  * @returns {string}
  */
-export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
+export function renderModDrawer(
+  state,
+  stats,
+  { confirmRestore = false, gridMode = 'toggle' } = {}
+) {
   const mod = state?.mod || {};
-  const effectiveDay = stats?.effectiveCurrentDay ?? mod.simulatedDay ?? 4;
+  const effectiveDay = stats?.effectiveCurrentDay ?? mod.simulatedDay ?? 1;
   const realOpenedCount = stats?.realOpenedCount ?? (state?.realOpenedDays?.length ?? 0);
   const totalDays = stats?.totalDays ?? CALENDAR_DAYS.length;
 
@@ -58,21 +62,29 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
     `;
   }
 
-  const sandboxSet = new Set(mod.sandboxOpenedDays || []);
-  const sandboxCount = sandboxSet.size;
+  const activeOpenedList = mod.enabled ? mod.sandboxOpenedDays : state?.realOpenedDays;
+  const activeSet = new Set(activeOpenedList || []);
+  const activeCount = activeSet.size;
+  const scopeLabel = mod.enabled ? 'sandbox' : 'real';
   const simulatedDay = mod.simulatedDay ?? effectiveDay;
+  const isToggleMode = gridMode !== 'inspect';
 
   const dayButtonsHtml = CALENDAR_DAYS.map((item) => {
-    const isOpened = sandboxSet.has(item.day);
-    const isCurrent = item.day === simulatedDay;
+    const isOpened = activeSet.has(item.day);
+    const isCurrent = item.day === (mod.enabled ? simulatedDay : effectiveDay);
     const isSelected = state.selectedDay === item.day;
     const classes = ['mod-day-btn'];
     if (isOpened) classes.push('is-opened');
     if (isCurrent) classes.push('is-current');
     if (isSelected) classes.push('is-selected');
 
-    const statusLabel = isOpened ? 'abierto en sandbox' : 'cerrado en sandbox';
-    const safeTitle = escapeHtml(`Día ${item.day}: ${item.title} (${statusLabel})`);
+    const statusLabel = isOpened ? `abierto (${scopeLabel})` : `cerrado (${scopeLabel})`;
+    const actionVerb = isToggleMode
+      ? isOpened
+        ? 'Clic para cerrar'
+        : 'Clic para abrir'
+      : 'Clic para ver modal';
+    const safeTitle = escapeHtml(`Día ${item.day}: ${item.title} — ${statusLabel}. ${actionVerb}`);
 
     return `
       <button
@@ -82,6 +94,7 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
         data-day="${item.day}"
         title="${safeTitle}"
         aria-label="${safeTitle}"
+        aria-pressed="${isToggleMode ? (isOpened ? 'true' : 'false') : 'false'}"
       >${item.day}</button>
     `;
   }).join('');
@@ -90,12 +103,12 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
     ? `
       <div class="mod-danger-confirm" role="alert">
         <p class="mod-danger-copy">
-          ¿Seguro? Esto sobrescribirá el progreso real guardado en este navegador y dejará abiertos solo los Días 1–4.
+          ¿Seguro? Esto cerrará los 24 días en el progreso real guardado en este navegador (reset a 0 / ${totalDays}).
         </p>
         <div class="mod-danger-actions">
           <button type="button" class="mod-btn mod-btn--danger-solid" data-action="mod-restore-real-confirm">
             ${renderUiIcon('rotate')}
-            <span>Confirmar (1–4)</span>
+            <span>Confirmar (0/${totalDays})</span>
           </button>
           <button type="button" class="mod-btn" data-action="mod-restore-real-cancel">
             Cancelar
@@ -106,7 +119,7 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
     : `
       <button type="button" class="mod-btn mod-btn--danger" data-action="mod-restore-real-arm">
         ${renderUiIcon('rotate')}
-        <span>Restaurar estado inicial (1–4)</span>
+        <span>Cerrar todos los días (reset 0/${totalDays})</span>
       </button>
     `;
 
@@ -223,12 +236,39 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
             </label>
           </section>
 
-          <section class="mod-section" aria-label="Inspección rápida de días">
+          <section class="mod-section" aria-label="Control manual de días">
             <div class="mod-section-head">
-              <span class="mod-section-title">Salto rápido (1–24)</span>
-              <span class="mod-badge">${sandboxCount}/${totalDays} sandbox</span>
+              <span class="mod-section-title">Control de días (1–24)</span>
+              <span class="mod-badge">${activeCount}/${totalDays} ${scopeLabel}</span>
             </div>
-            <div class="mod-day-grid" role="group" aria-label="Abrir modal de cualquier día del calendario">
+            <div class="mod-mode-switch" role="group" aria-label="Acción al pulsar un día en el panel">
+              <button
+                type="button"
+                class="mod-mode-btn${isToggleMode ? ' is-active' : ''}"
+                data-action="mod-set-grid-mode"
+                data-mode="toggle"
+                aria-pressed="${isToggleMode ? 'true' : 'false'}"
+              >
+                Abrir / Cerrar
+              </button>
+              <button
+                type="button"
+                class="mod-mode-btn${!isToggleMode ? ' is-active' : ''}"
+                data-action="mod-set-grid-mode"
+                data-mode="inspect"
+                aria-pressed="${!isToggleMode ? 'true' : 'false'}"
+              >
+                Ver modal
+              </button>
+            </div>
+            <p class="mod-grid-hint">
+              ${
+                isToggleMode
+                  ? `Pulsa cualquier día para abrirlo o cerrarlo manualmente (${mod.enabled ? 'en sandbox' : 'en progreso real'}).`
+                  : 'Pulsa cualquier día para inspeccionar su modal sin cambiar su estado.'
+              }
+            </p>
+            <div class="mod-day-grid" role="group" aria-label="Gestionar cualquier día del calendario del 1 al 24">
               ${dayButtonsHtml}
             </div>
           </section>
@@ -241,11 +281,11 @@ export function renderModDrawer(state, stats, { confirmRestore = false } = {}) {
               <button type="button" class="mod-btn" data-action="mod-open-all">
                 Abrir todos (24)
               </button>
-              <button type="button" class="mod-btn" data-action="mod-restore-sandbox">
-                Restaurar 1–4
+              <button type="button" class="mod-btn" data-action="mod-open-until-day" data-mod-until-btn>
+                Abrir 1–${simulatedDay}
               </button>
               <button type="button" class="mod-btn" data-action="mod-clear-sandbox">
-                Cerrar todos
+                Cerrar todos (0/24)
               </button>
             </div>
             <button type="button" class="mod-btn mod-btn--primary" data-action="mod-apply-real">
