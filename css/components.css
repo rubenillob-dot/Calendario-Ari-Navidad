@@ -630,6 +630,19 @@
     inset 0 -10px 22px rgba(72, 34, 2, 0.46);
 }
 
+/* Cuando una casilla dorada (Ticket & VIP) está cerrada, tono bronce/oro oscuro sellado para distinguirla claramente de las abiertas */
+.advent-card.theme-gold.is-closed {
+  --card-bg:
+    radial-gradient(ellipse 78% 54% at 50% 36%, rgba(255, 214, 102, 0.22) 0%, transparent 68%),
+    linear-gradient(168deg, #6b430b 0%, #3d2405 100%);
+  --card-border: rgba(255, 223, 112, 0.68);
+  --card-glow: rgba(255, 214, 102, 0.36);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 236, 168, 0.28),
+    inset 0 -10px 22px rgba(18, 9, 2, 0.52);
+}
+
 .advent-card.theme-gold .card-day-num {
   background: rgba(48, 24, 2, 0.82);
   border-color: rgba(255, 242, 168, 0.75);
@@ -1308,6 +1321,12 @@
   box-shadow: var(--shadow-md), var(--shadow-glow-gold);
 }
 
+.ticket-slot-btn.is-closed {
+  background: linear-gradient(135deg, rgba(61, 36, 5, 0.55) 0%, rgba(12, 18, 46, 0.88) 100%);
+  border-style: dashed;
+  border-color: rgba(255, 223, 112, 0.42);
+}
+
 .ticket-slot-btn.is-opened {
   background: linear-gradient(135deg, rgba(244, 182, 63, 0.24) 0%, rgba(16, 24, 58, 0.86) 100%);
   border-color: var(--gold-bright);
@@ -1320,10 +1339,42 @@
 }
 
 .ticket-slot-body {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+}
+
+.ticket-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.ticket-slot-pill--closed {
+  background: rgba(10, 16, 43, 0.72);
+  border: 1px solid rgba(255, 223, 112, 0.36);
+  color: var(--text-soft);
+}
+
+.ticket-slot-pill--opened {
+  background: rgba(200, 25, 40, 0.9);
+  border: 1px solid rgba(255, 230, 128, 0.65);
+  color: #ffffff;
 }
 
 .ticket-slot-day {
@@ -1374,6 +1425,11 @@
 .spotlight-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+}
+
+.spotlight-card.is-closed {
+  border-style: dashed;
+  opacity: 0.94;
 }
 
 .spotlight-card--vip {

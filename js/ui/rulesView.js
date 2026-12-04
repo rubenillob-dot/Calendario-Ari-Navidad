@@ -48,21 +48,32 @@ export function renderRulesView(state = {}, stats = {}, storeApi = null) {
     .map((dayNum, index) => {
       const dayObj = dayMap.get(dayNum);
       const isOpened = openedSet.has(dayNum);
-      const statusText = isOpened ? 'YA ABIERTO · Ticket desvelado' : 'Pendiente · Haz clic para ver detalles';
+      const statusText = isOpened
+        ? 'YA ABIERTO · Ticket desvelado'
+        : 'Casilla cerrada · Pulsa para abrir';
 
       return `
         <button
           type="button"
-          class="ticket-slot-btn${isOpened ? ' is-opened' : ''}"
+          class="ticket-slot-btn${isOpened ? ' is-opened' : ' is-closed'}"
           data-action="open-day"
           data-day="${dayNum}"
-          aria-label="Ver detalles del Ticket Dorado ${index + 1}, Día ${dayNum}"
+          aria-label="${
+            isOpened
+              ? `Ver detalles del Ticket Dorado ${index + 1}, Día ${dayNum}`
+              : `Abrir Ticket Dorado ${index + 1} (cerrado), Día ${dayNum}`
+          }"
         >
           <span class="ticket-slot-icon" aria-hidden="true">
-            ${renderIllustration('goldenTicket')}
+            ${renderIllustration(isOpened ? 'goldenTicket' : 'closedSurprise')}
           </span>
           <span class="ticket-slot-body">
-            <span class="ticket-slot-day">Día ${dayNum} · ${escapeHtml(dayObj?.dateLabel || '')}</span>
+            <span class="ticket-slot-top">
+              <span class="ticket-slot-day">Día ${dayNum} · ${escapeHtml(dayObj?.dateLabel || '')}</span>
+              <span class="ticket-slot-pill ${isOpened ? 'ticket-slot-pill--opened' : 'ticket-slot-pill--closed'}">
+                ${isOpened ? 'Abierto' : 'Cerrado'}
+              </span>
+            </span>
             <span class="ticket-slot-title">Ticket Dorado #${index + 1}</span>
             <span class="ticket-slot-status">${escapeHtml(statusText)}</span>
           </span>
@@ -106,13 +117,13 @@ export function renderRulesView(state = {}, stats = {}, storeApi = null) {
 
         <div class="golden-pass-inner">
           <div class="golden-pass-art card-artwork" aria-hidden="true">
-            ${renderIllustration('goldenTicket')}
+            ${renderIllustration(ticketsOpened > 0 ? 'goldenTicket' : 'closedSurprise')}
           </div>
 
           <div class="golden-pass-copy">
             <span class="golden-pass-kicker">
               ${renderUiIcon('sparkles', 'wood-eyebrow-icon')}
-              <span>Pase Especial de Coleccionista</span>
+              <span>${ticketsOpened > 0 ? 'Pase Especial de Coleccionista' : 'Tickets Cerrados · Por Descubrir'}</span>
             </span>
             <h2 class="golden-pass-title">${escapeHtml(TICKET_DORADO_INFO.title)}</h2>
             <p class="golden-pass-summary">${escapeHtml(TICKET_DORADO_INFO.summary)}</p>
@@ -120,7 +131,7 @@ export function renderRulesView(state = {}, stats = {}, storeApi = null) {
 
           <div class="golden-pass-counter" aria-label="${ticketsOpened} de ${ticketsTotal} Tickets Dorados revelados">
             <span class="golden-pass-counter-num">${ticketsOpened} / ${ticketsTotal}</span>
-            <span class="golden-pass-counter-label">Tickets revelados</span>
+            <span class="golden-pass-counter-label">Tickets abiertos</span>
           </div>
         </div>
       </article>
@@ -132,33 +143,41 @@ export function renderRulesView(state = {}, stats = {}, storeApi = null) {
       <div class="spotlight-grid" aria-label="Eventos estrella del calendario">
         <button
           type="button"
-          class="spotlight-card spotlight-card--vip"
+          class="spotlight-card spotlight-card--vip${vipOpened ? ' is-opened' : ' is-closed'}"
           data-action="open-day"
           data-day="${TICKET_DORADO_INFO.vipDay}"
         >
           <span class="spotlight-art" aria-hidden="true">
-            ${renderIllustration('goldenCrown')}
+            ${renderIllustration(vipOpened ? 'goldenCrown' : 'closedSurprise')}
           </span>
           <span class="spotlight-content">
-            <span class="spotlight-tag">Día ${TICKET_DORADO_INFO.vipDay} · ${vipOpened ? 'YA ABIERTO' : 'JORNADA DORADA'}</span>
-            <span class="spotlight-title">${escapeHtml(vipDay?.title || 'SORTEO VIP')}</span>
-            <span class="spotlight-desc">${escapeHtml(vipDay?.description || '')}</span>
+            <span class="spotlight-tag">Día ${TICKET_DORADO_INFO.vipDay} · ${vipOpened ? 'YA ABIERTO' : 'CERRADA'}</span>
+            <span class="spotlight-title">${escapeHtml(vipOpened ? vipDay?.title || 'SORTEO VIP' : 'Sorpresa cerrada')}</span>
+            <span class="spotlight-desc">${escapeHtml(
+              vipOpened
+                ? vipDay?.description || ''
+                : 'Casilla cerrada. Pulsa para abrir y desvelar esta jornada especial.'
+            )}</span>
           </span>
         </button>
 
         <button
           type="button"
-          class="spotlight-card spotlight-card--finale"
+          class="spotlight-card spotlight-card--finale${finaleOpened ? ' is-opened' : ' is-closed'}"
           data-action="open-day"
           data-day="${TICKET_DORADO_INFO.finaleDay}"
         >
           <span class="spotlight-art" aria-hidden="true">
-            ${renderIllustration('skin1500v')}
+            ${renderIllustration(finaleOpened ? 'skin1500v' : 'closedSurprise')}
           </span>
           <span class="spotlight-content">
-            <span class="spotlight-tag">Día ${TICKET_DORADO_INFO.finaleDay} · ${finaleOpened ? 'YA ABIERTO' : 'GRAN PREMIO FINAL'}</span>
-            <span class="spotlight-title">${escapeHtml(finaleDay?.title || 'SORTEO Skin 1500V')}</span>
-            <span class="spotlight-desc">${escapeHtml(finaleDay?.description || '')}</span>
+            <span class="spotlight-tag">Día ${TICKET_DORADO_INFO.finaleDay} · ${finaleOpened ? 'YA ABIERTO' : 'CERRADA'}</span>
+            <span class="spotlight-title">${escapeHtml(finaleOpened ? finaleDay?.title || 'SORTEO Skin 1500V' : 'Sorpresa cerrada')}</span>
+            <span class="spotlight-desc">${escapeHtml(
+              finaleOpened
+                ? finaleDay?.description || ''
+                : 'Casilla cerrada. Pulsa para abrir y descubrir el gran cierre del calendario.'
+            )}</span>
           </span>
         </button>
       </div>
