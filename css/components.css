@@ -1,0 +1,1617 @@
+/* ==========================================================================
+   ImArixu Navidad — Advent Cards, Calendar Toolbar, Summary & Rules Views
+   NOTA: NO usar ::before en .advent-card/.golden-pass-card ni ::after en
+   .theme-gold/.theme-finale/.golden-pass-card (reservados por motion.css).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Toolbar del Calendario (.calendar-toolbar)
+   ========================================================================== */
+
+.tab-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.calendar-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+}
+
+.toolbar-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.progress-block {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.progress-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.progress-label-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-bright);
+}
+
+.progress-numbers {
+  color: var(--gold-bright);
+  font-weight: 800;
+}
+
+.progress-track {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 12, 32, 0.72);
+  border: 1px solid rgba(255, 223, 112, 0.22);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.48);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #dc2638 0%, #f59e0b 52%, #ffe680 100%);
+  box-shadow: 0 0 14px rgba(255, 214, 102, 0.55);
+  transition: width 380ms var(--ease-out);
+}
+
+/* Banner discreto cuando Modo Moderador está activo */
+.mod-active-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(220, 38, 56, 0.22) 0%, rgba(124, 58, 237, 0.22) 100%);
+  border: 1px solid rgba(255, 214, 102, 0.45);
+  font-size: 0.84rem;
+  color: #fff6e0;
+}
+
+.mod-banner-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mod-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--ribbon-red);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mod-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 21, 52, 0.74);
+  border: 1px solid rgba(255, 223, 112, 0.45);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background var(--dur-fast) var(--ease-smooth), transform var(--dur-fast) var(--ease-out);
+}
+
+.mod-banner-btn:hover {
+  background: rgba(255, 223, 112, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Filtros por categoría */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 18, 44, 0.65);
+  border: 1px solid var(--surface-border);
+  color: var(--text-soft);
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition:
+    background var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.filter-pill:hover {
+  background: rgba(25, 38, 86, 0.85);
+  border-color: rgba(255, 223, 112, 0.35);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.filter-pill.is-active,
+.filter-pill[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(255, 214, 102, 0.22) 0%, rgba(220, 38, 56, 0.28) 100%);
+  border-color: var(--gold-border);
+  color: #fffaf0;
+  box-shadow: 0 0 16px rgba(255, 214, 102, 0.22);
+}
+
+.filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.filter-dot--all { background: var(--gold-bright); }
+.filter-dot--setup { background: var(--setup-border); }
+.filter-dot--twitch { background: var(--twitch-border); }
+.filter-dot--gold { background: var(--gold-border); }
+.filter-dot--special { background: var(--frost-border); }
+
+.filter-count {
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   2. Cuadrícula del Calendario (6 filas × 4 columnas en escritorio)
+   ========================================================================== */
+
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 959px) {
+  .advent-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .advent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+/* Slot contenedor para que el lazo rojo superior respire sin recortarse */
+.advent-card-slot {
+  position: relative;
+  min-width: 0;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-bow {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: 56px;
+  height: 28px;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(5, 8, 22, 0.52));
+  transition: transform 320ms var(--ease-elastic);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .advent-card-slot:hover .card-bow {
+    transform: translate3d(-50%, -5px, 0) scale(1.03);
+  }
+}
+
+.card-bow-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   3. Tarjeta Artesanal (.advent-card)
+   ========================================================================== */
+
+.advent-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 218px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 18px 14px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--card-border, rgba(255, 255, 255, 0.24));
+  background: var(--card-bg, linear-gradient(165deg, #1b2a5c 0%, #10193b 100%));
+  color: var(--card-fg, var(--text-light));
+  text-align: center;
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -10px 22px rgba(4, 8, 22, 0.34);
+  isolation: isolate;
+}
+
+.advent-card:hover {
+  box-shadow:
+    0 18px 36px rgba(3, 6, 18, 0.65),
+    0 0 24px var(--card-glow, rgba(255, 223, 112, 0.24)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Capa de nieve ondulada interior en el borde superior */
+.card-snow-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.card-snow-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Texturas y ornamentos sutiles de coleccionista (variantes 1..4) */
+.card-ornament-layer {
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--radius-md) - 5px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-variant-1 .card-ornament-layer {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-variant-2 .card-ornament-layer {
+  border: 1px dashed rgba(255, 240, 180, 0.2);
+}
+
+.card-variant-3 .card-ornament-layer {
+  background:
+    radial-gradient(circle 1.4px at 14% 26%, rgba(255, 255, 255, 0.24) 50%, transparent 100%),
+    radial-gradient(circle 1.6px at 86% 24%, rgba(255, 240, 180, 0.26) 50%, transparent 100%),
+    radial-gradient(circle 1.3px at 84% 74%, rgba(255, 255, 255, 0.2) 50%, transparent 100%),
+    radial-gradient(circle 1.5px at 16% 78%, rgba(255, 240, 180, 0.22) 50%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.card-variant-4 .card-ornament-layer {
+  border: 1px solid rgba(255, 235, 160, 0.22);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+/* Cabecera de la casilla: medallón de día + insignias */
+.card-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+}
+
+.card-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: rgba(8, 13, 34, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+  flex-shrink: 0;
+}
+
+.card-top-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: calc(100% - 36px);
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 14, 34, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fbff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+.card-value-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #fff3b0 0%, #ffd23f 100%);
+  border: 1px solid #9a5804;
+  color: #2b1602;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #ff4757 0%, #c81928 100%);
+  border: 1px solid #ffe680;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.6);
+}
+
+/* Ilustración central */
+.card-artwork-wrap {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 8px;
+  min-height: 92px;
+}
+
+.card-artwork {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 8px 12px rgba(4, 8, 22, 0.42));
+}
+
+.card-artwork-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Destellos decorativos (.sparkle-dot) para tarjetas doradas y gran final */
+.card-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sparkle-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #fff7c2;
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 230, 128, 0.9));
+}
+
+.sparkle-dot--1 { top: 26%; left: 11%; --sparkle-delay: 0s; }
+.sparkle-dot--2 { top: 20%; right: 12%; width: 9px; height: 9px; --sparkle-delay: 0.9s; }
+.sparkle-dot--3 { bottom: 32%; right: 10%; width: 10px; height: 10px; --sparkle-delay: 1.7s; }
+
+/* Título inferior de la casilla */
+.card-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.card-title {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--card-title-color, #ffffff);
+  text-shadow: 0 2px 6px rgba(5, 8, 20, 0.65);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.card-title--long {
+  font-size: 0.84rem;
+  line-height: 1.16;
+}
+
+/* ==========================================================================
+   4. Temas por Categoría
+   ========================================================================== */
+
+/* Setup Navideño (verde oscuro navideño) */
+.advent-card.theme-setup {
+  --card-bg:
+    radial-gradient(ellipse 80% 55% at 50% 35%, rgba(56, 178, 121, 0.28) 0%, transparent 72%),
+    linear-gradient(168deg, var(--setup-bg-1) 0%, var(--setup-bg-2) 100%);
+  --card-border: var(--setup-border);
+  --card-glow: rgba(56, 178, 121, 0.36);
+  --card-title-color: #fdfbf7;
+}
+
+.advent-card.theme-setup .card-badge {
+  background: rgba(6, 36, 22, 0.72);
+  border-color: rgba(110, 231, 183, 0.4);
+  color: #d1fae5;
+}
+
+/* Twitch & Subs (morado Twitch vibrante) */
+.advent-card.theme-twitch {
+  --card-bg:
+    radial-gradient(ellipse 80% 58% at 50% 34%, rgba(184, 146, 255, 0.32) 0%, transparent 70%),
+    linear-gradient(168deg, var(--twitch-bg-1) 0%, var(--twitch-bg-2) 100%);
+  --card-border: var(--twitch-border);
+  --card-glow: rgba(145, 70, 255, 0.45);
+  --card-title-color: #ffffff;
+}
+
+.advent-card.theme-twitch .card-badge {
+  background: rgba(34, 11, 74, 0.72);
+  border-color: rgba(216, 180, 254, 0.48);
+  color: #f3e8ff;
+}
+
+/* Ticket Dorado & SORTEO VIP (dorado radiante + contraste WCAG AA+) */
+.advent-card.theme-gold {
+  --card-bg:
+    radial-gradient(ellipse 85% 60% at 50% 34%, rgba(255, 245, 180, 0.42) 0%, transparent 66%),
+    linear-gradient(165deg, #f5b932 0%, var(--gold-bg-1) 42%, var(--gold-bg-2) 100%);
+  --card-border: var(--gold-border);
+  --card-glow: rgba(255, 223, 112, 0.55);
+  box-shadow:
+    var(--shadow-md),
+    0 0 26px rgba(255, 214, 102, 0.28),
+    inset 0 1px 0 rgba(255, 252, 224, 0.55),
+    inset 0 -10px 22px rgba(72, 34, 2, 0.46);
+}
+
+.advent-card.theme-gold .card-day-num {
+  background: rgba(48, 24, 2, 0.82);
+  border-color: rgba(255, 242, 168, 0.75);
+  color: #fff6c9;
+}
+
+.advent-card.theme-gold .card-badge {
+  background: rgba(48, 24, 2, 0.8);
+  border-color: rgba(255, 236, 153, 0.65);
+  color: #fff6c9;
+}
+
+.advent-card.theme-gold .card-title {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(42, 21, 2, 0.82);
+  border: 1px solid rgba(255, 236, 153, 0.52);
+  color: #fff8d6;
+  text-shadow: none;
+  box-shadow: 0 4px 12px rgba(42, 20, 2, 0.35);
+}
+
+/* 500 Pavos (azul invernal brillante) */
+.advent-card.theme-frost {
+  --card-bg:
+    radial-gradient(ellipse 82% 58% at 50% 34%, rgba(103, 198, 255, 0.34) 0%, transparent 70%),
+    linear-gradient(168deg, var(--frost-bg-1) 0%, var(--frost-bg-2) 100%);
+  --card-border: var(--frost-border);
+  --card-glow: rgba(103, 198, 255, 0.44);
+  --card-title-color: #f8fbff;
+}
+
+.advent-card.theme-frost .card-badge {
+  background: rgba(7, 29, 58, 0.76);
+  border-color: rgba(147, 219, 255, 0.46);
+  color: #e0f2fe;
+}
+
+/* Grinch Especial (verde Grinch + acento lima navideño) */
+.advent-card.theme-grinch {
+  --card-bg:
+    radial-gradient(ellipse 80% 56% at 50% 36%, rgba(134, 239, 86, 0.28) 0%, transparent 70%),
+    linear-gradient(168deg, var(--grinch-bg-1) 0%, var(--grinch-bg-2) 100%);
+  --card-border: var(--grinch-border);
+  --card-glow: rgba(134, 239, 86, 0.4);
+  --card-title-color: #f4ffe8;
+}
+
+.advent-card.theme-grinch .card-badge {
+  background: linear-gradient(135deg, #c81928 0%, #8e0d19 100%);
+  border-color: #bef264;
+  color: #ffffff;
+}
+
+/* Gran Cierre Día 24: SORTEO Skin 1500V (azul real invernal + marco dorado brillante) */
+.advent-card.theme-finale {
+  --card-bg:
+    radial-gradient(ellipse 86% 62% at 50% 30%, rgba(107, 209, 255, 0.38) 0%, transparent 64%),
+    radial-gradient(ellipse 75% 45% at 50% 90%, rgba(255, 217, 102, 0.26) 0%, transparent 72%),
+    linear-gradient(165deg, var(--finale-bg-1) 0%, var(--finale-bg-2) 100%);
+  --card-border: var(--finale-border);
+  --card-glow: rgba(255, 217, 102, 0.62);
+  border-width: 2.5px;
+  box-shadow:
+    var(--shadow-lg),
+    0 0 32px rgba(255, 217, 102, 0.34),
+    inset 0 1px 0 rgba(255, 248, 200, 0.55);
+}
+
+.advent-card.theme-finale .card-day-num {
+  background: linear-gradient(135deg, #ffe680 0%, #e8a724 100%);
+  border-color: #fff9db;
+  color: #2b1602;
+}
+
+.advent-card.theme-finale .card-badge {
+  background: linear-gradient(135deg, #dc2638 0%, #991322 100%);
+  border-color: #ffe680;
+  color: #fff9db;
+}
+
+.advent-card.theme-finale .card-title {
+  color: #fff6c9;
+  text-shadow: 0 2px 10px rgba(10, 14, 42, 0.85);
+}
+
+/* Fallback temático si los días 1-4 se cierran en sandbox */
+.advent-card.theme-opened-gold {
+  --card-bg:
+    radial-gradient(ellipse 82% 56% at 50% 35%, rgba(255, 232, 140, 0.3) 0%, transparent 70%),
+    linear-gradient(168deg, #a6491d 0%, #642113 100%);
+  --card-border: rgba(255, 223, 112, 0.62);
+  --card-glow: rgba(255, 214, 102, 0.38);
+}
+
+/* ==========================================================================
+   5. Estado "YA ABIERTO" (.advent-card.is-opened)
+   Fondo dorado cálido iluminado + sello rojo inclinado en el centro
+   ========================================================================== */
+
+.advent-card.is-opened {
+  --card-bg:
+    radial-gradient(circle at 50% 42%, rgba(255, 252, 228, 0.65) 0%, transparent 56%),
+    linear-gradient(165deg, var(--opened-bg-1) 0%, var(--opened-bg-2) 52%, var(--opened-bg-3) 100%);
+  --card-border: #fff3b0;
+  --card-glow: rgba(255, 223, 112, 0.55);
+  box-shadow:
+    var(--shadow-md),
+    0 0 26px rgba(255, 214, 102, 0.32),
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -12px 24px rgba(138, 69, 6, 0.42);
+}
+
+.advent-card.is-opened .card-day-num {
+  background: rgba(45, 24, 5, 0.86);
+  border-color: rgba(255, 248, 200, 0.7);
+  color: #fff6d1;
+}
+
+.advent-card.is-opened .card-badge {
+  background: rgba(45, 24, 5, 0.74);
+  border-color: rgba(255, 246, 204, 0.5);
+  color: #fff6d1;
+}
+
+.advent-card.is-opened .card-artwork-wrap {
+  opacity: 0.46;
+  filter: saturate(0.82);
+}
+
+.advent-card.is-opened .card-title {
+  background: rgba(255, 249, 224, 0.6);
+  border: 1px solid rgba(112, 58, 6, 0.24);
+  border-radius: var(--radius-xs);
+  padding: 3px 9px;
+  color: #1d1003;
+  text-shadow: none;
+  opacity: 1;
+  box-shadow: 0 1px 4px rgba(84, 42, 4, 0.16);
+}
+
+/* Sello rojo inclinado estilo tampón festivo */
+.opened-stamp {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 7;
+  max-width: calc(100% - 12px);
+  --stamp-rot: -9deg;
+  transform: translate(-50%, -50%) rotate(var(--stamp-rot));
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(200, 25, 40, 0.94);
+  border: 2.5px solid #fff3d6;
+  box-shadow:
+    0 0 0 2.5px var(--stamp-red),
+    0 8px 18px rgba(74, 8, 16, 0.52),
+    inset 0 1px 0 rgba(255, 205, 210, 0.4);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgba(68, 4, 12, 0.72);
+}
+
+/* Override para que la animación stampSlam mantenga el centrado absoluto */
+.opened-stamp-anchor {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.opened-stamp-anchor .opened-stamp {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: rotate(var(--stamp-rot));
+}
+
+/* Estado Modo Misterio del Moderador */
+.advent-card.is-mystery {
+  --card-bg:
+    radial-gradient(ellipse 78% 58% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, transparent 72%),
+    linear-gradient(168deg, #1b2252 0%, #0d1333 100%);
+  --card-border: rgba(184, 146, 255, 0.42);
+  --card-glow: rgba(184, 146, 255, 0.32);
+}
+
+.mystery-emblem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, rgba(184, 146, 255, 0.34) 0%, rgba(15, 23, 62, 0.85) 100%);
+  border: 2px dashed rgba(255, 223, 112, 0.56);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(4, 7, 20, 0.45);
+}
+
+.mystery-emblem-icon {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ribbon-red);
+  border: 1.5px solid #ffe680;
+  color: #ffffff;
+}
+
+.card-subtitle-mystery {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Estado vacío por filtro */
+.calendar-empty {
+  padding: 36px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  border: 1px dashed var(--surface-border-strong);
+  text-align: center;
+  color: var(--text-soft);
+}
+
+/* ==========================================================================
+   6. Vista Resumen de Premios (.summary-view)
+   ========================================================================== */
+
+.summary-view {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.summary-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .summary-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+}
+
+.stat-card--gold {
+  border-color: rgba(255, 223, 112, 0.42);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 223, 112, 0.14) 0%, transparent 60%),
+    var(--surface-glass);
+}
+
+.stat-card--twitch {
+  border-color: rgba(184, 146, 255, 0.38);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(145, 70, 255, 0.16) 0%, transparent 60%),
+    var(--surface-glass);
+}
+
+.stat-card--frost {
+  border-color: rgba(103, 198, 255, 0.38);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(103, 198, 255, 0.16) 0%, transparent 60%),
+    var(--surface-glass);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-card-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-bright);
+}
+
+.stat-card-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-light);
+}
+
+.stat-card-sub {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.summary-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 820px) {
+  .summary-categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+.category-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-block--setup { border-top: 3px solid var(--setup-border); }
+.category-block--twitch { border-top: 3px solid var(--twitch-border); }
+.category-block--gold { border-top: 3px solid var(--gold-border); }
+.category-block--special { border-top: 3px solid var(--frost-border); }
+
+.category-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.category-block-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.category-block-desc {
+  margin-top: 3px;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+}
+
+.category-progress-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 16, 43, 0.72);
+  border: 1px solid var(--surface-border-strong);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.summary-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-day-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 15, 38, 0.62);
+  border: 1px solid rgba(215, 226, 248, 0.12);
+  text-align: left;
+  transition:
+    background var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.summary-day-item:hover {
+  background: rgba(24, 36, 82, 0.82);
+  border-color: rgba(255, 223, 112, 0.45);
+  transform: translateX(3px);
+}
+
+.summary-day-item.is-opened {
+  background: linear-gradient(90deg, rgba(244, 182, 63, 0.16) 0%, rgba(12, 19, 48, 0.7) 100%);
+  border-color: rgba(255, 223, 112, 0.34);
+}
+
+.summary-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.summary-day-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summary-day-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.summary-day-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-day-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-day-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.summary-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.summary-status-pill--opened {
+  background: rgba(200, 25, 40, 0.85);
+  border: 1px solid rgba(255, 230, 128, 0.65);
+  color: #ffffff;
+}
+
+.summary-status-pill--ready {
+  background: rgba(56, 178, 121, 0.24);
+  border: 1px solid rgba(56, 178, 121, 0.55);
+  color: #a7f3d0;
+}
+
+.summary-status-pill--pending {
+  background: rgba(158, 177, 214, 0.14);
+  border: 1px solid rgba(158, 177, 214, 0.28);
+  color: var(--text-soft);
+}
+
+/* ==========================================================================
+   7. Vista Ticket Dorado y Reglas (.rules-view)
+   ========================================================================== */
+
+.rules-view {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Tarjeta coleccionable foil dorado (NO usar ::before ni ::after!) */
+.golden-pass-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: clamp(22px, 3.6vw, 34px);
+  background:
+    radial-gradient(ellipse 52% 68% at 14% 22%, rgba(255, 242, 178, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 56% at 88% 85%, rgba(232, 167, 36, 0.26) 0%, transparent 64%),
+    linear-gradient(135deg, #472805 0%, #6d3f07 34%, #874e08 62%, #522d04 100%);
+  border: 2px solid var(--gold-border);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 38px rgba(255, 214, 102, 0.24),
+    inset 0 1px 0 rgba(255, 250, 214, 0.52);
+  color: #fffaf0;
+  isolation: isolate;
+}
+
+.golden-pass-inner {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(96px, 128px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 780px) {
+  .golden-pass-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+.golden-pass-art {
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: rgba(34, 18, 2, 0.45);
+  border: 1.5px solid rgba(255, 236, 153, 0.55);
+  padding: 10px;
+  box-shadow: inset 0 0 18px rgba(255, 214, 102, 0.22);
+}
+
+.golden-pass-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.golden-pass-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(36, 18, 2, 0.72);
+  border: 1px solid rgba(255, 236, 153, 0.6);
+  color: #ffe88c;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .golden-pass-kicker {
+    margin: 0 auto;
+  }
+}
+
+.golden-pass-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fffdf5;
+  text-shadow: 0 2px 10px rgba(45, 20, 2, 0.65);
+}
+
+.golden-pass-summary {
+  font-size: 0.94rem;
+  color: #fff4d6;
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.golden-pass-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 136px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(34, 18, 2, 0.74);
+  border: 1.5px solid rgba(255, 230, 128, 0.65);
+  text-align: center;
+}
+
+.golden-pass-counter-num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  line-height: 1;
+}
+
+.golden-pass-counter-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fde68a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Strip de los 3 Tickets Dorados + VIP (Día 18) + Gran Cierre (Día 24) */
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .tickets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ticket-slot-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 223, 112, 0.36);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-fast) var(--ease-elastic),
+    border-color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-fast) var(--ease-smooth);
+}
+
+.ticket-slot-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+  box-shadow: var(--shadow-md), var(--shadow-glow-gold);
+}
+
+.ticket-slot-btn.is-opened {
+  background: linear-gradient(135deg, rgba(244, 182, 63, 0.24) 0%, rgba(16, 24, 58, 0.86) 100%);
+  border-color: var(--gold-bright);
+}
+
+.ticket-slot-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.ticket-slot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ticket-slot-day {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.ticket-slot-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.ticket-slot-status {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* Destacados VIP (Día 18) y Gran Cierre Skin 1500V (Día 24) */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spotlight-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  border: 1.5px solid var(--surface-border-strong);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-fast) var(--ease-elastic), box-shadow var(--dur-fast) var(--ease-smooth);
+}
+
+.spotlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+}
+
+.spotlight-card--vip {
+  background: linear-gradient(140deg, rgba(232, 167, 36, 0.26) 0%, rgba(18, 26, 62, 0.9) 100%);
+  border-color: rgba(255, 223, 112, 0.55);
+}
+
+.spotlight-card--finale {
+  background: linear-gradient(140deg, rgba(22, 78, 140, 0.64) 0%, rgba(36, 25, 99, 0.92) 100%);
+  border-color: rgba(255, 217, 102, 0.65);
+}
+
+.spotlight-art {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 14px rgba(4, 8, 22, 0.45));
+}
+
+.spotlight-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.spotlight-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.spotlight-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.spotlight-desc {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+/* Bloque de reglas transparentes */
+.rules-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 26px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.rules-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rules-card-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.rules-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .rules-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: rgba(9, 15, 38, 0.64);
+  border: 1px solid rgba(215, 226, 248, 0.12);
+}
+
+.rule-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 223, 112, 0.14);
+  border: 1px solid rgba(255, 223, 112, 0.34);
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.rule-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rule-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.rule-text {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.48;
+}
+
+.rules-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(123, 58, 237, 0.32) 0%, rgba(16, 26, 62, 0.88) 100%);
+  border: 1px solid rgba(184, 146, 255, 0.45);
+}
+
+.rules-cta-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rules-cta-sub {
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.btn-twitch-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #9146ff 0%, #6d28d9 100%);
+  border: 1.5px solid rgba(232, 213, 255, 0.52);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.48);
+  transition: transform var(--dur-fast) var(--ease-elastic), background var(--dur-fast) var(--ease-smooth);
+}
+
+.btn-twitch-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #a366ff 0%, #7c3aed 100%);
+}
+
+.btn-twitch-primary svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Ajustes móviles para tarjetas compactas y súper legibles */
+@media (max-width: 639px) {
+  .advent-card {
+    min-height: 194px;
+    padding: 16px 10px 12px;
+  }
+
+  .card-bow {
+    width: 48px;
+    height: 24px;
+  }
+
+  .card-day-num {
+    min-width: 26px;
+    height: 26px;
+    font-size: 0.88rem;
+  }
+
+  .card-artwork-wrap {
+    min-height: 76px;
+    padding: 4px 0 6px;
+  }
+
+  .card-artwork {
+    width: 66px;
+    height: 66px;
+  }
+
+  .card-title {
+    font-size: 0.84rem;
+  }
+
+  .card-title--long {
+    font-size: 0.76rem;
+  }
+
+  .opened-stamp {
+    font-size: 0.72rem;
+    padding: 5px 9px;
+  }
+
+  .summary-day-item {
+    grid-template-columns: 34px 28px minmax(0, 1fr);
+  }
+
+  .summary-status-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .spotlight-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .spotlight-art {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ticket-slot-btn {
+    padding: 13px 14px;
+    gap: 12px;
+  }
+
+  .ticket-slot-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-fx="soft"] .advent-card-slot:hover .card-bow {
+    transform: translate3d(-50%, -2px, 0);
+  }
+}
+
+html[data-fx="soft"] .card-bow {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+html[data-fx="off"] .card-bow,
+html[data-fx="off"] .progress-fill,
+html[data-fx="off"] .mod-banner-btn,
+html[data-fx="off"] .filter-pill,
+html[data-fx="off"] .summary-day-item,
+html[data-fx="off"] .ticket-slot-btn,
+html[data-fx="off"] .spotlight-card,
+html[data-fx="off"] .btn-twitch-primary {
+  transition: none !important;
+}
+
+html[data-fx="off"] .advent-card-slot:hover .card-bow {
+  transform: translate3d(-50%, 0, 0) !important;
+}
+
+html[data-fx="off"] .mod-banner-btn:hover,
+html[data-fx="off"] .filter-pill:hover,
+html[data-fx="off"] .summary-day-item:hover,
+html[data-fx="off"] .ticket-slot-btn:hover,
+html[data-fx="off"] .spotlight-card:hover,
+html[data-fx="off"] .btn-twitch-primary:hover {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-bow,
+  .progress-fill,
+  .mod-banner-btn,
+  .filter-pill,
+  .summary-day-item,
+  .ticket-slot-btn,
+  .spotlight-card,
+  .btn-twitch-primary {
+    transition: none !important;
+  }
+
+  .advent-card-slot:hover .card-bow {
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  .mod-banner-btn:hover,
+  .filter-pill:hover,
+  .summary-day-item:hover,
+  .ticket-slot-btn:hover,
+  .spotlight-card:hover,
+  .btn-twitch-primary:hover {
+    transform: none !important;
+  }
+}

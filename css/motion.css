@@ -1,0 +1,707 @@
+/* ==========================================================================
+   ImArixu Navidad — Motion & Fluid Animations (60fps GPU-Composited)
+   Curvas naturales, brillos festivos y degradación accesible.
+   Solo anima propiedades compuestas (transform, opacity) + width del tab pill.
+   ========================================================================== */
+
+:root {
+  --ease-spring-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. Entrada escalonada de casillas (capada a 380ms)
+   ========================================================================== */
+
+.advent-card.is-entering,
+.golden-pass-card.is-entering {
+  animation: cardEntrance 420ms var(--ease-spring-out) both;
+  animation-delay: min(calc(var(--stagger-index, 0) * 26ms), 380ms);
+  will-change: transform, opacity;
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   2. Hover elástico, micro-rebote de icono y brillo especular radial
+   ========================================================================== */
+
+.advent-card,
+.golden-pass-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 320ms var(--ease-elastic);
+}
+
+.advent-card .card-artwork,
+.golden-pass-card .card-artwork {
+  transition: transform 360ms var(--ease-elastic);
+  transform-origin: center center;
+}
+
+/* Brillo especular radial controlado por --mx / --my (js/motion.js) */
+.advent-card::before,
+.golden-pass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 250, 224, 0.24) 0%,
+    rgba(255, 223, 112, 0.09) 42%,
+    transparent 72%
+  );
+  transition: opacity var(--dur-base) var(--ease-smooth);
+}
+
+.advent-card.theme-twitch::before {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(243, 232, 255, 0.24) 0%,
+    rgba(184, 146, 255, 0.11) 42%,
+    transparent 72%
+  );
+}
+
+.advent-card.theme-frost::before {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(248, 251, 255, 0.26) 0%,
+    rgba(103, 198, 255, 0.12) 42%,
+    transparent 72%
+  );
+}
+
+.advent-card.theme-setup::before,
+.advent-card.theme-grinch::before {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(240, 255, 244, 0.22) 0%,
+    rgba(134, 239, 86, 0.1) 42%,
+    transparent 72%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .advent-card:hover:not(:disabled),
+  .golden-pass-card:hover:not(:disabled) {
+    transform: translate3d(0, -5px, 0) scale(1.015);
+  }
+
+  .advent-card:hover:not(:disabled)::before,
+  .golden-pass-card:hover:not(:disabled)::before,
+  .advent-card.is-glint-active::before,
+  .golden-pass-card.is-glint-active::before {
+    opacity: 1;
+  }
+
+  .advent-card:hover:not(:disabled) .card-artwork,
+  .golden-pass-card:hover:not(:disabled) .card-artwork {
+    transform: translate3d(0, -3px, 0) scale(1.075) rotate(-2.5deg);
+  }
+}
+
+.advent-card:active:not(:disabled),
+.golden-pass-card:active:not(:disabled) {
+  transform: translate3d(0, -1px, 0) scale(0.985);
+  transition-duration: 120ms;
+}
+
+/* ==========================================================================
+   3. Brillo dorado continuo con destellos (Ticket Dorado, Sorteo VIP y Día 24)
+   ========================================================================== */
+
+.advent-card.theme-gold::after,
+.golden-pass-card::after,
+.advent-card.theme-finale::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 56%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    106deg,
+    transparent 16%,
+    rgba(255, 246, 206, 0.08) 34%,
+    rgba(255, 238, 160, 0.34) 48%,
+    rgba(255, 255, 255, 0.48) 52%,
+    rgba(255, 223, 112, 0.16) 62%,
+    transparent 82%
+  );
+  transform: translate3d(-165%, 0, 0) skewX(-18deg);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: goldSparkleSweep 4.8s var(--ease-smooth) infinite;
+}
+
+.golden-pass-card::after {
+  animation-duration: 5.2s;
+  animation-delay: 0.9s;
+}
+
+.advent-card.theme-finale::after {
+  background: linear-gradient(
+    106deg,
+    transparent 14%,
+    rgba(219, 234, 254, 0.1) 32%,
+    rgba(255, 230, 128, 0.36) 47%,
+    rgba(255, 255, 255, 0.54) 52%,
+    rgba(184, 146, 255, 0.18) 64%,
+    transparent 84%
+  );
+  animation-duration: 5.4s;
+  animation-delay: 1.5s;
+}
+
+@keyframes goldSparkleSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-165%, 0, 0) skewX(-18deg);
+  }
+  7% {
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  38% {
+    opacity: 0;
+    transform: translate3d(265%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(265%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Destellos decorativos (.sparkle-dot) */
+.sparkle-dot {
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: sparklePulse 2.8s var(--ease-smooth) infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+}
+
+.sparkle-dot:nth-of-type(2n) {
+  animation-delay: var(--sparkle-delay, 0.85s);
+  animation-duration: 3.3s;
+}
+
+.sparkle-dot:nth-of-type(3n) {
+  animation-delay: var(--sparkle-delay, 1.65s);
+  animation-duration: 2.5s;
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.72) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(22deg);
+  }
+}
+
+/* Pulso cálido discreto para el indicador de día disponible hoy */
+.today-pulse,
+.advent-card.is-today .today-badge {
+  animation: todayWarmPulse 2.6s var(--ease-smooth) infinite;
+}
+
+@keyframes todayWarmPulse {
+  0%,
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+}
+
+/* ==========================================================================
+   4. Sello "YA ABIERTO" (impacto elástico stampSlam)
+   ========================================================================== */
+
+.advent-card.is-just-opened .opened-stamp,
+.modal-stamp.is-fresh-stamp {
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: stampSlam 520ms var(--ease-elastic) both;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(2.15) rotate(calc(var(--stamp-rot, -9deg) - 10deg));
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(0.88) rotate(calc(var(--stamp-rot, -9deg) + 2deg));
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.06) rotate(calc(var(--stamp-rot, -9deg) - 1deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--stamp-rot, -9deg));
+  }
+}
+
+/* ==========================================================================
+   5. Transición de pestañas (.tab-indicator + .tab-panel)
+   ========================================================================== */
+
+.tab-indicator {
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.tab-indicator[data-ready="true"] {
+  opacity: 1;
+  transition:
+    transform 320ms var(--ease-spring-out),
+    width 320ms var(--ease-spring-out),
+    opacity 180ms var(--ease-smooth);
+}
+
+.tab-panel.is-entering {
+  animation: panelSlideIn 320ms var(--ease-spring-out) both;
+  will-change: transform, opacity;
+}
+
+@keyframes panelSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   6. Modal elástico + revelación de ilustración (artworkPopIn)
+   ========================================================================== */
+
+.modal-backdrop.is-open {
+  animation: backdropFadeIn 240ms var(--ease-out) both;
+}
+
+.modal-backdrop.is-closing {
+  animation: backdropFadeOut 190ms var(--ease-smooth) both;
+  pointer-events: none;
+}
+
+.modal-dialog.is-open {
+  will-change: transform, opacity;
+  animation: modalElasticIn 400ms var(--ease-elastic) both;
+}
+
+.modal-dialog.is-closing {
+  will-change: transform, opacity;
+  animation: modalElasticOut 190ms var(--ease-smooth) both;
+  pointer-events: none;
+}
+
+.modal-dialog.is-open .modal-artwork,
+.modal-artwork.is-entering {
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: artworkPopIn 480ms var(--ease-elastic) 80ms both;
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes modalElasticIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes modalElasticOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+}
+
+@keyframes artworkPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.66) rotate(-7deg);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   7. Partículas de celebración (triggerCelebrationBurst)
+   ========================================================================== */
+
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 40;
+}
+
+.burst-particle {
+  position: absolute;
+  left: var(--bx, 50%);
+  top: var(--by, 50%);
+  width: var(--burst-size, 10px);
+  height: var(--burst-size, 10px);
+  pointer-events: none;
+  background-color: var(--burst-color, var(--gold-bright));
+  box-shadow: 0 0 10px var(--burst-color, var(--gold-bright));
+  will-change: transform, opacity;
+  animation: burstFly var(--burst-dur, 680ms) var(--ease-spring-out) var(--burst-delay, 0ms) both;
+}
+
+.burst-particle--star {
+  clip-path: polygon(
+    50% 0%,
+    63% 37%,
+    100% 50%,
+    63% 63%,
+    50% 100%,
+    37% 63%,
+    0% 50%,
+    37% 37%
+  );
+}
+
+.burst-particle--spark {
+  clip-path: polygon(50% 0%, 82% 50%, 50% 100%, 18% 50%);
+}
+
+.burst-particle--dot {
+  border-radius: 50%;
+}
+
+@keyframes burstFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.25) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(
+        calc(-50% + var(--tx, 0px) * 0.36),
+        calc(-50% + var(--ty, 0px) * 0.36),
+        0
+      )
+      scale(1.16)
+      rotate(calc(var(--rot, 140deg) * 0.35));
+  }
+  72% {
+    opacity: 0.9;
+    transform: translate3d(
+        calc(-50% + var(--tx, 0px) * 0.9),
+        calc(-50% + var(--ty, 0px) * 0.9 + 6px),
+        0
+      )
+      scale(0.86)
+      rotate(calc(var(--rot, 140deg) * 0.85));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--tx, 0px)),
+        calc(-50% + var(--ty, 0px) + 18px),
+        0
+      )
+      scale(0.18)
+      rotate(var(--rot, 140deg));
+  }
+}
+
+/* ==========================================================================
+   8. Micro-rebote de botón copiar (.btn-copy.is-copied)
+   ========================================================================== */
+
+.btn-copy {
+  transition: transform var(--dur-fast) var(--ease-elastic);
+}
+
+.btn-copy.is-copied {
+  animation: copyPop 360ms var(--ease-elastic) both;
+}
+
+@keyframes copyPop {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(0.91);
+  }
+  68% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   9. Toasts (.toast-item / .toast-item.is-leaving)
+   ========================================================================== */
+
+.toast-item {
+  will-change: transform, opacity;
+  animation: toastSlideIn 320ms var(--ease-elastic) both;
+}
+
+.toast-item.is-leaving {
+  pointer-events: none;
+  animation: toastSlideOut 210ms var(--ease-smooth) both;
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+}
+
+/* ==========================================================================
+   10. Degradación impecable: data-fx="soft" | data-fx="off" | reduced-motion
+   ========================================================================== */
+
+/* Modo SOFT: sin brillos continuos ni glint radial/inclinación; transiciones calmadas */
+html[data-fx="soft"] .advent-card.theme-gold::after,
+html[data-fx="soft"] .golden-pass-card::after,
+html[data-fx="soft"] .advent-card.theme-finale::after,
+html[data-fx="soft"] .sparkle-dot,
+html[data-fx="soft"] .today-pulse,
+html[data-fx="soft"] .advent-card.is-today .today-badge {
+  animation: none;
+}
+
+html[data-fx="soft"] .advent-card.theme-gold::after,
+html[data-fx="soft"] .golden-pass-card::after,
+html[data-fx="soft"] .advent-card.theme-finale::after,
+html[data-fx="soft"] .advent-card::before,
+html[data-fx="soft"] .golden-pass-card::before {
+  opacity: 0 !important;
+}
+
+html[data-fx="soft"] .sparkle-dot {
+  opacity: 0.72;
+}
+
+html[data-fx="soft"] .advent-card,
+html[data-fx="soft"] .golden-pass-card {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-fx="soft"] .advent-card:hover:not(:disabled),
+  html[data-fx="soft"] .golden-pass-card:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  html[data-fx="soft"] .advent-card:hover:not(:disabled) .card-artwork,
+  html[data-fx="soft"] .golden-pass-card:hover:not(:disabled) .card-artwork {
+    transform: scale(1.03);
+  }
+}
+
+html[data-fx="soft"] .modal-dialog.is-open {
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease-out);
+}
+
+html[data-fx="soft"] .modal-dialog.is-open .modal-artwork,
+html[data-fx="soft"] .modal-artwork.is-entering {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Modo OFF: sin animaciones, sin brillos, sin tilt ni bursts; UI instantánea */
+html[data-fx="off"] .advent-card.is-entering,
+html[data-fx="off"] .golden-pass-card.is-entering,
+html[data-fx="off"] .advent-card.theme-gold::after,
+html[data-fx="off"] .golden-pass-card::after,
+html[data-fx="off"] .advent-card.theme-finale::after,
+html[data-fx="off"] .sparkle-dot,
+html[data-fx="off"] .today-pulse,
+html[data-fx="off"] .advent-card.is-today .today-badge,
+html[data-fx="off"] .advent-card.is-just-opened .opened-stamp,
+html[data-fx="off"] .modal-stamp.is-fresh-stamp,
+html[data-fx="off"] .tab-panel.is-entering,
+html[data-fx="off"] .modal-backdrop.is-open,
+html[data-fx="off"] .modal-backdrop.is-closing,
+html[data-fx="off"] .modal-dialog.is-open,
+html[data-fx="off"] .modal-dialog.is-closing,
+html[data-fx="off"] .modal-dialog.is-open .modal-artwork,
+html[data-fx="off"] .modal-artwork.is-entering,
+html[data-fx="off"] .btn-copy.is-copied,
+html[data-fx="off"] .toast-item,
+html[data-fx="off"] .toast-item.is-leaving {
+  animation: none !important;
+}
+
+html[data-fx="off"] .advent-card,
+html[data-fx="off"] .golden-pass-card,
+html[data-fx="off"] .advent-card .card-artwork,
+html[data-fx="off"] .golden-pass-card .card-artwork,
+html[data-fx="off"] .btn-copy,
+html[data-fx="off"] .tab-indicator[data-ready="true"] {
+  transition: none !important;
+}
+
+html[data-fx="off"] .advent-card:hover:not(:disabled),
+html[data-fx="off"] .golden-pass-card:hover:not(:disabled),
+html[data-fx="off"] .advent-card:active:not(:disabled),
+html[data-fx="off"] .golden-pass-card:active:not(:disabled),
+html[data-fx="off"] .advent-card:hover:not(:disabled) .card-artwork,
+html[data-fx="off"] .golden-pass-card:hover:not(:disabled) .card-artwork {
+  transform: none !important;
+}
+
+html[data-fx="off"] .advent-card::before,
+html[data-fx="off"] .golden-pass-card::before,
+html[data-fx="off"] .advent-card.theme-gold::after,
+html[data-fx="off"] .golden-pass-card::after,
+html[data-fx="off"] .advent-card.theme-finale::after {
+  opacity: 0 !important;
+}
+
+html[data-fx="off"] .burst-layer,
+html[data-fx="off"] .burst-particle {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Preferencia del sistema: prefers-reduced-motion: reduce */
+@media (prefers-reduced-motion: reduce) {
+  .advent-card.is-entering,
+  .golden-pass-card.is-entering,
+  .advent-card.theme-gold::after,
+  .golden-pass-card::after,
+  .advent-card.theme-finale::after,
+  .sparkle-dot,
+  .today-pulse,
+  .advent-card.is-today .today-badge,
+  .advent-card.is-just-opened .opened-stamp,
+  .modal-stamp.is-fresh-stamp,
+  .tab-panel.is-entering,
+  .modal-backdrop.is-open,
+  .modal-backdrop.is-closing,
+  .modal-dialog.is-open,
+  .modal-dialog.is-closing,
+  .modal-dialog.is-open .modal-artwork,
+  .modal-artwork.is-entering,
+  .btn-copy.is-copied,
+  .toast-item,
+  .toast-item.is-leaving {
+    animation: none !important;
+  }
+
+  .advent-card,
+  .golden-pass-card,
+  .advent-card .card-artwork,
+  .golden-pass-card .card-artwork,
+  .btn-copy,
+  .tab-indicator[data-ready="true"] {
+    transition-duration: 0.01ms !important;
+  }
+
+  .advent-card:hover:not(:disabled),
+  .golden-pass-card:hover:not(:disabled),
+  .advent-card:active:not(:disabled),
+  .golden-pass-card:active:not(:disabled),
+  .advent-card:hover:not(:disabled) .card-artwork,
+  .golden-pass-card:hover:not(:disabled) .card-artwork {
+    transform: none !important;
+  }
+
+  .advent-card::before,
+  .golden-pass-card::before,
+  .advent-card.theme-gold::after,
+  .golden-pass-card::after,
+  .advent-card.theme-finale::after {
+    opacity: 0 !important;
+  }
+
+  .burst-layer,
+  .burst-particle {
+    display: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,372 @@
+/* ==========================================================================
+   ImArixu Navidad — Atmospheric Backdrop Layers
+   Feria / Pueblo Navideño Iluminado de Noche
+   ========================================================================== */
+
+.winter-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style paint;
+  user-select: none;
+}
+
+/* 1. Cielo nocturno profundo + estrellas sutiles + halo cálido en horizonte */
+.sky-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 88% 42% at 50% 104%,
+      rgba(255, 194, 92, 0.16) 0%,
+      rgba(232, 134, 48, 0.08) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 64% 46% at 18% 12%,
+      rgba(123, 58, 237, 0.2) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 56% 42% at 84% 16%,
+      rgba(45, 118, 206, 0.2) 0%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      var(--sky-top) 0%,
+      var(--sky-mid) 52%,
+      var(--sky-low) 100%
+    );
+}
+
+/* Estrellas distantes de bajo contraste (CSS puro, 0 peticiones extra) */
+.sky-backdrop::before,
+.sky-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.sky-backdrop::before {
+  background-image:
+    radial-gradient(1.3px 1.3px at 14% 18%, rgba(248, 251, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 32% 11%, rgba(255, 230, 150, 0.6) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 56% 24%, rgba(219, 234, 254, 0.55) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 78% 14%, rgba(248, 251, 255, 0.62) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 91% 29%, rgba(255, 223, 112, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 22% 41%, rgba(219, 234, 254, 0.42) 50%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 67% 37%, rgba(248, 251, 255, 0.48) 50%, transparent 100%);
+  background-size: 380px 320px;
+  opacity: 0.72;
+}
+
+.sky-backdrop::after {
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 34%, rgba(255, 230, 150, 0.52) 50%, transparent 100%),
+    radial-gradient(1px 1px at 44% 16%, rgba(248, 251, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 71% 28%, rgba(184, 146, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 86% 42%, rgba(219, 234, 254, 0.45) 50%, transparent 100%);
+  background-size: 460px 360px;
+  opacity: 0.55;
+  animation: sky-star-shimmer 7.5s var(--ease-smooth) infinite alternate;
+}
+
+/* 2. Aurora invernal y destellos bokeh cálidos */
+.sky-aurora {
+  position: absolute;
+  inset: -8% -6% auto -6%;
+  height: 76%;
+  opacity: 0.64;
+  background:
+    radial-gradient(
+      40% 34% at 16% 24%,
+      rgba(255, 214, 102, 0.14) 0%,
+      rgba(255, 214, 102, 0.03) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      44% 38% at 84% 20%,
+      rgba(107, 209, 255, 0.16) 0%,
+      rgba(123, 58, 237, 0.09) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      52% 30% at 52% 14%,
+      rgba(62, 232, 156, 0.09) 0%,
+      rgba(107, 209, 255, 0.06) 42%,
+      transparent 75%
+    );
+  filter: blur(22px);
+  transform-origin: center top;
+  animation: aurora-drift 18s var(--ease-smooth) infinite alternate;
+}
+
+.sky-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 48px at 14% 58%, rgba(255, 214, 102, 0.14) 0%, transparent 72%),
+    radial-gradient(circle 64px at 88% 52%, rgba(255, 184, 77, 0.13) 0%, transparent 72%),
+    radial-gradient(circle 40px at 32% 72%, rgba(184, 140, 255, 0.11) 0%, transparent 72%),
+    radial-gradient(circle 54px at 72% 68%, rgba(107, 209, 255, 0.1) 0%, transparent 72%);
+  animation: bokeh-breathe 11s var(--ease-smooth) infinite alternate;
+}
+
+/* 3. Canvas 2D de nieve y motas doradas */
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 4. Colinas nevadas al fondo + destellos cálidos de pueblo */
+.winter-hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(115px, 19vh, 215px);
+}
+
+.winter-hills-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.village-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 75%;
+  background:
+    radial-gradient(circle 4px at 12% 76%, rgba(255, 223, 112, 0.65) 0%, transparent 100%),
+    radial-gradient(circle 3px at 14% 79%, rgba(255, 190, 92, 0.55) 0%, transparent 100%),
+    radial-gradient(circle 4px at 26% 84%, rgba(255, 223, 112, 0.52) 0%, transparent 100%),
+    radial-gradient(circle 5px at 54% 74%, rgba(255, 214, 102, 0.6) 0%, transparent 100%),
+    radial-gradient(circle 3px at 56% 78%, rgba(255, 140, 105, 0.5) 0%, transparent 100%),
+    radial-gradient(circle 4px at 79% 77%, rgba(255, 223, 112, 0.62) 0%, transparent 100%),
+    radial-gradient(circle 3px at 82% 81%, rgba(255, 196, 102, 0.52) 0%, transparent 100%),
+    radial-gradient(circle 4px at 91% 75%, rgba(255, 223, 112, 0.54) 0%, transparent 100%);
+  opacity: 0.72;
+}
+
+/* 5. Guirnalda superior de luces navideñas cálidas */
+.fairy-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  overflow: visible;
+}
+
+.fairy-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58px;
+  filter: drop-shadow(0 2px 4px rgba(4, 7, 20, 0.55));
+}
+
+.fairy-bulbs {
+  position: absolute;
+  inset: 0;
+}
+
+.fairy-bulbs .bulb {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: 9px;
+  height: 13px;
+  border-radius: 50% 50% 55% 55% / 38% 38% 62% 62%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 38% 34%,
+    #ffffff 0%,
+    var(--bulb-color, var(--fairy-gold)) 42%,
+    var(--bulb-glow, rgba(255, 214, 102, 0.85)) 100%
+  );
+  box-shadow:
+    0 0 10px 2px var(--bulb-glow, rgba(255, 214, 102, 0.7)),
+    0 0 24px 5px var(--bulb-halo, rgba(255, 214, 102, 0.34));
+  animation: fairy-twinkle 3.8s var(--ease-smooth) infinite alternate;
+  animation-delay: var(--bd, 0s);
+}
+
+/* Casquillo de cada bombilla */
+.fairy-bulbs .bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: #1a2d33;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.bulb--gold {
+  --bulb-color: var(--fairy-gold);
+  --bulb-glow: rgba(255, 214, 102, 0.88);
+  --bulb-halo: rgba(255, 214, 102, 0.38);
+}
+
+.bulb--red {
+  --bulb-color: var(--fairy-red);
+  --bulb-glow: rgba(255, 77, 109, 0.88);
+  --bulb-halo: rgba(255, 77, 109, 0.36);
+}
+
+.bulb--emerald {
+  --bulb-color: var(--fairy-emerald);
+  --bulb-glow: rgba(62, 232, 156, 0.86);
+  --bulb-halo: rgba(62, 232, 156, 0.34);
+}
+
+.bulb--sky {
+  --bulb-color: var(--fairy-sky);
+  --bulb-glow: rgba(107, 209, 255, 0.86);
+  --bulb-halo: rgba(107, 209, 255, 0.34);
+}
+
+.bulb--violet {
+  --bulb-color: var(--fairy-violet);
+  --bulb-glow: rgba(184, 140, 255, 0.86);
+  --bulb-halo: rgba(184, 140, 255, 0.34);
+}
+
+@media (max-width: 640px) {
+  .fairy-lights {
+    height: 54px;
+  }
+
+  .fairy-wire {
+    height: 44px;
+  }
+
+  .fairy-bulbs .bulb {
+    width: 8px;
+    height: 11px;
+    top: calc(var(--by) * 0.76);
+  }
+
+  .fairy-bulbs .bulb:nth-child(even) {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Animaciones atmosféricas sutiles
+   ========================================================================== */
+
+@keyframes sky-star-shimmer {
+  0% {
+    opacity: 0.38;
+  }
+  100% {
+    opacity: 0.68;
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+@keyframes bokeh-breathe {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fairy-twinkle {
+  0% {
+    opacity: 0.66;
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.16);
+  }
+  100% {
+    opacity: 0.8;
+    filter: brightness(0.98);
+  }
+}
+
+/* ==========================================================================
+   Modos de efectos visuales: soft / off + prefers-reduced-motion
+   ========================================================================== */
+
+html[data-fx="soft"] .sky-backdrop::after,
+html[data-fx="soft"] .sky-aurora,
+html[data-fx="soft"] .sky-aurora::after,
+html[data-fx="soft"] .fairy-bulbs .bulb {
+  animation: none;
+}
+
+html[data-fx="soft"] .sky-aurora {
+  opacity: 0.34;
+}
+
+html[data-fx="soft"] .fairy-bulbs .bulb {
+  opacity: 0.84;
+  box-shadow:
+    0 0 7px 1px var(--bulb-glow, rgba(255, 214, 102, 0.58)),
+    0 0 14px 3px var(--bulb-halo, rgba(255, 214, 102, 0.22));
+}
+
+html[data-fx="off"] .sky-backdrop::after,
+html[data-fx="off"] .sky-aurora,
+html[data-fx="off"] .sky-aurora::after,
+html[data-fx="off"] .fairy-bulbs .bulb {
+  animation: none;
+}
+
+html[data-fx="off"] .sky-aurora,
+html[data-fx="off"] .snow-canvas {
+  display: none;
+}
+
+html[data-fx="off"] .fairy-bulbs .bulb {
+  opacity: 0.7;
+  box-shadow: 0 0 6px 1px var(--bulb-halo, rgba(255, 214, 102, 0.28));
+}
+
+html[data-fx="off"] .village-glow {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-backdrop::after,
+  .sky-aurora,
+  .sky-aurora::after,
+  .fairy-bulbs .bulb {
+    animation: none !important;
+  }
+
+  .fairy-bulbs .bulb {
+    opacity: 0.86;
+  }
+}

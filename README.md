@@ -1,28 +1,67 @@
 # Calendario de Adviento Navideño · ImArixu
 
-Aplicación web interactiva del **Calendario de Adviento Navideño (días 1 al 24)** ambientada en el canal de Twitch de **[ImArixu](https://www.twitch.tv/imarixu)**, con estética oscura minimalista navideña, animaciones fluidas a 60fps, persistencia en `localStorage` y **Modo Preview / Moderador** no destructivo.
+Web 100% estática e interactiva del **Calendario de Adviento Navideño (días 1 al 24)** para el canal de Twitch de **[ImArixu](https://www.twitch.tv/imarixu)**, diseñada con estética de feria/pueblo navideño iluminado y preparada para publicarse directamente en **GitHub Pages** (tanto en subruta `/nombre-repo/` como en dominio raíz) sin necesidad de servidor Node, PHP ni paso de compilación.
 
-## Inicio rápido
+## Estructura del proyecto
 
-```bash
-npm install
-npm run dev
+```text
+.
+├── .nojekyll                # Evita que Jekyll ignore archivos/carpetas en GitHub Pages
+├── index.html               # Punto de entrada con 100% de rutas relativas (./)
+├── assets/
+│   └── favicon.svg          # Favicon navideño SVG
+├── css/
+│   ├── tokens.css           # Paleta festiva, tipografía, contraste WCAG y tokens
+│   ├── atmosphere.css       # Cielo nocturno, guirnalda de luces cálidas y colinas nevadas
+│   ├── motion.css           # Animaciones elásticas 60fps, destellos dorados y prefers-reduced-motion
+│   ├── layout.css           # Cartel de madera con nieve/gorro/muérdago, pestañas y cinta final
+│   ├── components.css       # Cuadrícula 6×4, casillas con lazo rojo/nieve, sello YA ABIERTO y vistas
+│   ├── modal.css            # Modal elástico con ilustración grande, copiar anuncio y enlace Twitch
+│   └── moderator.css        # Panel discreto de Modo Moderador / Preview y toasts
+├── data/
+│   ├── calendarData.js      # Dataset exacto de los 24 días, categorías y reglas
+│   └── illustrations.js     # 20 ilustraciones SVG festivas a todo color + 18 iconos UI
+└── js/
+    ├── main.js              # Orquestador principal, eventos, atajos y portapapeles
+    ├── store.js             # Persistencia localStorage (días 1–4 abiertos por defecto) y sandbox Mod
+    ├── atmosphere.js        # Motor Canvas 2D (requestAnimationFrame) de nieve y bokeh cálido
+    ├── motion.js            # Indicador deslizante de pestañas, glint de puntero y bursts festivos
+    └── ui/
+        ├── header.js        # Cartel de madera principal y controles FX / Moderador
+        ├── tabs.js          # Pestañas Calendario, Resumen de Premios, Ticket Dorado y Reglas
+        ├── calendarView.js  # Cuadrícula 6×4, progreso y filtros por categoría
+        ├── summaryView.js   # Vista Resumen de Premios agrupada por categoría
+        ├── rulesView.js     # Vista Ticket Dorado (tarjeta foil) y Reglas del evento
+        ├── dayModal.js      # Modal de apertura del día con anuncio copiable
+        ├── modDrawer.js     # Drawer de Modo Moderador / Preview no destructivo
+        ├── footer.js        # Muñeco de nieve, árbol iluminado y cinta festiva inferior
+        └── toast.js         # Notificaciones toast accesibles
 ```
 
-Para generar el build de producción en `dist/`:
+## Cómo publicarlo en GitHub Pages
+
+1. Sube todos los archivos de este repositorio a GitHub (por ejemplo a la rama `main`).
+2. Entra en tu repositorio en GitHub → **Settings** → **Pages**.
+3. En **Build and deployment** → **Source**, selecciona **Deploy from a branch**.
+4. Elige la rama **`main`** y la carpeta **`/ (root)`**, y pulsa **Save**.
+5. En ~1 minuto quedará publicado y funcionando en `https://<tu-usuario>.github.io/<nombre-repo>/`.
+
+## Prueba en local
+
+Al usar ES Modules nativos (`<script type="module">`), sirve la carpeta con cualquier servidor estático local:
 
 ```bash
-npm run build
-npm run preview
+# Opción 1 (Python)
+python -m http.server 8080
+
+# Opción 2 (Node)
+npx serve .
 ```
 
-## Características principales
+Luego abre `http://localhost:8080`.
 
-- **Atmósfera multicapa y nieve Canvas 2D (`requestAnimationFrame`)**: base oscura con gradientes radiales, patrón nórdico de bajo contraste, motas doradas y nieve con 3 planos de profundidad. Incluye selector de efectos (**Completo / Suave / Apagado**) y respeto automático a `prefers-reduced-motion`.
-- **24 casillas artesanales**: 5 variantes visuales (`ornate`, `aurora`, `ribbon`, `crest`, `starlight`), 4 estados claros (`bloqueada`, `disponible`, `hoy`, `abierta`) y 5 días especiales destacados (`1`, `6`, `12`, `18`, `24`).
-- **3 vistas con pestañas animadas**:
-  - **Calendario**: cuadrícula 1–24, barra de progreso y filtros por categoría.
-  - **Premios y Reglas**: reparto por categoría, rangos económicos de Fortnite (200–800 pavos) y reglas transparentes (incluyendo requisito de 48h de amistad de Epic).
-  - **Modo Subs y Ticket Dorado**: tarjeta holográfica del Ticket Dorado, contador de participaciones acumuladas y ventajas exclusivas para subs.
-- **Modal de apertura festivo**: animación de desempaquetado con destellos, condiciones rápidas, botón de copiar anuncio listo para Twitch/Discord con feedback (`¡Copiado!`) y acceso directo a `https://www.twitch.tv/imarixu`.
-- **Modo Preview / Moderador (`Shift + M` o botón *Moderador*)**: permite simular cualquier fecha de diciembre (0–24), abrir cualquier día, inspeccionar estados visuales (`Real / Bloqueada / Hoy / Abierta`) y navegar por los 24 modales dentro de un **sandbox aislado** que no altera el progreso real guardado en `localStorage` salvo confirmación explícita.
+## Atajos útiles
+
+- **`Shift + M`** (o botón discreto **Moderador**): abre el **Modo Preview / Moderador** en sandbox aislado para probar cualquier día (1–24), simular fechas de diciembre, activar el Modo Misterio en directo o restaurar el estado inicial (días 1–4 abiertos).
+- **`Esc`**: cierra el modal o el panel de moderador.
+- **`←` / `→`**: navega entre pestañas (en la barra de tabs) o entre días dentro del modal en Modo Moderador.
