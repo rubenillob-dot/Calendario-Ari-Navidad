@@ -670,9 +670,8 @@
   }
 
   .tab-list {
-    width: 100%;
-    justify-content: flex-start;
-    border-radius: var(--radius-md);
+    justify-content: center;
+    border-radius: var(--radius-pill);
   }
 
   .tab-indicator,

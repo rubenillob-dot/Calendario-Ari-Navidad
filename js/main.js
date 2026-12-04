@@ -16,8 +16,6 @@ import {
 import { renderHeader } from './ui/header.js';
 import { renderTabs, updateTabsState } from './ui/tabs.js';
 import { renderCalendarView } from './ui/calendarView.js';
-import { renderSummaryView } from './ui/summaryView.js';
-import { renderRulesView } from './ui/rulesView.js';
 import { renderDayModal } from './ui/dayModal.js';
 import { renderFooter } from './ui/footer.js';
 import { renderModDrawer } from './ui/modDrawer.js';
@@ -291,13 +289,7 @@ function boot() {
       lastViewKey = viewKey;
       lastEnterKey = enterKey;
 
-      if (state.activeTab === 'summary') {
-        viewSlot.innerHTML = renderSummaryView(viewState, viewStats, store);
-      } else if (state.activeTab === 'rules') {
-        viewSlot.innerHTML = renderRulesView(viewState, viewStats, store);
-      } else {
-        viewSlot.innerHTML = renderCalendarView(viewState, viewStats, store);
-      }
+      viewSlot.innerHTML = renderCalendarView(viewState, viewStats, store);
 
       // Evita reiniciar animaciones escalonadas al abrir/cerrar casillas dentro de la misma pestaña/filtro
       if (!shouldAnimateEntrance) {

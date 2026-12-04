@@ -131,7 +131,7 @@ export const CALENDAR_DAYS = [
       '¡Primera jornada dorada del calendario! Celebramos el arranque de la semana con una dinámica especial de Estrella Dorada en el chat, menciones destacadas y calentamiento rumbo a los 3 Tickets Dorados.',
     howToParticipate: [
       'Conéctate al stream del 4 de diciembre y participa en la dinámica dorada del chat.',
-      'Revisa la pestaña de Ticket Dorado y Reglas para conocer las fechas clave (días 10, 16, 18, 22 y 24).',
+      'Prepárate para las próximas jornadas especiales y los Tickets Dorados que se irán desvelando durante diciembre.',
       'Mantente activo en el directo para desbloquear el bonus especial de la noche.'
     ],
     announcement:

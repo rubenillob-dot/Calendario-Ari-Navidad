@@ -6,9 +6,7 @@
 import { renderUiIcon } from '../../data/illustrations.js';
 
 export const TABS = Object.freeze([
-  { id: 'calendar', label: 'Calendario', icon: 'calendar' },
-  { id: 'summary', label: 'Resumen de Premios', icon: 'trophy' },
-  { id: 'rules', label: 'Ticket Dorado y Reglas', icon: 'ticket' }
+  { id: 'calendar', label: 'Calendario', icon: 'calendar' }
 ]);
 
 function escapeHtml(value) {
@@ -25,11 +23,6 @@ function getTabBadgeText(tabId, stats = {}) {
     const opened = Number(stats.openedCount ?? 0);
     const total = Number(stats.totalDays ?? 24);
     return `${opened}/${total}`;
-  }
-  if (tabId === 'rules') {
-    const ticketsOpened = Number(stats.ticketsOpened ?? 0);
-    const ticketsTotal = Number(stats.ticketsTotal ?? 3);
-    return `${ticketsOpened}/${ticketsTotal}`;
   }
   return '';
 }

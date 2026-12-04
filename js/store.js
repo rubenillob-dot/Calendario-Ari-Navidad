@@ -6,11 +6,11 @@
 import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendarData.js';
 
 export const STORAGE_KEYS = Object.freeze({
-  OPENED_DAYS: 'imarixu_adviento_opened_v4',
+  OPENED_DAYS: 'imarixu_adviento_opened_v5',
   FX_MODE: 'imarixu_adviento_fx_v2'
 });
 
-const VALID_TABS = Object.freeze(['calendar', 'summary', 'rules']);
+const VALID_TABS = Object.freeze(['calendar']);
 const VALID_FX_MODES = Object.freeze(['full', 'soft', 'off']);
 const VALID_CATEGORIES = Object.freeze(['all', ...Object.keys(CATEGORIES)]);
 const TOTAL_DAYS = CALENDAR_DAYS.length;
