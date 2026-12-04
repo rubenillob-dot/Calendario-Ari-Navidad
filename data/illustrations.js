@@ -890,6 +890,64 @@ export const ILLUSTRATIONS = {
     <circle cx="106" cy="144" r="2.8" fill="#FFF9C4"/>
     <!-- Estrella dorada superior -->
     <path d="M75 7L79.6 17.5L91 18.8L82.4 26.3L84.9 37.5L75 31.8L65.1 37.5L67.6 26.3L59 18.8L70.4 17.5L75 7Z" fill="#FFE055" stroke="#8C5105" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`,
+
+  /**
+   * 21. Caja de regalo sellada con cinta dorada y sello sorpresa "?" (casillas cerradas)
+   */
+  closedSurprise: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="ill-closedSurprise-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFE680" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#FFE680" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ill-closedSurprise-box" x1="20" y1="36" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#E63946"/>
+        <stop offset="55%" stop-color="#C81928"/>
+        <stop offset="100%" stop-color="#8A0E1B"/>
+      </linearGradient>
+      <linearGradient id="ill-closedSurprise-lid" x1="16" y1="28" x2="80" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5C6C"/>
+        <stop offset="60%" stop-color="#DC2638"/>
+        <stop offset="100%" stop-color="#9E1221"/>
+      </linearGradient>
+      <linearGradient id="ill-closedSurprise-ribbon" x1="48" y1="14" x2="48" y2="84" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF5B8"/>
+        <stop offset="48%" stop-color="#FFD24C"/>
+        <stop offset="100%" stop-color="#D9820B"/>
+      </linearGradient>
+      <radialGradient id="ill-closedSurprise-seal" cx="40%" cy="34%" r="64%">
+        <stop offset="0%" stop-color="#FFF8C9"/>
+        <stop offset="48%" stop-color="#FFD452"/>
+        <stop offset="100%" stop-color="#C97306"/>
+      </radialGradient>
+    </defs>
+    <!-- Halo festivo -->
+    <circle cx="48" cy="54" r="38" fill="url(#ill-closedSurprise-halo)"/>
+    <!-- Sombra base -->
+    <ellipse cx="48" cy="85" rx="28" ry="5" fill="#060A1E" opacity="0.38"/>
+    <!-- Lazo dorado superior -->
+    <path d="M47 30C38 15 24 15 25 24C26 30 37 32 47 31Z" fill="url(#ill-closedSurprise-ribbon)" stroke="#7D4404" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M49 30C58 15 72 15 71 24C70 30 59 32 49 31Z" fill="url(#ill-closedSurprise-ribbon)" stroke="#7D4404" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="43" y="24" width="10" height="9" rx="4" fill="#FFE680" stroke="#7D4404" stroke-width="1.8"/>
+    <!-- Cuerpo del regalo -->
+    <rect x="21" y="42" width="54" height="40" rx="7" fill="url(#ill-closedSurprise-box)" stroke="#630812" stroke-width="2.2"/>
+    <!-- Tapa del regalo -->
+    <rect x="17" y="30" width="62" height="14" rx="5" fill="url(#ill-closedSurprise-lid)" stroke="#630812" stroke-width="2.2"/>
+    <!-- Sombra bajo la tapa -->
+    <rect x="22" y="44" width="52" height="4" fill="#540610" opacity="0.38"/>
+    <!-- Cinta vertical y horizontal dorada -->
+    <rect x="42" y="30" width="12" height="52" fill="url(#ill-closedSurprise-ribbon)" stroke="#7D4404" stroke-width="1.6"/>
+    <rect x="21" y="57" width="54" height="10" fill="url(#ill-closedSurprise-ribbon)" stroke="#7D4404" stroke-width="1.6"/>
+    <!-- Sello central con "?" -->
+    <circle cx="48" cy="62" r="13.5" fill="url(#ill-closedSurprise-seal)" stroke="#7D4404" stroke-width="2.2"/>
+    <circle cx="48" cy="62" r="10.2" fill="#2A1403" stroke="#FFE98A" stroke-width="1.4"/>
+    <path d="M44.6 58.6C44.9 56.5 46.4 55.2 48.5 55.2C50.7 55.2 52.2 56.5 52.2 58.3C52.2 59.8 51.3 60.7 50 61.5C49 62.1 48.6 62.6 48.6 63.6V64.1" stroke="#FFF6C9" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="48.5" cy="67.5" r="1.55" fill="#FFF6C9"/>
+    <!-- Destellos -->
+    <path d="M15 20L16.8 24.2L21 26L16.8 27.8L15 32L13.2 27.8L9 26L13.2 24.2L15 20Z" fill="#FFF3B0"/>
+    <path d="M82 18L83.4 21.6L87 23L83.4 24.4L82 28L80.6 24.4L77 23L80.6 21.6L82 18Z" fill="#FFE066"/>
+    <circle cx="81" cy="72" r="2.2" fill="#FFF5C2" opacity="0.85"/>
   </svg>`
 };
 

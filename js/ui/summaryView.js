@@ -70,26 +70,30 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
             : dayObj.day <= effectiveCurrentDay;
 
         let statusClass = 'summary-status-pill--pending';
-        let statusLabel = 'Por abrir';
+        let statusLabel = 'Cerrada';
         if (isOpened) {
           statusClass = 'summary-status-pill--opened';
           statusLabel = 'YA ABIERTO';
         } else if (isMystery) {
           statusClass = 'summary-status-pill--pending';
-          statusLabel = 'Misterio';
+          statusLabel = 'Bloqueada';
         } else if (dayObj.day === effectiveCurrentDay) {
           statusClass = 'summary-status-pill--ready';
           statusLabel = 'HOY';
         } else if (dayObj.day < effectiveCurrentDay || isAvailable) {
           statusClass = 'summary-status-pill--pending';
-          statusLabel = 'Por abrir';
+          statusLabel = 'Cerrada';
         }
 
-        const displayTitle = isMystery ? 'Sorpresa bloqueada' : dayObj.title;
+        const displayTitle = isOpened
+          ? dayObj.title
+          : isMystery
+            ? 'Sorpresa bloqueada'
+            : 'Sorpresa cerrada';
         const metaParts = [dayObj.dateLabel];
-        if (!isMystery && dayObj.valueTag) {
+        if (isOpened && dayObj.valueTag) {
           metaParts.push(dayObj.valueTag);
-        } else if (!isMystery && dayObj.badge) {
+        } else if (isOpened && dayObj.badge) {
           metaParts.push(dayObj.badge);
         }
 
@@ -100,11 +104,21 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
               class="summary-day-item${isOpened ? ' is-opened' : ''}"
               data-action="open-day"
               data-day="${dayObj.day}"
-              aria-label="Abrir detalle del Día ${dayObj.day}: ${escapeHtml(displayTitle)}"
+              aria-label="${
+                isOpened
+                  ? `Abrir detalle del Día ${dayObj.day}: ${escapeHtml(dayObj.title)}`
+                  : `Abrir casilla cerrada del Día ${dayObj.day}`
+              }"
             >
               <span class="summary-day-num">${dayObj.day}</span>
               <span class="summary-day-icon" aria-hidden="true">
-                ${isMystery ? renderUiIcon('gift') : renderIllustration(dayObj.icon)}
+                ${
+                  isOpened
+                    ? renderIllustration(dayObj.icon)
+                    : isMystery
+                      ? renderUiIcon('gift')
+                      : renderIllustration('closedSurprise')
+                }
               </span>
               <span class="summary-day-info">
                 <span class="summary-day-title">${escapeHtml(displayTitle)}</span>

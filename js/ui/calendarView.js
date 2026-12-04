@@ -58,7 +58,7 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
   const variantNum = ((dayObj.day - 1) % 4) + 1;
   const themeClass = isMystery ? 'is-mystery' : `theme-${dayObj.theme}`;
   const isSparkly = !isMystery && !isOpened && (dayObj.theme === 'gold' || dayObj.theme === 'finale');
-  const isLongTitle = dayObj.title.length > 26;
+  const isLongTitle = isOpened && dayObj.title.length > 26;
 
   const classes = [
     'advent-card',
@@ -72,17 +72,13 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
     .filter(Boolean)
     .join(' ');
 
-  const statusText = isOpened
-    ? 'Ya abierto'
+  const ariaLabel = isOpened
+    ? `Día ${dayObj.day}, ${dayObj.dateLabel}: ${dayObj.title}. Ya abierto`
     : isMystery
-      ? 'Sorpresa bloqueada'
-      : isToday
-        ? 'Disponible hoy · Haz clic para abrir'
-        : 'Cerrado · Haz clic para abrir';
+      ? `Día ${dayObj.day}, ${dayObj.dateLabel}: Sorpresa bloqueada`
+      : `Día ${dayObj.day}, ${dayObj.dateLabel}: Casilla cerrada.${isToday ? ' Disponible hoy.' : ''} Pulsa para abrir`;
 
-  const ariaLabel = isMystery
-    ? `Día ${dayObj.day}, ${dayObj.dateLabel}: Sorpresa bloqueada`
-    : `Día ${dayObj.day}, ${dayObj.dateLabel}: ${dayObj.title}. ${statusText}`;
+  const closedCtaText = isToday ? '¡Abre la de hoy!' : 'Pulsa para abrir';
 
   return `
     <div class="advent-card-slot">
@@ -117,30 +113,40 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
           <span class="card-day-num">${dayObj.day}</span>
           <div class="card-top-badges">
             ${isToday ? '<span class="today-badge">Hoy</span>' : ''}
-            ${!isMystery && dayObj.valueTag ? `<span class="card-value-pill">${escapeHtml(dayObj.valueTag)}</span>` : ''}
-            ${!isMystery && !isOpened && dayObj.badge ? `<span class="card-badge">${escapeHtml(dayObj.badge)}</span>` : ''}
+            ${
+              isOpened
+                ? `${dayObj.valueTag ? `<span class="card-value-pill">${escapeHtml(dayObj.valueTag)}</span>` : ''}`
+                : `<span class="card-badge card-badge--closed">${isMystery ? 'Bloqueada' : 'Cerrada'}</span>`
+            }
           </div>
         </div>
 
         <div class="card-artwork-wrap">
           ${
-            isMystery
-              ? `<div class="card-artwork mystery-emblem" aria-hidden="true">
-                  <span>?</span>
-                  <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
-                </div>`
-              : `<div class="card-artwork">
+            isOpened
+              ? `<div class="card-artwork">
                   ${renderIllustration(dayObj.icon, 'card-artwork-svg')}
                 </div>`
+              : isMystery
+                ? `<div class="card-artwork mystery-emblem" aria-hidden="true">
+                    <span>?</span>
+                    <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
+                  </div>`
+                : `<div class="card-artwork card-artwork--closed">
+                    ${renderIllustration('closedSurprise', 'card-artwork-svg')}
+                  </div>`
           }
         </div>
 
         <div class="card-footer">
           ${
-            isMystery
-              ? `<span class="card-title">Sorpresa bloqueada</span>
-                 <span class="card-subtitle-mystery">Modo misterio activo</span>`
-              : `<span class="card-title${isLongTitle ? ' card-title--long' : ''}">${escapeHtml(dayObj.title)}</span>`
+            isOpened
+              ? `<span class="card-title${isLongTitle ? ' card-title--long' : ''}">${escapeHtml(dayObj.title)}</span>`
+              : isMystery
+                ? `<span class="card-title">Sorpresa bloqueada</span>
+                   <span class="card-subtitle-mystery">Modo misterio activo</span>`
+                : `<span class="card-title">Sorpresa cerrada</span>
+                   <span class="card-closed-cta">${escapeHtml(closedCtaText)}</span>`
           }
         </div>
 

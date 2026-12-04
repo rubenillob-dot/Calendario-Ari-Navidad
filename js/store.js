@@ -6,7 +6,7 @@
 import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendarData.js';
 
 export const STORAGE_KEYS = Object.freeze({
-  OPENED_DAYS: 'imarixu_adviento_opened_v3',
+  OPENED_DAYS: 'imarixu_adviento_opened_v4',
   FX_MODE: 'imarixu_adviento_fx_v2'
 });
 
