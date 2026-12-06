@@ -213,25 +213,25 @@ export const CALENDAR_DAYS = [
   {
     day: 9,
     dateLabel: '9 de diciembre',
-    title: '+1 Decoración al set up',
-    shortTitle: '+1 Decoración al set up',
-    category: 'setup',
-    theme: 'setup',
-    icon: 'redGoldGift',
+    title: 'Regalo 1 sub',
+    shortTitle: 'Regalo 1 sub',
+    category: 'twitch',
+    theme: 'twitch',
+    icon: 'purpleSubGift',
     defaultOpened: false,
     valueTag: null,
-    badge: 'Setup Navideño',
+    badge: '1 Sub',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡Otro paquetito festivo para el escenario! El setup de ImArixu sigue subiendo de nivel navideño con una nueva pieza decorativa estrenada en cámara junto al chat.',
+      '¡Regalo navideño directo a la comunidad de Twitch! Se regala 1 suscripción al canal de ImArixu durante el directo para disfrutar de emotes, stream sin anuncios y acceso a privadas.',
     howToParticipate: [
-      'Conéctate al stream del 9 de diciembre para ver el unboxing del nuevo adorno.',
-      'Vota con el chat dónde encaja mejor dentro del fondo de cámara.',
-      'Sigue atento porque mañana llega el primer Ticket Dorado del calendario.'
+      'Seguir el canal de Twitch de ImArixu y estar presente durante la emisión del 9 de diciembre.',
+      'Participar en el sorteo o dinámica de chat que lance Ari al abrir la casilla.',
+      'Si resultas ganador, recibirás tu suscripción regalada directamente en Twitch.'
     ],
     announcement:
-      '🎁🎄 ¡Día 9 del Adviento de ImArixu! Sumamos +1 Decoración al set up en directo. ¡Ven a ver cómo queda el rincón navideño! 👉 https://www.twitch.tv/imarixu'
+      '💜🎁 ¡Día 9 del Calendario de Adviento de ImArixu! Hoy cae Regalo de 1 sub en directo para la comunidad. ¡Vente al chat y participa! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 10,
@@ -481,7 +481,7 @@ export const CALENDAR_DAYS = [
     howToParticipate: [
       'Conéctate al stream del 20 de diciembre para celebrar la recta final con Ari.',
       'Comparte tu cuenta atrás navideña y mejores memes en el chat.',
-      'Mantente alerta porque mañana hay regalo de suscripción en el canal.'
+      'Mantente alerta porque entramos en la recta definitiva rumbo al último Ticket Dorado y Nochebuena.'
     ],
     announcement:
       '🎅🎄 ¡Día 20 del Adviento de ImArixu! Vuelve el Gorrito Navideño en directo para arrancar los últimos 5 días hacia Nochebuena 👉 https://www.twitch.tv/imarixu'
@@ -489,25 +489,25 @@ export const CALENDAR_DAYS = [
   {
     day: 21,
     dateLabel: '21 de diciembre',
-    title: 'Regalo 1 sub',
-    shortTitle: 'Regalo 1 sub',
-    category: 'twitch',
-    theme: 'twitch',
-    icon: 'purpleSubGift',
+    title: '+1 Decoración al set up',
+    shortTitle: '+1 Decoración al set up',
+    category: 'setup',
+    theme: 'setup',
+    icon: 'redGoldGift',
     defaultOpened: false,
     valueTag: null,
-    badge: '1 Sub',
+    badge: 'Setup Navideño',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡Regalo navideño directo a la comunidad de Twitch! Se regala 1 suscripción al canal de ImArixu durante el directo para disfrutar de emotes, stream sin anuncios y acceso a privadas.',
+      '¡El toque festivo final para el escenario! El setup de ImArixu suma una nueva pieza decorativa estrenada en cámara junto al chat para dejarlo radiante rumbo a Nochebuena.',
     howToParticipate: [
-      'Seguir el canal de Twitch de ImArixu y estar presente durante la emisión del 21 de diciembre.',
-      'Participar en el sorteo o dinámica de chat que lance Ari al abrir la casilla.',
-      'Si resultas ganador, recibirás tu suscripción regalada directamente en Twitch.'
+      'Conéctate al stream del 21 de diciembre para ver el unboxing del nuevo adorno.',
+      'Vota con el chat dónde encaja mejor dentro del fondo de cámara.',
+      'Sigue atento porque mañana llega el último Ticket Dorado del calendario.'
     ],
     announcement:
-      '💜🎁 ¡Día 21 del Calendario de Adviento de ImArixu! Hoy cae Regalo de 1 sub en directo para la comunidad. ¡Vente al chat y participa! 👉 https://www.twitch.tv/imarixu'
+      '🎁🎄 ¡Día 21 del Adviento de ImArixu! Sumamos +1 Decoración al set up en directo. ¡Ven a ver cómo queda el rincón navideño! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 22,
@@ -641,7 +641,7 @@ export const EVENT_RULES = [
     id: 'vip-subs',
     icon: 'trophy',
     title: 'Privadas con Subs, Reyes Magos y Sorteo VIP',
-    text: 'Las privadas de los días 7 y 17 son exclusivas para suscriptores activos. El día 15 se entregan 3 VIPs de 1 día (Reyes Magos), el día 18 se celebra el SORTEO VIP y el día 21 se regala 1 suscripción.'
+    text: 'Las privadas de los días 7 y 17 son exclusivas para suscriptores activos. El día 9 se regala 1 suscripción, el día 15 se entregan 3 VIPs de 1 día (Reyes Magos) y el día 18 se celebra el SORTEO VIP.'
   },
   {
     id: 'fairplay',
