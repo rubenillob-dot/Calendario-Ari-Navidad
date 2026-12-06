@@ -948,6 +948,107 @@ export const ILLUSTRATIONS = {
     <path d="M15 20L16.8 24.2L21 26L16.8 27.8L15 32L13.2 27.8L9 26L13.2 24.2L15 20Z" fill="#FFF3B0"/>
     <path d="M82 18L83.4 21.6L87 23L83.4 24.4L82 28L80.6 24.4L77 23L80.6 21.6L82 18Z" fill="#FFE066"/>
     <circle cx="81" cy="72" r="2.2" fill="#FFF5C2" opacity="0.85"/>
+  </svg>`,
+
+  /**
+   * 22. Gesto / Emote festivo de Fortnite (medallón de baile con foco, notas musicales y brillo)
+   */
+  emoteDance: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="ill-emoteDance-aura" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="#8AF0FF" stop-opacity="0.55"/>
+        <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ill-emoteDance-stage" x1="18" y1="68" x2="78" y2="86" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#7EE8FF"/>
+        <stop offset="50%" stop-color="#25A4F5"/>
+        <stop offset="100%" stop-color="#134B99"/>
+      </linearGradient>
+      <linearGradient id="ill-emoteDance-dancer" x1="34" y1="22" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF7BA"/>
+        <stop offset="48%" stop-color="#FFD43B"/>
+        <stop offset="100%" stop-color="#E58E09"/>
+      </linearGradient>
+      <linearGradient id="ill-emoteDance-note" x1="16" y1="14" x2="80" y2="44" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF6B81"/>
+        <stop offset="55%" stop-color="#C06BFF"/>
+        <stop offset="100%" stop-color="#772CE8"/>
+      </linearGradient>
+    </defs>
+    <!-- Aura luminosa de pista de baile -->
+    <circle cx="48" cy="48" r="40" fill="url(#ill-emoteDance-aura)"/>
+    <!-- Haz de foco diagonal -->
+    <path d="M24 14H72L62 74H34L24 14Z" fill="#B8F3FF" opacity="0.16"/>
+    <!-- Base / plataforma de emote -->
+    <ellipse cx="48" cy="77" rx="30" ry="8" fill="url(#ill-emoteDance-stage)" stroke="#0F346E" stroke-width="2.2"/>
+    <ellipse cx="48" cy="75.5" rx="21" ry="4.5" fill="#C4F4FF" opacity="0.55"/>
+    <!-- Silueta alegre haciendo gesto de baile -->
+    <circle cx="48" cy="27" r="7.5" fill="url(#ill-emoteDance-dancer)" stroke="#7A4102" stroke-width="2"/>
+    <path d="M48 36C44 36 41 39 40 44L31 35C29.4 33.4 26.8 33.6 25.5 35.4C24.2 37.2 24.6 39.6 26.4 41L38.5 51.5L34.5 67.5C33.8 70 35.4 72.5 37.9 73C40.4 73.5 42.6 71.8 43.2 69.3L47.8 55.5L54.2 68.5C55.4 70.8 58 71.6 60.2 70.4C62.3 69.2 63 66.5 61.8 64.3L55.5 50.5L68.5 39.5C70.3 38 70.5 35.3 69 33.6C67.5 31.9 64.9 31.8 63.1 33.2L55.5 40.5C54.3 37.6 51.4 36 48 36Z" fill="url(#ill-emoteDance-dancer)" stroke="#7A4102" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Notas musicales flotantes -->
+    <path d="M22 25V14L32 11.5V22.5" stroke="url(#ill-emoteDance-note)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="19.5" cy="25.5" r="3.4" fill="#FF5E78" stroke="#6B0A22" stroke-width="1.5"/>
+    <circle cx="29.5" cy="23" r="3.4" fill="#B678FF" stroke="#3F107A" stroke-width="1.5"/>
+    <path d="M74 28V16L82 14V20" stroke="#7EE8FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="71.5" cy="28.5" r="3.4" fill="#7EE8FF" stroke="#114C99" stroke-width="1.5"/>
+    <!-- Destellos rítmicos -->
+    <path d="M16 52L18 56.5L22.5 58.5L18 60.5L16 65L14 60.5L9.5 58.5L14 56.5L16 52Z" fill="#FFF3A8"/>
+    <path d="M80 48L81.8 52L86 53.8L81.8 55.6L80 59.6L78.2 55.6L74 53.8L78.2 52L80 48Z" fill="#FFE066"/>
+    <circle cx="62" cy="16" r="2.4" fill="#FFF7C2"/>
+  </svg>`,
+
+  /**
+   * 23. Mochila / Accesorio mochilero gamer navideño para Fortnite
+   */
+  fortniteBackpack: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="ill-fortniteBackpack-glow" cx="50%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#8AF0FF" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ill-fortniteBackpack-body" x1="22" y1="22" x2="74" y2="84" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#48C6FF"/>
+        <stop offset="52%" stop-color="#1D75DE"/>
+        <stop offset="100%" stop-color="#113C87"/>
+      </linearGradient>
+      <linearGradient id="ill-fortniteBackpack-flap" x1="24" y1="22" x2="72" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FF5263"/>
+        <stop offset="58%" stop-color="#D61E31"/>
+        <stop offset="100%" stop-color="#8C0D1B"/>
+      </linearGradient>
+      <linearGradient id="ill-fortniteBackpack-gold" x1="34" y1="36" x2="62" y2="76" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF7BA"/>
+        <stop offset="50%" stop-color="#FFD43B"/>
+        <stop offset="100%" stop-color="#D9820B"/>
+      </linearGradient>
+    </defs>
+    <!-- Resplandor y sombra -->
+    <circle cx="48" cy="52" r="39" fill="url(#ill-fortniteBackpack-glow)"/>
+    <ellipse cx="48" cy="85" rx="28" ry="5" fill="#0B1936" opacity="0.32"/>
+    <!-- Asa superior -->
+    <path d="M38 25V19C38 14.6 41.6 11 46 11H50C54.4 11 58 14.6 58 19V25" stroke="#FFD43B" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M38 25V19C38 14.6 41.6 11 46 11H50C54.4 11 58 14.6 58 19V25" stroke="#7A4102" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Bolsillos laterales -->
+    <rect x="15" y="48" width="11" height="24" rx="5.5" fill="#1759B5" stroke="#0C275C" stroke-width="2.2"/>
+    <rect x="70" y="48" width="11" height="24" rx="5.5" fill="#1759B5" stroke="#0C275C" stroke-width="2.2"/>
+    <!-- Cuerpo principal de la mochila -->
+    <rect x="22" y="23" width="52" height="60" rx="16" fill="url(#ill-fortniteBackpack-body)" stroke="#0C275C" stroke-width="2.4"/>
+    <!-- Solapa festiva superior roja -->
+    <path d="M22 38C22 28.5 29.5 23 38 23H58C66.5 23 74 28.5 74 38V44C74 49 69.5 52 64.5 52H31.5C26.5 52 22 49 22 44V38Z" fill="url(#ill-fortniteBackpack-flap)" stroke="#690813" stroke-width="2.2"/>
+    <!-- Ribete blanco invernal -->
+    <path d="M26 49H70" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <!-- Bolsillo frontal inferior -->
+    <rect x="30" y="57" width="36" height="20" rx="7" fill="#144D9E" stroke="#7EE8FF" stroke-width="1.8"/>
+    <line x1="35" y1="62" x2="61" y2="62" stroke="#9BEBFF" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Correas y hebillas doradas -->
+    <rect x="33" y="39" width="7" height="22" rx="3.5" fill="url(#ill-fortniteBackpack-gold)" stroke="#7A4102" stroke-width="1.7"/>
+    <rect x="56" y="39" width="7" height="22" rx="3.5" fill="url(#ill-fortniteBackpack-gold)" stroke="#7A4102" stroke-width="1.7"/>
+    <!-- Estrella / insignia central -->
+    <path d="M48 31L50.4 36.2L56 36.9L51.8 40.7L52.9 46.2L48 43.4L43.1 46.2L44.2 40.7L40 36.9L45.6 36.2L48 31Z" fill="#FFF7BA" stroke="#7A4102" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Destellos -->
+    <path d="M16 18L17.8 22.2L22 24L17.8 25.8L16 30L14.2 25.8L10 24L14.2 22.2L16 18Z" fill="#FFF3B0"/>
+    <path d="M81 24L82.6 27.6L86 29L82.6 30.4L81 34L79.4 30.4L76 29L79.4 27.6L81 24Z" fill="#8AF0FF"/>
   </svg>`
 };
 

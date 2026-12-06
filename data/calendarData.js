@@ -38,10 +38,10 @@ export const CATEGORIES = {
   },
   special: {
     id: 'special',
-    label: 'Pavos, Grinch y Gran Final',
-    shortLabel: 'Pavos & Especial',
+    label: 'Fortnite, Grinch y Gran Final',
+    shortLabel: 'Fortnite & Especial',
     theme: 'frost',
-    description: 'Premios de paVos, el castigo navideño del Grinch y el gran cierre de la Skin 1500V.'
+    description: 'Premios de Fortnite (paVos, gesto y mochila), el castigo del Grinch y el gran cierre de la Skin 1500V.'
   }
 };
 
@@ -125,25 +125,25 @@ export const CALENDAR_DAYS = [
   {
     day: 5,
     dateLabel: '5 de diciembre',
-    title: '+1 Decoración al setup',
-    shortTitle: '+1 Decoración al setup',
-    category: 'setup',
-    theme: 'setup',
-    icon: 'christmasTree',
+    title: 'Gesto',
+    shortTitle: 'Gesto',
+    category: 'special',
+    theme: 'frost',
+    icon: 'emoteDance',
     defaultOpened: false,
     valueTag: null,
-    badge: 'Setup Navideño',
+    badge: 'Premio Fortnite',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡El cuarto de directo empieza a transformarse en un rincón de Navidad! Ari suma una nueva decoración festiva real a su setup en vivo con la ayuda y opinión del chat.',
+      '¡A lucir flow navideño en la sala! Se sortea un Gesto de la tienda de Fortnite entre los asistentes del directo para celebrar cada partida con estilo.',
     howToParticipate: [
-      'Acompaña a ImArixu en el directo del 5 de diciembre cuando se revele la casilla.',
-      'Ayuda desde el chat a elegir el rincón perfecto donde colocar el nuevo adorno.',
-      'Disfruta viendo cómo el setup se llena de espíritu navideño día tras día.'
+      'Participar en directo el 5 de diciembre cuando Ari active el sorteo o comando de la casilla en Twitch.',
+      'Tener a ImArixu agregada como amiga en Epic Games con al menos 48 horas de antelación.',
+      'Responder en el chat si sales ganador para elegir y recibir tu gesto de la tienda de Fortnite.'
     ],
     announcement:
-      '🎄✨ ¡Día 5 del Calendario de Adviento de ImArixu! Hoy toca: +1 Decoración al setup en directo. ¡Ven a elegir dónde la ponemos! 👉 https://www.twitch.tv/imarixu'
+      '💃✨ ¡Día 5 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos un Gesto de Fortnite en directo! Recuerda tener 48h de amistad en Epic y pásate por Twitch 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 6,
@@ -228,7 +228,7 @@ export const CALENDAR_DAYS = [
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡Otro paquetito festivo para el escenario! El setup de ImArixu sigue subiendo de nivel navideño con una nueva pieza decorativa estrenada en cámara junto al chat.',
+      '¡Un paquetito festivo para el escenario! El setup de ImArixu sube de nivel navideño con una nueva pieza decorativa estrenada en cámara junto al chat.',
     howToParticipate: [
       'Conéctate al stream del 9 de diciembre para ver el unboxing del nuevo adorno.',
       'Vota con el chat dónde encaja mejor dentro del fondo de cámara.',
@@ -309,25 +309,25 @@ export const CALENDAR_DAYS = [
   {
     day: 13,
     dateLabel: '13 de diciembre',
-    title: '+1 Decoración navideña',
-    shortTitle: '+1 Decoración navideña',
-    category: 'setup',
-    theme: 'setup',
-    icon: 'candyCane',
+    title: 'Mochila',
+    shortTitle: 'Mochila',
+    category: 'special',
+    theme: 'frost',
+    icon: 'fortniteBackpack',
     defaultOpened: false,
     valueTag: null,
-    badge: 'Setup Navideño',
+    badge: 'Premio Fortnite',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡Un toque dulce y clásico de Navidad! Añadimos una nueva decoración navideña al directo para que el escenario brille todavía más en la segunda mitad del mes.',
+      '¡Nuevo combo para tu taquilla! Se sortea una Mochila (accesorio mochilero) de la tienda de Fortnite entre los asistentes del directo para llevar el espíritu navideño a la espalda.',
     howToParticipate: [
-      'Pásate por el directo del 13 de diciembre para estrenar el nuevo detalle decorativo.',
-      'Ayuda a decidir la ubicación perfecta en cámara junto al resto del chat.',
-      'Disfruta del ambiente acogedor y festivo durante toda la emisión.'
+      'Entra al directo del 13 de diciembre y participa cuando Ari lance el sorteo de la casilla en el chat.',
+      'Asegúrate de llevar al menos 48 horas como amigo/a de ImArixu en Epic Games para poder recibir el regalo.',
+      'Si resultas ganador, responde en el chat para recibir tu mochila de la tienda de Fortnite.'
     ],
     announcement:
-      '🍬🎄 ¡Día 13 del Calendario de Adviento de ImArixu! Hoy sumamos +1 Decoración navideña al directo. ¡Pásate a ver cómo brilla el setup! 👉 https://www.twitch.tv/imarixu'
+      '🎒❄️ ¡Día 13 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos una Mochila de Fortnite en directo! Recuerda tener 48h de amistad en Epic y vente a probar suerte 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 14,
@@ -447,25 +447,25 @@ export const CALENDAR_DAYS = [
   {
     day: 19,
     dateLabel: '19 de diciembre',
-    title: '+1 decoración navideña',
-    shortTitle: '+1 decoración navideña',
-    category: 'setup',
-    theme: 'setup',
-    icon: 'redGoldGift',
+    title: '800 Pavos',
+    shortTitle: '800 Pavos',
+    category: 'special',
+    theme: 'frost',
+    icon: 'vbucksStack',
     defaultOpened: false,
-    valueTag: null,
-    badge: 'Setup Navideño',
+    valueTag: '800 V',
+    badge: 'Premio Fortnite',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡La Navidad ya lo inunda todo! Nueva decoración navideña para seguir perfeccionando el rincón festivo de ImArixu en esta última semana antes de Nochebuena.',
+      '¡Subimos el nivel en la recta final hacia Nochebuena! Se sortea un regalo de tienda de Fortnite valorado en 800 paVos (skin, pico o gesto especial) entre los asistentes del directo.',
     howToParticipate: [
-      'Acompaña el directo del 19 de diciembre para descubrir el nuevo adorno del setup.',
-      'Participa en las votaciones del chat sobre cómo integrarlo en el fondo.',
-      'Prepárate porque cada día que queda hasta el 24 viene cargado de sorpresas.'
+      'Conéctate al directo del 19 de diciembre y participa cuando Ari active el sorteo en el chat de Twitch.',
+      'Tener a ImArixu agregada en Epic Games con al menos 48 horas de antelación (norma oficial de regalos).',
+      'Si sales ganador, elige en el chat tu regalo de hasta 800 paVos disponible en la tienda.'
     ],
     announcement:
-      '🎁✨ ¡Día 19 del Calendario de Adviento de ImArixu! Añadimos +1 decoración navideña al directo para dejar el setup espectacular 👉 https://www.twitch.tv/imarixu'
+      '💎🎄 ¡Día 19 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos 800 Pavos en directo en plena recta final! Recuerda tener 48h de amistad en Epic y pásate por Twitch 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 20,
@@ -632,8 +632,8 @@ export const EVENT_RULES = [
   {
     id: 'epic-48h',
     icon: 'shield',
-    title: 'Regla de 48 horas en Epic Games (paVos y Skin 1500V)',
-    text: 'Por normativa oficial de Fortnite, para recibir los premios de 500 Pavos (días 8 y 12) o la Skin de 1500V (día 24) mediante regalo de tienda es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
+    title: 'Regla de 48 horas en Epic Games (regalos de Fortnite)',
+    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —Gesto (día 5), 500 Pavos (días 8 y 12), Mochila (día 13), 800 Pavos (día 19) o la Skin de 1500V (día 24)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
   },
   {
     id: 'tickets',
