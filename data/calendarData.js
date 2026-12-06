@@ -12,7 +12,7 @@ export const CHANNEL_INFO = {
   closingRibbon: '¡Que empiece la magia de la Navidad!'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5];
 
 export const CATEGORIES = {
   setup: {
@@ -125,25 +125,21 @@ export const CALENDAR_DAYS = [
   {
     day: 5,
     dateLabel: '5 de diciembre',
-    title: '+1 Decoración al setup',
-    shortTitle: '+1 Decoración al setup',
+    title: 'YA ABIERTO',
+    shortTitle: 'YA ABIERTO',
     category: 'setup',
-    theme: 'setup',
-    icon: 'christmasTree',
-    defaultOpened: false,
+    theme: 'opened-gold',
+    icon: 'openedStar',
+    defaultOpened: true,
+    hidePrize: true,
     valueTag: null,
-    badge: 'Setup Navideño',
+    badge: 'YA ABIERTO',
     ticketEntries: 0,
     isFinale: false,
-    description:
-      '¡El cuarto de directo empieza a transformarse en un rincón de Navidad! Ari suma una nueva decoración festiva real a su setup en vivo con la ayuda y opinión del chat.',
-    howToParticipate: [
-      'Acompaña a ImArixu en el directo del 5 de diciembre cuando se revele la casilla.',
-      'Ayuda desde el chat a elegir el rincón perfecto donde colocar el nuevo adorno.',
-      'Disfruta viendo cómo el setup se llena de espíritu navideño día tras día.'
-    ],
+    description: 'Esta casilla ya ha sido abierta.',
+    howToParticipate: [],
     announcement:
-      '🎄✨ ¡Día 5 del Calendario de Adviento de ImArixu! Hoy toca: +1 Decoración al setup en directo. ¡Ven a elegir dónde la ponemos! 👉 https://www.twitch.tv/imarixu'
+      '🎄✨ ¡El Día 5 del Calendario de Adviento de ImArixu ya está abierto! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 6,
