@@ -12,7 +12,7 @@ export const CHANNEL_INFO = {
   closingRibbon: '¡Que empiece la magia de la Navidad!'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6];
 
 export const CATEGORIES = {
   setup: {
@@ -149,7 +149,7 @@ export const CALENDAR_DAYS = [
     category: 'setup',
     theme: 'setup',
     icon: 'santaCharacter',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Reto en Directo',
     ticketEntries: 0,
@@ -167,29 +167,6 @@ export const CALENDAR_DAYS = [
   {
     day: 7,
     dateLabel: '7 de diciembre',
-    title: 'Privada con subs especial',
-    shortTitle: 'Privada con subs especial',
-    category: 'twitch',
-    theme: 'twitch',
-    icon: 'twitchSquad',
-    defaultOpened: false,
-    valueTag: null,
-    badge: 'Especial Subs',
-    ticketEntries: 0,
-    isFinale: false,
-    description:
-      '¡Tarde de risas y acción exclusiva! Abrimos partida privada especial con suscriptores del canal, con dinámicas navideñas, reglas divertidas y momentazos para el recuerdo.',
-    howToParticipate: [
-      'Tener suscripción activa en el canal de Twitch de ImArixu.',
-      'Estar atento al código o invitación de la privada que se compartirá en directo.',
-      'Seguir las normas de buen rollo y las reglas especiales que marque Ari en cada ronda.'
-    ],
-    announcement:
-      '💜🎄 ¡Día 7 del Calendario de Adviento de ImArixu! Hoy abrimos Privada con subs especial en directo. ¡Prepara tu pico y vente al stream! 👉 https://www.twitch.tv/imarixu'
-  },
-  {
-    day: 8,
-    dateLabel: '8 de diciembre',
     title: '500 Pavos',
     shortTitle: '500 Pavos',
     category: 'special',
@@ -208,7 +185,30 @@ export const CALENDAR_DAYS = [
       'Responder en el chat si sales ganador para recibir tu regalo de 500 paVos de la tienda.'
     ],
     announcement:
-      '💎❄️ ¡Día 8 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos 500 Pavos en directo! Recuerda tener 48h de amistad en Epic y pásate por Twitch 👉 https://www.twitch.tv/imarixu'
+      '💎❄️ ¡Día 7 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos 500 Pavos en directo! Recuerda tener 48h de amistad en Epic y pásate por Twitch 👉 https://www.twitch.tv/imarixu'
+  },
+  {
+    day: 8,
+    dateLabel: '8 de diciembre',
+    title: 'Privada con subs especial',
+    shortTitle: 'Privada con subs especial',
+    category: 'twitch',
+    theme: 'twitch',
+    icon: 'twitchSquad',
+    defaultOpened: false,
+    valueTag: null,
+    badge: 'Especial Subs',
+    ticketEntries: 0,
+    isFinale: false,
+    description:
+      '¡Tarde de risas y acción exclusiva! Abrimos partida privada especial con suscriptores del canal, con dinámicas navideñas, reglas divertidas y momentazos para el recuerdo.',
+    howToParticipate: [
+      'Tener suscripción activa en el canal de Twitch de ImArixu.',
+      'Estar atento al código o invitación de la privada que se compartirá en directo.',
+      'Seguir las normas de buen rollo y las reglas especiales que marque Ari en cada ronda.'
+    ],
+    announcement:
+      '💜🎄 ¡Día 8 del Calendario de Adviento de ImArixu! Hoy abrimos Privada con subs especial en directo. ¡Prepara tu pico y vente al stream! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 9,
@@ -629,7 +629,7 @@ export const EVENT_RULES = [
     id: 'epic-48h',
     icon: 'shield',
     title: 'Regla de 48 horas en Epic Games (regalos de Fortnite)',
-    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 8 y 12), Mochila (día 13), 800 Pavos (día 19), Gesto (día 23) o la Skin de 1500V (día 24)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
+    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 7 y 12), Mochila (día 13), 800 Pavos (día 19), Gesto (día 23) o la Skin de 1500V (día 24)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
   },
   {
     id: 'tickets',
@@ -641,7 +641,7 @@ export const EVENT_RULES = [
     id: 'vip-subs',
     icon: 'trophy',
     title: 'Privadas con Subs, Reyes Magos y Sorteo VIP',
-    text: 'Las privadas de los días 7 y 17 son exclusivas para suscriptores activos. El día 9 se regala 1 suscripción, el día 15 se entregan 3 VIPs de 1 día (Reyes Magos) y el día 18 se celebra el SORTEO VIP.'
+    text: 'Las privadas de los días 8 y 17 son exclusivas para suscriptores activos. El día 9 se regala 1 suscripción, el día 15 se entregan 3 VIPs de 1 día (Reyes Magos) y el día 18 se celebra el SORTEO VIP.'
   },
   {
     id: 'fairplay',
