@@ -96,6 +96,20 @@ export function renderDayModal(
       </p>
     `
       : `
+      ${
+        isOpened && dayObj.winner
+          ? `
+            <div class="modal-winner-banner" role="status">
+              <span class="modal-winner-icon" aria-hidden="true">${renderUiIcon('trophy')}</span>
+              <div class="modal-winner-copy">
+                <span class="modal-winner-label">Ganador del sorteo</span>
+                <p class="modal-winner-text">El ganador ha sido <strong>${escapeHtml(dayObj.winner)}</strong></p>
+              </div>
+            </div>
+          `
+          : ''
+      }
+
       <p class="modal-description" id="modal-day-desc">${escapeHtml(dayObj.description)}</p>
 
       ${

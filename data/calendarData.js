@@ -173,6 +173,7 @@ export const CALENDAR_DAYS = [
     theme: 'frost',
     icon: 'vbucksStack',
     defaultOpened: true,
+    winner: 'Piyuyin6',
     valueTag: '500 V',
     badge: 'Premio Fortnite',
     ticketEntries: 0,
@@ -185,7 +186,7 @@ export const CALENDAR_DAYS = [
       'Responder en el chat si sales ganador para recibir tu regalo de 500 paVos de la tienda.'
     ],
     announcement:
-      '💎❄️ ¡Día 7 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos 500 Pavos en directo! Recuerda tener 48h de amistad en Epic y pásate por Twitch 👉 https://www.twitch.tv/imarixu'
+      '💎❄️ ¡Día 7 del Calendario de Adviento de ImArixu! ¡500 Pavos sorteados en directo! El ganador ha sido Piyuyin6 🎉 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 8,

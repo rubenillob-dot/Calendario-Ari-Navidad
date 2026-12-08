@@ -73,7 +73,7 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
   const ariaLabel = isMinimalOpened
     ? `Día ${dayObj.day}, ${dayObj.dateLabel}: Ya abierto`
     : isOpened
-      ? `Día ${dayObj.day}, ${dayObj.dateLabel}: ${dayObj.title}. Ya abierto`
+      ? `Día ${dayObj.day}, ${dayObj.dateLabel}: ${dayObj.title}.${dayObj.winner ? ` El ganador ha sido ${dayObj.winner}.` : ''} Ya abierto`
       : isMystery
         ? `Día ${dayObj.day}, ${dayObj.dateLabel}: Sorpresa bloqueada`
         : `Día ${dayObj.day}, ${dayObj.dateLabel}: Casilla cerrada.${isToday ? ' Disponible hoy.' : ''} Pulsa para abrir`;
@@ -148,7 +148,15 @@ function renderCard(dayObj, index, { isOpened, isToday, isJustOpened, isMystery 
               <div class="card-footer">
                 ${
                   isOpened
-                    ? `<span class="card-title${isLongTitle ? ' card-title--long' : ''}">${escapeHtml(dayObj.title)}</span>`
+                    ? `<span class="card-title${isLongTitle ? ' card-title--long' : ''}">${escapeHtml(dayObj.title)}</span>
+                       ${
+                         dayObj.winner
+                           ? `<span class="card-winner">
+                                ${renderUiIcon('trophy', 'card-winner-icon')}
+                                <span>El ganador ha sido <strong>${escapeHtml(dayObj.winner)}</strong></span>
+                              </span>`
+                           : ''
+                       }`
                     : isMystery
                       ? `<span class="card-title">Sorpresa bloqueada</span>
                          <span class="card-subtitle-mystery">Modo misterio activo</span>`
