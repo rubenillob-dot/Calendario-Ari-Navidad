@@ -12,7 +12,7 @@ export const CHANNEL_INFO = {
   closingRibbon: '¡Que empiece la magia de la Navidad!'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7];
 
 export const CATEGORIES = {
   setup: {
@@ -172,7 +172,7 @@ export const CALENDAR_DAYS = [
     category: 'special',
     theme: 'frost',
     icon: 'vbucksStack',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: '500 V',
     badge: 'Premio Fortnite',
     ticketEntries: 0,

@@ -683,7 +683,7 @@ function boot() {
       case 'mod-restore-real-confirm': {
         confirmRestoreReal = false;
         store.restoreRealInitial();
-        showToast('Progreso real restaurado · Días 1–6 abiertos (6 / 24)', { variant: 'success' });
+        showToast('Progreso real restaurado · Días 1–7 abiertos (7 / 24)', { variant: 'success' });
         break;
       }
 
