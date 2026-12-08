@@ -260,6 +260,256 @@ html[data-fx="off"] .creator-code-copy-btn:active {
   }
 }
 
+/* ==========================================================================
+   0.1 Apartado informativo: Requisito de seguidor +1 día y ventajas en Twitch
+   ========================================================================== */
+
+.twitch-follow-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 22px 16px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse 64% 92% at 10% 18%, rgba(145, 70, 255, 0.34) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 88% at 90% 84%, rgba(255, 214, 102, 0.16) 0%, transparent 68%),
+    linear-gradient(135deg, rgba(25, 14, 58, 0.92) 0%, rgba(18, 22, 56, 0.92) 54%, rgba(40, 16, 76, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(184, 146, 255, 0.56);
+  box-shadow:
+    var(--shadow-md),
+    0 0 28px rgba(145, 70, 255, 0.24),
+    inset 0 1px 0 rgba(236, 224, 255, 0.24);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.twitch-follow-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #9146ff 0px,
+    #9146ff 12px,
+    #f3e8ff 12px,
+    #f3e8ff 18px,
+    #ffd452 18px,
+    #ffd452 28px,
+    #5b21b6 28px,
+    #5b21b6 34px
+  );
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.twitch-follow-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 360px;
+}
+
+.twitch-follow-art {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: radial-gradient(circle at 38% 28%, rgba(184, 146, 255, 0.42) 0%, rgba(44, 14, 92, 0.88) 100%);
+  border: 1.5px solid rgba(216, 180, 254, 0.58);
+  color: #f5ecff;
+  box-shadow:
+    0 6px 16px rgba(18, 6, 44, 0.52),
+    0 0 18px rgba(145, 70, 255, 0.34);
+  flex-shrink: 0;
+}
+
+.twitch-follow-art-icon {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px 6px rgba(12, 4, 30, 0.45));
+}
+
+.twitch-follow-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.twitch-follow-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d8b4fe;
+}
+
+.twitch-follow-kicker-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--gold-bright);
+}
+
+.twitch-follow-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 2.1vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: #fffdf8;
+}
+
+.twitch-follow-channel-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 13px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 55%, #5b21b6 100%);
+  border: 1.5px solid #e9d5ff;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.02em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 18px rgba(168, 85, 247, 0.52),
+    0 4px 10px rgba(8, 4, 24, 0.38);
+}
+
+.twitch-follow-note {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #e7defa;
+}
+
+.twitch-follow-perks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+}
+
+.twitch-follow-perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 10, 38, 0.64);
+  border: 1px solid rgba(216, 180, 254, 0.34);
+  color: #f8f2ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.twitch-follow-perk-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--gold-bright);
+}
+
+.twitch-follow-cta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 17px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #9146ff 0%, #6d28d9 100%);
+  border: 1.5px solid rgba(255, 230, 128, 0.72);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.48);
+  transition:
+    transform var(--dur-fast) var(--ease-elastic),
+    border-color var(--dur-fast) var(--ease-smooth),
+    filter var(--dur-fast) var(--ease-smooth);
+}
+
+.twitch-follow-cta:hover {
+  transform: translateY(-2px);
+  border-color: #fff6c9;
+  filter: brightness(1.08);
+}
+
+.twitch-follow-cta:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.twitch-follow-cta svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .twitch-follow-banner {
+    padding: 16px 15px 14px;
+    gap: 12px;
+  }
+
+  .twitch-follow-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .twitch-follow-art-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .twitch-follow-cta {
+    width: 100%;
+  }
+}
+
+html[data-fx="off"] .twitch-follow-cta {
+  transition: none !important;
+}
+
+html[data-fx="off"] .twitch-follow-cta:hover,
+html[data-fx="off"] .twitch-follow-cta:active {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twitch-follow-cta {
+    transition: none !important;
+  }
+
+  .twitch-follow-cta:hover,
+  .twitch-follow-cta:active {
+    transform: none !important;
+  }
+}
+
 .calendar-toolbar {
   display: flex;
   flex-direction: column;

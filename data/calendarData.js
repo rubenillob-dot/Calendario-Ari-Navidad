@@ -12,6 +12,19 @@ export const CHANNEL_INFO = {
   closingRibbon: '¡Que empiece la magia de la Navidad!'
 };
 
+export const TWITCH_PARTICIPATION_INFO = {
+  kicker: 'Requisito para futuros días · Twitch Oficial',
+  channelName: 'ImArixu',
+  headlineLead: 'Para participar en futuros días tendrás que ser seguidor de más de 1 día en Twitch:',
+  note: '¡Vente para Twitch! Además de poder participar en los próximos días del calendario, en Twitch hay mejores ventajas que en las demás plataformas.',
+  perks: [
+    { icon: 'shield', label: 'Seguidor +1 día en Twitch' },
+    { icon: 'gift', label: 'Acceso a futuros sorteos' },
+    { icon: 'trophy', label: 'Mejores ventajas que en otras plataformas' }
+  ],
+  ctaLabel: 'Seguir a ImArixu en Twitch'
+};
+
 export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7];
 
 export const CATEGORIES = {
@@ -623,8 +636,8 @@ export const EVENT_RULES = [
   {
     id: 'live',
     icon: 'twitch',
-    title: 'Participación en vivo en Twitch',
-    text: 'Todas las casillas, sorteos y dinámicas se revelan y resuelven en directo en twitch.tv/imarixu. Para reclamar un premio debes estar presente en el chat cuando se anuncie el ganador.'
+    title: 'Participación en vivo en Twitch (Seguidor +1 día)',
+    text: 'Para participar en los futuros días del calendario deberás ser seguidor de más de 1 día en Twitch (ImArixu) y estar presente en el chat en twitch.tv/imarixu cuando se revele cada casilla. ¡Vente a Twitch, donde además hay mejores ventajas que en las demás plataformas!'
   },
   {
     id: 'epic-48h',

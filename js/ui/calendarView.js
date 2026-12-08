@@ -4,7 +4,7 @@
  * y cuadrícula artesanal de las 24 casillas (6×4 en escritorio).
  */
 
-import { CALENDAR_DAYS, CHANNEL_INFO } from '../../data/calendarData.js';
+import { CALENDAR_DAYS, CHANNEL_INFO, TWITCH_PARTICIPATION_INFO } from '../../data/calendarData.js';
 import { renderIllustration, renderUiIcon } from '../../data/illustrations.js';
 
 const FILTER_OPTIONS = Object.freeze([
@@ -259,6 +259,17 @@ export function renderCalendarView(state = {}, stats = {}, storeApi = null) {
       : `<div class="calendar-empty">No hay casillas en esta categoría.</div>`;
 
   const creatorCode = CHANNEL_INFO.creatorCode || 'ARIXU';
+  const twitchChannel = TWITCH_PARTICIPATION_INFO.channelName || CHANNEL_INFO.name;
+  const twitchPerksHtml = (TWITCH_PARTICIPATION_INFO.perks || [])
+    .map(
+      (perk) => `
+        <span class="twitch-follow-perk">
+          ${renderUiIcon(perk.icon, 'twitch-follow-perk-icon')}
+          <span>${escapeHtml(perk.label)}</span>
+        </span>
+      `
+    )
+    .join('');
 
   return `
     <section
@@ -306,6 +317,46 @@ export function renderCalendarView(state = {}, stats = {}, storeApi = null) {
           ${renderUiIcon('copy')}
           <span data-copy-label>Copiar ${escapeHtml(creatorCode)}</span>
         </button>
+      </aside>
+
+      <aside
+        class="twitch-follow-banner"
+        aria-label="Requisito de seguidor de más de 1 día en Twitch ${escapeHtml(twitchChannel)}"
+      >
+        <div class="twitch-follow-garland" aria-hidden="true"></div>
+
+        <div class="twitch-follow-content">
+          <div class="twitch-follow-art" aria-hidden="true">
+            ${renderUiIcon('twitch', 'twitch-follow-art-icon')}
+          </div>
+
+          <div class="twitch-follow-copy">
+            <span class="twitch-follow-kicker">
+              ${renderUiIcon('sparkles', 'twitch-follow-kicker-icon')}
+              <span>${escapeHtml(TWITCH_PARTICIPATION_INFO.kicker)}</span>
+            </span>
+            <p class="twitch-follow-headline">
+              <span>${escapeHtml(TWITCH_PARTICIPATION_INFO.headlineLead)}</span>
+              <strong class="twitch-follow-channel-tag">${escapeHtml(twitchChannel)}</strong>
+            </p>
+            <p class="twitch-follow-note">
+              ${escapeHtml(TWITCH_PARTICIPATION_INFO.note)}
+            </p>
+            ${twitchPerksHtml ? `<div class="twitch-follow-perks">${twitchPerksHtml}</div>` : ''}
+          </div>
+        </div>
+
+        <a
+          class="twitch-follow-cta"
+          href="${escapeHtml(CHANNEL_INFO.twitchUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="${escapeHtml(TWITCH_PARTICIPATION_INFO.ctaLabel)} (se abre en una nueva pestaña)"
+        >
+          ${renderUiIcon('twitch')}
+          <span>${escapeHtml(TWITCH_PARTICIPATION_INFO.ctaLabel)}</span>
+          ${renderUiIcon('external')}
+        </a>
       </aside>
 
       <div class="calendar-toolbar">
