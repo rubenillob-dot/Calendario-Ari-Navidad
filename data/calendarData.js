@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export const CATEGORIES = {
   setup: {
@@ -209,7 +209,7 @@ export const CALENDAR_DAYS = [
     category: 'twitch',
     theme: 'twitch',
     icon: 'twitchSquad',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Especial Subs',
     ticketEntries: 0,
