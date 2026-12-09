@@ -181,7 +181,7 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
             ${renderUiIcon('trophy', 'stat-card-icon')}
           </div>
           <p class="stat-card-value">1.800 V+</p>
-          <p class="stat-card-sub">Gesto, Mochila, 2× 500V, 800V + Gafas Horus X</p>
+          <p class="stat-card-sub">2× Gesto, Mochila, 2× 500V, 800V + Gafas Horus X</p>
         </div>
 
         <div class="stat-card stat-card--twitch">

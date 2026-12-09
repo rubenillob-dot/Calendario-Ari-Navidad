@@ -54,7 +54,7 @@ export const CATEGORIES = {
     label: 'Fortnite, Grinch y Gran Final',
     shortLabel: 'Fortnite & Especial',
     theme: 'frost',
-    description: 'Premios de Fortnite (paVos, gesto y mochila), el castigo del Grinch y el gran cierre de las Gafas Horus X.'
+    description: 'Premios de Fortnite (paVos, gestos y mochila), el castigo del Grinch y el gran cierre de las Gafas Horus X.'
   }
 };
 
@@ -480,25 +480,25 @@ export const CALENDAR_DAYS = [
   {
     day: 20,
     dateLabel: '20 de diciembre',
-    title: 'Gorrito Navideño',
-    shortTitle: 'Gorrito Navideño',
-    category: 'setup',
-    theme: 'setup',
-    icon: 'santaHat',
+    title: 'Gesto de Fortnite',
+    shortTitle: 'Gesto de Fortnite',
+    category: 'special',
+    theme: 'frost',
+    icon: 'emoteDance',
     defaultOpened: false,
     valueTag: null,
-    badge: 'Accesorio en Cámara',
+    badge: 'Premio Fortnite',
     ticketEntries: 0,
     isFinale: false,
     description:
-      '¡Vuelve el gorrito navideño para inaugurar los últimos cinco días del calendario! Pura estética invernal y buen humor en directo rumbo a Nochebuena.',
+      '¡Arrancamos los últimos cinco días del calendario con ritmo! Se sortea un Gesto de la tienda de Fortnite entre los asistentes del directo para celebrar la recta final hacia Nochebuena.',
     howToParticipate: [
-      'Conéctate al stream del 20 de diciembre para celebrar la recta final con Ari.',
-      'Comparte tu cuenta atrás navideña y mejores memes en el chat.',
-      'Mantente alerta porque entramos en la recta definitiva rumbo al último Ticket Dorado y Nochebuena.'
+      'Participar en directo el 20 de diciembre cuando Ari active el sorteo o comando de la casilla en Twitch.',
+      'Tener a ImArixu agregada como amiga en Epic Games con al menos 48 horas de antelación.',
+      'Responder en el chat si sales ganador para elegir y recibir tu gesto de la tienda de Fortnite.'
     ],
     announcement:
-      '🎅🎄 ¡Día 20 del Adviento de ImArixu! Vuelve el Gorrito Navideño en directo para arrancar los últimos 5 días hacia Nochebuena 👉 https://www.twitch.tv/imarixu'
+      '💃🎄 ¡Día 20 del Calendario de Adviento de ImArixu! ¡Hoy sorteamos un Gesto de Fortnite en directo para arrancar los últimos 5 días hacia Nochebuena! 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 21,
@@ -643,7 +643,7 @@ export const EVENT_RULES = [
     id: 'epic-48h',
     icon: 'shield',
     title: 'Regla de 48 horas en Epic Games (regalos de Fortnite)',
-    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 7 y 12), Mochila (día 13), 800 Pavos (día 19) o Gesto (día 23)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
+    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 7 y 12), Mochila (día 13), 800 Pavos (día 19) o Gesto (días 20 y 23)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
   },
   {
     id: 'tickets',
