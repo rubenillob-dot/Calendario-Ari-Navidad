@@ -168,11 +168,11 @@ export function renderRulesView(state = {}, stats = {}, storeApi = null) {
           data-day="${TICKET_DORADO_INFO.finaleDay}"
         >
           <span class="spotlight-art" aria-hidden="true">
-            ${renderIllustration(finaleOpened ? 'skin1500v' : 'closedSurprise')}
+            ${renderIllustration(finaleOpened ? finaleDay?.icon || 'horusXGlasses' : 'closedSurprise')}
           </span>
           <span class="spotlight-content">
             <span class="spotlight-tag">Día ${TICKET_DORADO_INFO.finaleDay} · ${finaleOpened ? 'YA ABIERTO' : 'CERRADA'}</span>
-            <span class="spotlight-title">${escapeHtml(finaleOpened ? finaleDay?.title || 'SORTEO Skin 1500V' : 'Sorpresa cerrada')}</span>
+            <span class="spotlight-title">${escapeHtml(finaleOpened ? finaleDay?.title || 'SORTEO Gafas Horus X' : 'Sorpresa cerrada')}</span>
             <span class="spotlight-desc">${escapeHtml(
               finaleOpened
                 ? finaleDay?.description || ''

@@ -674,6 +674,62 @@ export const ILLUSTRATIONS = {
   </svg>`,
 
   /**
+   * 15b. Gafas gaming Horus X con cristales filtro luz azul ámbar/cian, montura negra mate e insignia dorada HORUS X
+   */
+  horusXGlasses: `<svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="ill-horusx-aura" cx="50%" cy="44%" r="48%">
+        <stop offset="0%" stop-color="#FFE066" stop-opacity="0.5"/>
+        <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ill-horusx-frame" x1="12" y1="28" x2="84" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3B4254"/>
+        <stop offset="50%" stop-color="#181C26"/>
+        <stop offset="100%" stop-color="#0B0D14"/>
+      </linearGradient>
+      <linearGradient id="ill-horusx-lens" x1="16" y1="32" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF3B0"/>
+        <stop offset="48%" stop-color="#FFB703"/>
+        <stop offset="100%" stop-color="#FB8500"/>
+      </linearGradient>
+      <linearGradient id="ill-horusx-badge" x1="12" y1="68" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF5B8"/>
+        <stop offset="45%" stop-color="#FFD43B"/>
+        <stop offset="100%" stop-color="#E58E09"/>
+      </linearGradient>
+    </defs>
+    <!-- Aura festiva -->
+    <circle cx="48" cy="44" r="40" fill="url(#ill-horusx-aura)"/>
+    <!-- Patillas en perspectiva -->
+    <path d="M13 38L24 27C26 25 29 25 32 27" stroke="#181C26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M83 38L72 27C70 25 67 25 64 27" stroke="#181C26" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 35.5L23.5 28" stroke="#FFB703" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M80 35.5L72.5 28" stroke="#FFB703" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Montura principal -->
+    <path d="M10 38.5C10 34.5 13 32 17.5 32H37.5C41.5 32 44.5 34.8 45.2 38.5H50.8C51.5 34.8 54.5 32 58.5 32H78.5C83 32 86 34.5 86 38.5V43.5C86 52.5 79.5 58 70.5 58H62C54.5 58 51.5 52.5 50.6 46.2H45.4C44.5 52.5 41.5 58 34 58H25.5C16.5 58 10 52.5 10 43.5V38.5Z" fill="url(#ill-horusx-frame)" stroke="#64748B" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Lente izquierdo (filtro luz azul ámbar) -->
+    <path d="M14.5 39C14.5 36.8 16.3 35.5 18.8 35.5H36.8C39.8 35.5 41.8 37.5 41.8 40.5V43.2C41.8 49.5 38.2 54 32.5 54H24.5C18.2 54 14.5 49.5 14.5 43.2V39Z" fill="url(#ill-horusx-lens)" stroke="#FFD166" stroke-width="1.2"/>
+    <!-- Lente derecho (filtro luz azul ámbar) -->
+    <path d="M54.2 40.5C54.2 37.5 56.2 35.5 59.2 35.5H77.2C79.7 35.5 81.5 36.8 81.5 39V43.2C81.5 49.5 77.8 54 71.5 54H63.5C57.8 54 54.2 49.5 54.2 43.2V40.5Z" fill="url(#ill-horusx-lens)" stroke="#FFD166" stroke-width="1.2"/>
+    <!-- Reflejos antirreflejo azul/blanco en lentes -->
+    <path d="M19.5 50.5L28 38.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M26 51.5L32.5 42.2" stroke="#7EE8FF" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+    <path d="M59.5 50.5L68 38.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M66 51.5L72.5 42.2" stroke="#7EE8FF" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+    <!-- Detalle dorado en bisagras -->
+    <rect x="11.2" y="36.2" width="2.4" height="5" rx="1.2" fill="#FFD43B"/>
+    <rect x="82.4" y="36.2" width="2.4" height="5" rx="1.2" fill="#FFD43B"/>
+    <!-- Insignia dorada HORUS X integrada -->
+    <rect x="11" y="68" width="74" height="20" rx="10" fill="url(#ill-horusx-badge)" stroke="#7D4602" stroke-width="2.2"/>
+    <text x="48" y="81.8" text-anchor="middle" fill="#4A1F00" font-family="'Fredoka', 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" letter-spacing="0.6">HORUS X</text>
+    <!-- Destellos -->
+    <path d="M48 11L50.2 16.2L55.5 18.4L50.2 20.6L48 25.8L45.8 20.6L40.5 18.4L45.8 16.2L48 11Z" fill="#FFF3A8"/>
+    <path d="M14 19L15.6 22.8L19.5 24.4L15.6 26L14 29.8L12.4 26L8.5 24.4L12.4 22.8L14 19Z" fill="#8AF0FF"/>
+    <path d="M83 19L84.6 22.8L88.5 24.4L84.6 26L83 29.8L81.4 26L77.5 24.4L81.4 22.8L83 19Z" fill="#FFF3A8"/>
+  </svg>`,
+
+  /**
    * 16. Lazo rojo navideño compacto para el borde superior central de cada tarjeta
    */
   redBow: `<svg viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">

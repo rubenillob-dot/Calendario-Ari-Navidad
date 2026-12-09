@@ -54,7 +54,7 @@ export const CATEGORIES = {
     label: 'Fortnite, Grinch y Gran Final',
     shortLabel: 'Fortnite & Especial',
     theme: 'frost',
-    description: 'Premios de Fortnite (paVos, gesto y mochila), el castigo del Grinch y el gran cierre de la Skin 1500V.'
+    description: 'Premios de Fortnite (paVos, gesto y mochila), el castigo del Grinch y el gran cierre de las Gafas Horus X.'
   }
 };
 
@@ -572,25 +572,25 @@ export const CALENDAR_DAYS = [
   {
     day: 24,
     dateLabel: '24 de diciembre',
-    title: 'SORTEO Skin 1500V',
-    shortTitle: 'SORTEO Skin 1500V',
+    title: 'SORTEO Gafas Horus X',
+    shortTitle: 'SORTEO Gafas Horus X',
     category: 'special',
     theme: 'finale',
-    icon: 'skin1500v',
+    icon: 'horusXGlasses',
     defaultOpened: false,
-    valueTag: '1500 V',
+    valueTag: 'HORUS X',
     badge: 'GRAN PREMIO FINAL',
     ticketEntries: 0,
     isFinale: true,
     description:
-      '¡EL GRAN FINAL DE NOCHEBUENA! Cerramos los 24 días del Calendario de Adviento de ImArixu por todo lo alto con el sorteo de una Skin de Fortnite de hasta 1500 paVos elegida de la tienda.',
+      '¡EL GRAN FINAL DE NOCHEBUENA! Cerramos los 24 días del Calendario de Adviento de ImArixu por todo lo alto con el sorteo de unas Gafas Horus X para proteger tu vista y subir de nivel tu setup.',
     howToParticipate: [
-      'Estar presente en el directo especial de cierre cuando se celebre el sorteo final.',
-      'Tener a ImArixu agregada en Epic Games con al menos 48 horas de antelación (norma oficial de regalos de Fortnite).',
+      'Estar presente en el directo especial de cierre en Twitch cuando se celebre el sorteo final.',
+      'Ser seguidor de más de 1 día en Twitch (ImArixu) y responder en el chat si sales ganador para coordinar la entrega de tus Gafas Horus X.',
       'Quienes hayan conseguido Tickets Dorados los días 10, 16 o 22 contarán con su ventaja especial confirmada por moderación.'
     ],
     announcement:
-      '🌟🎄 ¡GRAN FINAL DE NOCHEBUENA! Día 24 del Calendario de Adviento de ImArixu: hoy celebramos el SORTEO Skin 1500V en directo. ¡¡Felices Fiestas y mucha suerte!! 👉 https://www.twitch.tv/imarixu'
+      '🌟🎄 ¡GRAN FINAL DE NOCHEBUENA! Día 24 del Calendario de Adviento de ImArixu: hoy celebramos el SORTEO de unas Gafas Horus X en directo. ¡¡Felices Fiestas y mucha suerte!! 👉 https://www.twitch.tv/imarixu'
   }
 ];
 
@@ -602,7 +602,7 @@ export const TICKET_DORADO_INFO = {
   vipDay: 18,
   finaleDay: 24,
   summary:
-    'A lo largo del calendario aparecen exactamente 3 Tickets Dorados (días 10, 16 y 22 de diciembre). Cada Ticket Dorado otorga una participación privilegiada extra registrada por moderación para el sorteo especial de cierre y la Gran Skin de 1500V del Día 24.',
+    'A lo largo del calendario aparecen exactamente 3 Tickets Dorados (días 10, 16 y 22 de diciembre). Cada Ticket Dorado otorga una participación privilegiada extra registrada por moderación para el sorteo especial de cierre y las Gafas Horus X del Día 24.',
   milestones: [
     {
       day: 10,
@@ -626,8 +626,8 @@ export const TICKET_DORADO_INFO = {
     },
     {
       day: 24,
-      label: 'GRAN FINAL · Skin 1500V',
-      detail: 'Gran cierre del Calendario de Adviento con el sorteo de una Skin de Fortnite de hasta 1500 paVos.'
+      label: 'GRAN FINAL · Gafas Horus X',
+      detail: 'Gran cierre del Calendario de Adviento con el sorteo de unas Gafas Horus X.'
     }
   ]
 };
@@ -643,7 +643,7 @@ export const EVENT_RULES = [
     id: 'epic-48h',
     icon: 'shield',
     title: 'Regla de 48 horas en Epic Games (regalos de Fortnite)',
-    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 7 y 12), Mochila (día 13), 800 Pavos (día 19), Gesto (día 23) o la Skin de 1500V (día 24)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
+    text: 'Por normativa oficial de Fortnite, para recibir cualquiera de los regalos de tienda —500 Pavos (días 7 y 12), Mochila (día 13), 800 Pavos (día 19) o Gesto (día 23)— es imprescindible llevar al menos 48 horas como amigo/a de Ari en Epic Games.'
   },
   {
     id: 'tickets',

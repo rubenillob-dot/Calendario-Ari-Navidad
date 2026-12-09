@@ -1192,7 +1192,7 @@ html[data-fx="off"] .twitch-follow-cta:active {
   color: #ffffff;
 }
 
-/* Gran Cierre Día 24: SORTEO Skin 1500V (azul real invernal + marco dorado brillante) */
+/* Gran Cierre Día 24: SORTEO Gafas Horus X (azul real invernal + marco dorado brillante) */
 .advent-card.theme-finale {
   --card-bg:
     radial-gradient(ellipse 86% 62% at 50% 30%, rgba(107, 209, 255, 0.38) 0%, transparent 64%),
@@ -1950,7 +1950,7 @@ html[data-fx="off"] .twitch-follow-cta:active {
   color: var(--text-soft);
 }
 
-/* Destacados VIP (Día 18) y Gran Cierre Skin 1500V (Día 24) */
+/* Destacados VIP (Día 18) y Gran Cierre Gafas Horus X (Día 24) */
 .spotlight-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

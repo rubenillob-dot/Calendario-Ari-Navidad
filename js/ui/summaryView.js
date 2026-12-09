@@ -180,8 +180,8 @@ export function renderSummaryView(state = {}, stats = {}, storeApi = null) {
             <span>Premios Fortnite</span>
             ${renderUiIcon('trophy', 'stat-card-icon')}
           </div>
-          <p class="stat-card-value">3.300 V+</p>
-          <p class="stat-card-sub">Gesto, Mochila, 2× 500V, 800V + Skin 1500V</p>
+          <p class="stat-card-value">1.800 V+</p>
+          <p class="stat-card-sub">Gesto, Mochila, 2× 500V, 800V + Gafas Horus X</p>
         </div>
 
         <div class="stat-card stat-card--twitch">
