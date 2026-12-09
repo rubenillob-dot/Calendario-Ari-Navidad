@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export const CATEGORIES = {
   setup: {
@@ -232,7 +232,8 @@ export const CALENDAR_DAYS = [
     category: 'twitch',
     theme: 'twitch',
     icon: 'purpleSubGift',
-    defaultOpened: false,
+    defaultOpened: true,
+    winner: 'xVania06',
     valueTag: null,
     badge: '1 Sub',
     ticketEntries: 0,
@@ -245,7 +246,7 @@ export const CALENDAR_DAYS = [
       'Si resultas ganador, recibirás tu suscripción regalada directamente en Twitch.'
     ],
     announcement:
-      '💜🎁 ¡Día 9 del Calendario de Adviento de ImArixu! Hoy cae Regalo de 1 sub en directo para la comunidad. ¡Vente al chat y participa! 👉 https://www.twitch.tv/imarixu'
+      '💜🎁 ¡Día 9 del Calendario de Adviento de ImArixu! ¡Regalo de 1 sub sorteado en directo! El ganador ha sido xVania06 🎉 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 10,
