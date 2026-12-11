@@ -257,6 +257,7 @@ export const CALENDAR_DAYS = [
     theme: 'gold',
     icon: 'goldenTicket',
     defaultOpened: true,
+    winner: 'strikev24',
     valueTag: null,
     badge: 'Ticket 1 de 3',
     ticketEntries: 1,
@@ -269,7 +270,7 @@ export const CALENDAR_DAYS = [
       'Tu Ticket Dorado quedará anotado por el equipo de moderación para el sorteo final.'
     ],
     announcement:
-      '🎫✨ ¡DÍA DE TICKET DORADO! Día 10 del Calendario de Adviento de ImArixu: hoy se entrega el primer Ticket Dorado del evento en directo 👉 https://www.twitch.tv/imarixu'
+      '🎫✨ ¡DÍA DE TICKET DORADO! Día 10 del Calendario de Adviento de ImArixu: ¡Primer Ticket Dorado entregado en directo! El ganador ha sido strikev24 🎉 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 11,
