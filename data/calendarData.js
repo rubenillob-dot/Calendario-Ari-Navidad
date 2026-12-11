@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export const CATEGORIES = {
   setup: {
@@ -256,7 +256,7 @@ export const CALENDAR_DAYS = [
     category: 'gold',
     theme: 'gold',
     icon: 'goldenTicket',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Ticket 1 de 3',
     ticketEntries: 1,
