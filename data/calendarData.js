@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export const CATEGORIES = {
   setup: {
@@ -303,7 +303,8 @@ export const CALENDAR_DAYS = [
     category: 'special',
     theme: 'frost',
     icon: 'vbucksStack',
-    defaultOpened: false,
+    defaultOpened: true,
+    winner: 'lLucasMZl',
     valueTag: '500 V',
     badge: 'Ecuador · 500 V',
     ticketEntries: 0,
@@ -316,7 +317,7 @@ export const CALENDAR_DAYS = [
       'Si resultas ganador, elige tu objeto de hasta 500 paVos disponible en la tienda.'
     ],
     announcement:
-      '💎❄️ ¡Ecuador del Calendario de Adviento de ImArixu! Día 12: hoy sorteamos otros 500 Pavos en directo. ¡Vente a probar suerte! 👉 https://www.twitch.tv/imarixu'
+      '💎❄️ ¡Ecuador del Calendario de Adviento de ImArixu! Día 12: ¡500 Pavos sorteados en directo! El ganador ha sido lLucasMZl 🎉 👉 https://www.twitch.tv/imarixu'
   },
   {
     day: 13,
