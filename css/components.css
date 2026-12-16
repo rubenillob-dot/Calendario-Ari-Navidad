@@ -163,15 +163,15 @@
   justify-content: center;
   padding: 2px 13px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #fff5b8 0%, #ffd447 52%, #e89b14 100%);
-  border: 1.5px solid #fffbe0;
-  color: #2b1502;
+  background: linear-gradient(135deg, #bbf7d0 0%, #4ade80 52%, #22c55e 100%);
+  border: 1.5px solid #dcfce7;
+  color: #052e16;
   font-family: var(--font-display);
   font-size: 1.08em;
   font-weight: 700;
   letter-spacing: 0.1em;
   box-shadow:
-    0 0 18px rgba(255, 214, 102, 0.46),
+    0 0 18px rgba(74, 222, 128, 0.48),
     0 4px 10px rgba(4, 8, 22, 0.35);
 }
 
