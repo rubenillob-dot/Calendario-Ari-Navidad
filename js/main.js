@@ -6,12 +6,18 @@
 
 import { CALENDAR_DAYS, CHANNEL_INFO } from '../data/calendarData.js';
 import { store } from './store.js';
-import { playRandomChristmasSound, playSoundToggleChime } from './audio.js';
+import {
+  playRandomChristmasSound,
+  playGiftSuspenseSound,
+  playSoundToggleChime,
+  unlockAudioContext
+} from './audio.js';
 import { createSnowAtmosphere } from './atmosphere.js';
 import {
   createTabIndicator,
   attachCardGlint,
   triggerCelebrationBurst,
+  playGiftRevealAnimation,
   getEffectiveFxMode
 } from './motion.js';
 import { renderHeader } from './ui/header.js';
@@ -142,6 +148,7 @@ function boot() {
   let confirmRestoreReal = false;
   let modGridMode = 'toggle';
   let lastFocusedBeforeModal = null;
+  let activeGiftReveal = null;
 
   function applyFxSync(fxMode) {
     if (document.documentElement.dataset.fx !== fxMode) {
@@ -452,23 +459,67 @@ function boot() {
       case 'open-day': {
         const day = Number(actionEl.getAttribute('data-day'));
         if (!Number.isInteger(day)) break;
+        if (activeGiftReveal) break;
+
         const currentState = store.getState();
+        const statsNow = store.getStats();
         if (currentState.selectedDay === null) {
           lastFocusedBeforeModal = actionEl;
         }
-        const { freshlyOpened } = store.selectDay(day, { autoOpen: true });
-        if (freshlyOpened) {
-          playRandomChristmasSound({ enabled: currentState.soundEnabled });
+
+        const wasOpened = store.isDayOpened(day);
+        const canOpenNow = store.isDayAvailableToOpen(day);
+        const isMysteryBlocked = Boolean(
+          currentState.mod.enabled &&
+            currentState.mod.mysteryFuture &&
+            !wasOpened &&
+            day > statsNow.effectiveCurrentDay
+        );
+
+        const openAndNotify = () => {
+          const { freshlyOpened } = store.selectDay(day, { autoOpen: true });
+          if (freshlyOpened) {
+            playRandomChristmasSound({ enabled: store.getState().soundEnabled });
+            const dayObj = findDayByNumber(day);
+            const scopeSuffix = store.getState().mod.enabled ? ' (Sandbox)' : '';
+            showToast(
+              dayObj?.hidePrize
+                ? `Día ${day}: YA ABIERTO${scopeSuffix}`
+                : dayObj
+                  ? `¡Día ${day} abierto! ${dayObj.title}${scopeSuffix}`
+                  : `¡Día ${day} abierto!${scopeSuffix}`,
+              { variant: 'success' }
+            );
+          }
+        };
+
+        if (!wasOpened && canOpenNow && !isMysteryBlocked && getEffectiveFxMode() !== 'off') {
           const dayObj = findDayByNumber(day);
-          const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
-          showToast(
-            dayObj?.hidePrize
-              ? `Día ${day}: YA ABIERTO${scopeSuffix}`
-              : dayObj
-                ? `¡Día ${day} abierto! ${dayObj.title}${scopeSuffix}`
-                : `¡Día ${day} abierto!${scopeSuffix}`,
-            { variant: 'success' }
-          );
+          const isSoftFx = getEffectiveFxMode() === 'soft';
+          if (currentState.soundEnabled) {
+            unlockAudioContext();
+            playGiftSuspenseSound({
+              enabled: true,
+              durationSec: isSoftFx ? 0.52 : 0.92
+            });
+          }
+
+          const revealHandle = playGiftRevealAnimation({
+            day,
+            theme: dayObj?.theme || 'gold',
+            onReveal: () => {
+              activeGiftReveal = null;
+              openAndNotify();
+            },
+            onFinish: () => {
+              activeGiftReveal = null;
+            }
+          });
+          if (!revealHandle.skipped) {
+            activeGiftReveal = revealHandle;
+          }
+        } else {
+          openAndNotify();
         }
         break;
       }
@@ -786,8 +837,13 @@ function boot() {
   document.addEventListener('keydown', (event) => {
     const state = store.getState();
 
-    // Escape: cierra modal primero, luego drawer de moderador
+    // Escape: acelera animación de apertura si está activa, o cierra modal / drawer
     if (event.key === 'Escape') {
+      if (activeGiftReveal) {
+        event.preventDefault();
+        activeGiftReveal.finishNow();
+        return;
+      }
       if (state.selectedDay !== null) {
         event.preventDefault();
         closeModalWithFocusRestore();

@@ -5,6 +5,8 @@
  * - 60fps estables sin layout thrashing (rAF + ResizeObserver + GPU transform/opacity).
  */
 
+import { renderIllustration } from '../data/illustrations.js';
+
 const VALID_FX_MODES = new Set(['full', 'soft', 'off']);
 
 const BURST_PALETTES = {
@@ -453,4 +455,172 @@ export function triggerCelebrationBurst(containerEl, theme = 'gold') {
   window.setTimeout(() => {
     layer.remove();
   }, BURST_CLEANUP_MS);
+}
+
+/**
+ * Catálogo de animaciones aleatorias para la apertura de cada regalo.
+ * Se selecciona mediante bolsa barajada (Fisher-Yates) para garantizar variedad
+ * real sin repetir ninguna animación hasta haber salido todas.
+ */
+export const GIFT_REVEAL_ANIMATIONS = Object.freeze([
+  { id: 'spin-turbo', label: 'Tornado Navideño 3D' },
+  { id: 'wheel-spin', label: 'Giro Mágico 360°' },
+  { id: 'shake-pop', label: 'Sacudida Sorpresa' },
+  { id: 'portal-flip', label: 'Voltereta Estelar 3D' },
+  { id: 'bounce-rocket', label: 'Salto de Duende' },
+  { id: 'levitate-burst', label: 'Levitación Mágica' }
+]);
+
+let revealShuffleBag = [];
+let lastRevealAnimId = null;
+
+/**
+ * Extrae una animación aleatoria distinta de la anterior usando bolsa barajada.
+ * @param {string} [forceAnimationId]
+ * @returns {(typeof GIFT_REVEAL_ANIMATIONS)[number]}
+ */
+export function pickRandomGiftRevealAnimation(forceAnimationId) {
+  if (forceAnimationId) {
+    const exact = GIFT_REVEAL_ANIMATIONS.find((item) => item.id === forceAnimationId);
+    if (exact) {
+      lastRevealAnimId = exact.id;
+      return exact;
+    }
+  }
+
+  if (revealShuffleBag.length === 0) {
+    const fresh = [...GIFT_REVEAL_ANIMATIONS];
+    for (let i = fresh.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+    }
+    // Evita que la primera de la nueva bolsa coincida con la última reproducida
+    if (fresh.length > 1 && fresh[fresh.length - 1].id === lastRevealAnimId) {
+      [fresh[0], fresh[fresh.length - 1]] = [fresh[fresh.length - 1], fresh[0]];
+    }
+    revealShuffleBag = fresh;
+  }
+
+  const chosen = revealShuffleBag.pop() || GIFT_REVEAL_ANIMATIONS[0];
+  lastRevealAnimId = chosen.id;
+  return chosen;
+}
+
+/**
+ * Reproduce una animación festiva aleatoria de apertura de regalo antes de mostrar el premio.
+ * Respeta html[data-fx="full|soft|off"] y prefers-reduced-motion.
+ *
+ * @param {{
+ *   day?: number,
+ *   theme?: string,
+ *   onReveal?: (anim: { id: string, label: string } | null) => void,
+ *   onFinish?: () => void,
+ *   forceAnimationId?: string
+ * }} [options]
+ * @returns {{ skipped: boolean, animationId: string | null, label: string | null, finishNow: () => void }}
+ */
+export function playGiftRevealAnimation({
+  day = 1,
+  theme = 'gold',
+  onReveal,
+  onFinish,
+  forceAnimationId
+} = {}) {
+  const mode = getEffectiveFxMode();
+  if (mode === 'off' || typeof document === 'undefined' || typeof window === 'undefined') {
+    onReveal?.(null);
+    onFinish?.();
+    return { skipped: true, animationId: null, label: null, finishNow() {} };
+  }
+
+  const anim = pickRandomGiftRevealAnimation(forceAnimationId);
+  const isSoft = mode === 'soft';
+  const revealDelayMs = isSoft ? 620 : 1040;
+  const cleanupDelayMs = isSoft ? 220 : 280;
+
+  // Limpia cualquier overlay residual previo
+  const existing = document.querySelectorAll('.gift-reveal-overlay');
+  for (const node of existing) {
+    node.remove();
+  }
+
+  const overlay = document.createElement('div');
+  overlay.className = `gift-reveal-overlay gift-reveal-theme-${theme}${isSoft ? ' is-soft' : ''}`;
+  overlay.setAttribute('data-reveal-anim', anim.id);
+  overlay.setAttribute('role', 'status');
+  overlay.setAttribute('aria-live', 'polite');
+  overlay.setAttribute('aria-label', `Abriendo el regalo del Día ${day}`);
+
+  overlay.innerHTML = `
+    <div class="gift-reveal-scrim" aria-hidden="true"></div>
+    <div class="gift-reveal-stage" aria-hidden="true">
+      <div class="gift-reveal-rays"></div>
+      <div class="gift-reveal-ring"></div>
+      <div class="gift-reveal-box-wrap gift-reveal-anim--${anim.id}">
+        <div class="gift-reveal-box">
+          ${renderIllustration('closedSurprise', 'gift-reveal-box-svg')}
+        </div>
+      </div>
+      <div class="gift-reveal-badge">Día ${Number(day) || ''} · ¡Abriendo regalo!</div>
+      <div class="gift-reveal-flash"></div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+  const stageEl = overlay.querySelector('.gift-reveal-stage');
+
+  let revealed = false;
+  let cleaned = false;
+  let revealTimerId = null;
+  let cleanupTimerId = null;
+
+  function cleanupOverlay() {
+    if (cleaned) return;
+    cleaned = true;
+    if (cleanupTimerId !== null) {
+      window.clearTimeout(cleanupTimerId);
+      cleanupTimerId = null;
+    }
+    overlay.remove();
+    onFinish?.();
+  }
+
+  function triggerReveal() {
+    if (revealed) return;
+    revealed = true;
+    if (revealTimerId !== null) {
+      window.clearTimeout(revealTimerId);
+      revealTimerId = null;
+    }
+
+    overlay.classList.add('is-bursting');
+    if (stageEl) {
+      triggerCelebrationBurst(stageEl, theme);
+    }
+
+    onReveal?.(anim);
+
+    cleanupTimerId = window.setTimeout(() => {
+      overlay.classList.add('is-leaving');
+      window.setTimeout(cleanupOverlay, 160);
+    }, cleanupDelayMs);
+  }
+
+  // Permitir acelerar/saltar la animación haciendo clic en el overlay
+  overlay.addEventListener(
+    'click',
+    () => {
+      triggerReveal();
+    },
+    { once: true }
+  );
+
+  revealTimerId = window.setTimeout(triggerReveal, revealDelayMs);
+
+  return {
+    skipped: false,
+    animationId: anim.id,
+    label: anim.label,
+    finishNow: triggerReveal
+  };
 }

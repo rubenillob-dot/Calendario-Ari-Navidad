@@ -450,6 +450,43 @@ export function playRandomChristmasSound({ enabled = true, forceSoundId } = {}) 
 }
 
 /**
+ * Desbloquea/reanuda el AudioContext dentro de un gesto del usuario
+ * para garantizar que los sonidos diferidos tras una animación suenen siempre.
+ * @returns {boolean}
+ */
+export function unlockAudioContext() {
+  return Boolean(getAudioContext());
+}
+
+/**
+ * Pequeño sonido mágico ascendente de suspense mientras el regalo gira antes de abrirse.
+ * @param {{ enabled?: boolean, durationSec?: number }} [options]
+ * @returns {boolean}
+ */
+export function playGiftSuspenseSound({ enabled = true, durationSec = 0.95 } = {}) {
+  if (!enabled) return false;
+  const ctx = getAudioContext();
+  if (!ctx) return false;
+
+  try {
+    const master = createMasterBus(ctx, 0.22);
+    const t = ctx.currentTime + 0.01;
+    const step = Math.max(0.08, Math.min(0.16, durationSec / 7));
+    const notes = [NOTE.C5, NOTE.D5, NOTE.E5, NOTE.G5, NOTE.A5, NOTE.B5];
+
+    notes.forEach((freq, idx) => {
+      playBellNote(ctx, master, freq, t + idx * step, 0.19, 0.14 + idx * 0.018);
+    });
+
+    playSleighShake(ctx, master, t + 0.02, Math.min(0.32, durationSec * 0.4), 0.16);
+    playSleighShake(ctx, master, t + durationSec * 0.52, Math.min(0.36, durationSec * 0.45), 0.22);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Pequeño tintineo de confirmación al reactivar el sonido navideño.
  * @returns {boolean}
  */
