@@ -299,6 +299,23 @@
   text-wrap: balance;
 }
 
+/* Vista directa y ligera a partir del Día 18: premio primero + solo cómo participar */
+.modal-stage--direct {
+  gap: 10px;
+  margin-top: 10px;
+  padding: 6px 0 2px;
+}
+
+.modal-title--lead {
+  margin-top: 0;
+  font-size: clamp(1.52rem, 3.8vw, 2.02rem);
+}
+
+.modal-body--direct {
+  gap: 14px;
+  padding: 18px 22px 22px;
+}
+
 /* Cuerpo del modal */
 .modal-body {
   display: flex;

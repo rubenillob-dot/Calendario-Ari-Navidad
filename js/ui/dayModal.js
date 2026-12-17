@@ -62,6 +62,7 @@ export function renderDayModal(
 
   const themeKey = resolveModalTheme(dayObj, { isOpened, mysteryHidden });
   const isMinimalOpened = Boolean(isOpened && dayObj.hidePrize && !mysteryHidden);
+  const isDirectReveal = Boolean(dayObj.day >= 18 && !mysteryHidden && !isMinimalOpened);
   const category = CATEGORIES[dayObj.category] || { label: 'Sorpresa Navideña' };
   const conditions = Array.isArray(dayObj.howToParticipate) ? dayObj.howToParticipate : [];
   const prevDay = Math.max(1, dayObj.day - 1);
@@ -95,7 +96,50 @@ export function renderDayModal(
         Esta casilla ya ha sido abierta.
       </p>
     `
-      : `
+      : isDirectReveal
+        ? `
+      ${
+        isOpened && dayObj.winner
+          ? `
+            <div class="modal-winner-banner" role="status">
+              <span class="modal-winner-icon" aria-hidden="true">${renderUiIcon('trophy')}</span>
+              <div class="modal-winner-copy">
+                <span class="modal-winner-label">Ganador del sorteo</span>
+                <p class="modal-winner-text">El ganador ha sido <strong>${escapeHtml(dayObj.winner)}</strong></p>
+              </div>
+            </div>
+          `
+          : ''
+      }
+
+      ${
+        conditions.length > 0
+          ? `
+            <div class="modal-section" id="modal-day-desc">
+              <h3 class="modal-section-title">
+                ${renderUiIcon('info')}
+                <span>Cómo participar</span>
+              </h3>
+              <ul class="modal-conditions">
+                ${conditions
+                  .map(
+                    (step) => `
+                      <li class="modal-condition-item">
+                        <span class="modal-condition-bullet" aria-hidden="true">
+                          ${renderUiIcon('check')}
+                        </span>
+                        <span>${escapeHtml(step)}</span>
+                      </li>
+                    `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `
+          : ''
+      }
+    `
+        : `
       ${
         isOpened && dayObj.winner
           ? `
@@ -157,6 +201,26 @@ export function renderDayModal(
       </div>
     `;
 
+  const actionsHtml = isDirectReveal
+    ? modEnabled && toggleBtnHtml
+      ? `<div class="modal-actions">${toggleBtnHtml}</div>`
+      : ''
+    : `
+      <div class="modal-actions">
+        ${toggleBtnHtml}
+        <a
+          class="btn-modal-twitch"
+          href="${escapeHtml(CHANNEL_INFO.twitchUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${renderUiIcon('twitch')}
+          <span>Ver directo en Twitch</span>
+          ${renderUiIcon('external')}
+        </a>
+      </div>
+    `;
+
   const modBarHtml = modEnabled
     ? `
       <div class="modal-mod-bar" aria-label="Navegación rápida de moderador">
@@ -210,7 +274,7 @@ export function renderDayModal(
             <div class="modal-header-top">
               <div class="modal-pills">
                 <span class="modal-day-pill">Día ${dayObj.day} · ${escapeHtml(dayObj.dateLabel)}</span>
-                ${!isMinimalOpened ? `<span class="modal-cat-pill">${escapeHtml(category.label)}</span>` : ''}
+                ${!isMinimalOpened && !isDirectReveal ? `<span class="modal-cat-pill">${escapeHtml(category.label)}</span>` : ''}
                 ${!mysteryHidden && !isMinimalOpened && dayObj.valueTag ? `<span class="modal-value-pill">${escapeHtml(dayObj.valueTag)}</span>` : ''}
               </div>
 
@@ -231,49 +295,55 @@ export function renderDayModal(
                       YA ABIERTO
                     </h2>
                   </div>`
-                : `<div class="modal-stage" data-burst-origin>
-                    <div class="modal-stage-halo">
-                      ${
-                        mysteryHidden
-                          ? `<div class="modal-artwork mystery-emblem" aria-hidden="true">
-                              <span>?</span>
-                              <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
-                            </div>`
-                          : `<div class="modal-artwork">
-                              ${renderIllustration(dayObj.icon, 'modal-artwork-svg')}
-                            </div>`
-                      }
+                : isDirectReveal
+                  ? `<div class="modal-stage modal-stage--direct" data-burst-origin>
+                      <h2 class="modal-title modal-title--lead" id="modal-day-title">
+                        ${escapeHtml(dayObj.title)}
+                      </h2>
 
-                      ${
-                        isOpened
-                          ? `<span class="modal-stamp${isJustOpened ? ' is-fresh-stamp' : ''}">YA ABIERTO</span>`
-                          : ''
-                      }
-                    </div>
+                      <div class="modal-stage-halo">
+                        <div class="modal-artwork">
+                          ${renderIllustration(dayObj.icon, 'modal-artwork-svg')}
+                        </div>
 
-                    <h2 class="modal-title" id="modal-day-title">
-                      ${escapeHtml(mysteryHidden ? 'Sorpresa bloqueada' : dayObj.title)}
-                    </h2>
-                  </div>`
+                        ${
+                          isOpened
+                            ? `<span class="modal-stamp${isJustOpened ? ' is-fresh-stamp' : ''}">YA ABIERTO</span>`
+                            : ''
+                        }
+                      </div>
+                    </div>`
+                  : `<div class="modal-stage" data-burst-origin>
+                      <div class="modal-stage-halo">
+                        ${
+                          mysteryHidden
+                            ? `<div class="modal-artwork mystery-emblem" aria-hidden="true">
+                                <span>?</span>
+                                <span class="mystery-emblem-icon">${renderUiIcon('gift')}</span>
+                              </div>`
+                            : `<div class="modal-artwork">
+                                ${renderIllustration(dayObj.icon, 'modal-artwork-svg')}
+                              </div>`
+                        }
+
+                        ${
+                          isOpened
+                            ? `<span class="modal-stamp${isJustOpened ? ' is-fresh-stamp' : ''}">YA ABIERTO</span>`
+                            : ''
+                        }
+                      </div>
+
+                      <h2 class="modal-title" id="modal-day-title">
+                        ${escapeHtml(mysteryHidden ? 'Sorpresa bloqueada' : dayObj.title)}
+                      </h2>
+                    </div>`
             }
           </div>
 
-          <div class="modal-body">
+          <div class="modal-body${isDirectReveal ? ' modal-body--direct' : ''}">
             ${bodyContentHtml}
 
-            <div class="modal-actions">
-              ${toggleBtnHtml}
-              <a
-                class="btn-modal-twitch"
-                href="${escapeHtml(CHANNEL_INFO.twitchUrl)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ${renderUiIcon('twitch')}
-                <span>Ver directo en Twitch</span>
-                ${renderUiIcon('external')}
-              </a>
-            </div>
+            ${actionsHtml}
           </div>
 
           ${modBarHtml}
