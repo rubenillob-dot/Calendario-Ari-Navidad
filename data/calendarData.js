@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
 
 export const CATEGORIES = {
   setup: {
@@ -373,7 +373,7 @@ export const CALENDAR_DAYS = [
     category: 'twitch',
     theme: 'twitch',
     icon: 'threeKings',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: '3 VIPs · 1 Día',
     ticketEntries: 0,
@@ -396,7 +396,7 @@ export const CALENDAR_DAYS = [
     category: 'gold',
     theme: 'gold',
     icon: 'goldenTicket',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Ticket 2 de 3',
     ticketEntries: 1,
@@ -419,7 +419,7 @@ export const CALENDAR_DAYS = [
     category: 'twitch',
     theme: 'twitch',
     icon: 'twitchSquad',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Comunidad Subs',
     ticketEntries: 0,
