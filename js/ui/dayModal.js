@@ -202,7 +202,7 @@ export function renderDayModal(
     `;
 
   const actionsHtml = isDirectReveal
-    ? modEnabled && toggleBtnHtml
+    ? toggleBtnHtml
       ? `<div class="modal-actions">${toggleBtnHtml}</div>`
       : ''
     : `
