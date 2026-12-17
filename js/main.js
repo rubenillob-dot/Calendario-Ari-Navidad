@@ -6,6 +6,7 @@
 
 import { CALENDAR_DAYS, CHANNEL_INFO } from '../data/calendarData.js';
 import { store } from './store.js';
+import { playRandomChristmasSound, playSoundToggleChime } from './audio.js';
 import { createSnowAtmosphere } from './atmosphere.js';
 import {
   createTabIndicator,
@@ -241,6 +242,7 @@ function boot() {
     // 2. Header
     const headerKey = [
       state.fxMode,
+      state.soundEnabled,
       state.mod.enabled,
       state.mod.drawerOpen,
       stats.openedCount,
@@ -402,6 +404,18 @@ function boot() {
     if (!action) return;
 
     switch (action) {
+      case 'toggle-sound': {
+        const enabled = store.toggleSoundEnabled();
+        if (enabled) {
+          playSoundToggleChime();
+        }
+        showToast(
+          enabled ? 'Sonidos navideños activados' : 'Sonidos navideños silenciados',
+          { variant: 'info', duration: 2000 }
+        );
+        break;
+      }
+
       case 'cycle-fx': {
         const nextFx = store.cycleFxMode();
         showToast(FX_LABELS[nextFx] || 'Efectos actualizados', { variant: 'info', duration: 2000 });
@@ -444,6 +458,7 @@ function boot() {
         }
         const { freshlyOpened } = store.selectDay(day, { autoOpen: true });
         if (freshlyOpened) {
+          playRandomChristmasSound({ enabled: currentState.soundEnabled });
           const dayObj = findDayByNumber(day);
           const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
           showToast(
@@ -484,6 +499,7 @@ function boot() {
         const { opened } = store.toggleDayOpened(day);
         const scopeSuffix = state.mod.enabled ? ' (Sandbox)' : '';
         if (opened) {
+          playRandomChristmasSound({ enabled: state.soundEnabled });
           showToast(`Día ${day} marcado como "YA ABIERTO"${scopeSuffix}`, { variant: 'success' });
         } else {
           showToast(`Día ${day} marcado como pendiente${scopeSuffix}`, { variant: 'info' });
@@ -617,6 +633,9 @@ function boot() {
         const currentState = store.getState();
         if (modGridMode === 'toggle') {
           const { opened } = store.toggleDayOpened(day);
+          if (opened) {
+            playRandomChristmasSound({ enabled: currentState.soundEnabled });
+          }
           const scopeSuffix = currentState.mod.enabled ? ' (Sandbox)' : '';
           showToast(
             opened

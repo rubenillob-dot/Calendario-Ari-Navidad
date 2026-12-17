@@ -7,7 +7,8 @@ import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendar
 
 export const STORAGE_KEYS = Object.freeze({
   OPENED_DAYS: 'imarixu_adviento_opened_v16',
-  FX_MODE: 'imarixu_adviento_fx_v2'
+  FX_MODE: 'imarixu_adviento_fx_v2',
+  SOUND_ENABLED: 'imarixu_adviento_sound_v1'
 });
 
 const VALID_TABS = Object.freeze(['calendar']);
@@ -165,6 +166,18 @@ function loadInitialFxMode(storage, reducedMotionOverride) {
 }
 
 /**
+ * Carga la preferencia de sonido navideño desde localStorage (activado por defecto).
+ * @param {Storage | null} storage
+ * @returns {boolean}
+ */
+function loadInitialSoundEnabled(storage) {
+  const raw = safeReadStorage(storage, STORAGE_KEYS.SOUND_ENABLED);
+  if (raw === 'false' || raw === '0') return false;
+  if (raw === 'true' || raw === '1') return true;
+  return true;
+}
+
+/**
  * Crea una instancia del store del Calendario de Adviento.
  * @param {{ storage?: Storage | null, now?: Date, reducedMotion?: boolean }} [options]
  */
@@ -173,11 +186,13 @@ export function createStore(options = {}) {
   const realCurrentDay = computeRealCurrentDay(options.now);
   const initialOpened = loadInitialOpenedDays(storage);
   const initialFxMode = loadInitialFxMode(storage, options.reducedMotion);
+  const initialSoundEnabled = loadInitialSoundEnabled(storage);
 
   const state = {
     activeTab: 'calendar',
     categoryFilter: 'all',
     fxMode: initialFxMode,
+    soundEnabled: initialSoundEnabled,
     realOpenedDays: [...initialOpened],
     selectedDay: null,
     justOpenedDay: null,
@@ -199,6 +214,7 @@ export function createStore(options = {}) {
       activeTab: state.activeTab,
       categoryFilter: state.categoryFilter,
       fxMode: state.fxMode,
+      soundEnabled: state.soundEnabled,
       realOpenedDays: [...state.realOpenedDays],
       selectedDay: state.selectedDay,
       justOpenedDay: state.justOpenedDay,
@@ -232,6 +248,10 @@ export function createStore(options = {}) {
 
   function persistFxMode() {
     safeWriteStorage(storage, STORAGE_KEYS.FX_MODE, state.fxMode);
+  }
+
+  function persistSoundEnabled() {
+    safeWriteStorage(storage, STORAGE_KEYS.SOUND_ENABLED, String(state.soundEnabled));
   }
 
   function getState() {
@@ -430,6 +450,21 @@ export function createStore(options = {}) {
     return next;
   }
 
+  function setSoundEnabled(enabled) {
+    const next = Boolean(enabled);
+    const changed = state.soundEnabled !== next;
+    state.soundEnabled = next;
+    persistSoundEnabled();
+    if (changed) {
+      notify();
+    }
+    return state.soundEnabled;
+  }
+
+  function toggleSoundEnabled() {
+    return setSoundEnabled(!state.soundEnabled);
+  }
+
   function toggleModDrawer(force) {
     const next = typeof force === 'boolean' ? force : !state.mod.drawerOpen;
     if (state.mod.drawerOpen === next) return next;
@@ -581,6 +616,8 @@ export function createStore(options = {}) {
     setCategoryFilter,
     setFxMode,
     cycleFxMode,
+    setSoundEnabled,
+    toggleSoundEnabled,
     toggleModDrawer,
     setModEnabled,
     setSimulatedDay,

@@ -47,6 +47,7 @@ export function renderHeader(state = {}, stats = {}) {
   const percent = Number(stats.percent ?? 0);
   const fxMode = state.fxMode && FX_LABELS[state.fxMode] ? state.fxMode : 'full';
   const fxLabel = FX_LABELS[fxMode];
+  const soundEnabled = state.soundEnabled !== false;
   const modEnabled = Boolean(state.mod?.enabled);
   const modActive = Boolean(state.mod?.enabled || state.mod?.drawerOpen);
 
@@ -101,6 +102,18 @@ export function renderHeader(state = {}, stats = {}) {
             </div>
 
             <div class="wood-utility-group">
+              <button
+                type="button"
+                class="wood-control-btn"
+                data-action="toggle-sound"
+                aria-pressed="${soundEnabled ? 'true' : 'false'}"
+                aria-label="${soundEnabled ? 'Silenciar sonidos navideños al abrir regalos' : 'Activar sonidos navideños al abrir regalos'}"
+                title="${soundEnabled ? 'Sonido navideño activado (clic para silenciar)' : 'Sonido navideño silenciado (clic para activar)'}"
+              >
+                ${renderUiIcon(soundEnabled ? 'volumeOn' : 'volumeOff', 'wood-control-icon')}
+                <span>Sonido: ${soundEnabled ? 'ON' : 'OFF'}</span>
+              </button>
+
               <button
                 type="button"
                 class="wood-control-btn"
