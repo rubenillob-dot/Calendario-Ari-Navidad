@@ -512,6 +512,7 @@ export function pickRandomGiftRevealAnimation(forceAnimationId) {
  * @param {{
  *   day?: number,
  *   theme?: string,
+ *   onLidPop?: (scene: { id: string, label: string, caption: string }) => void,
  *   onReveal?: (scene: { id: string, label: string, caption: string } | null) => void,
  *   onFinish?: () => void,
  *   forceAnimationId?: string
@@ -521,6 +522,7 @@ export function pickRandomGiftRevealAnimation(forceAnimationId) {
 export function playGiftRevealAnimation({
   day = 1,
   theme = 'gold',
+  onLidPop,
   onReveal,
   onFinish,
   forceAnimationId
@@ -534,9 +536,12 @@ export function playGiftRevealAnimation({
 
   const scene = pickRandomGiftRevealAnimation(forceAnimationId);
   const isSoft = mode === 'soft';
-  const popLidDelayMs = isSoft ? 480 : 920;
-  const revealDelayMs = isSoft ? 920 : 1580;
-  const cleanupDelayMs = isSoft ? 220 : 280;
+  const popLidDelayMs = isSoft ? 520 : 1020;
+  const revealDelayMs = isSoft ? 1020 : 1780;
+  // Mantiene el overlay con pointer-events: none el tiempo suficiente para que
+  // el destello y las partículas terminen su recorrido sin cortarse en seco
+  const fadeOutDelayMs = isSoft ? 360 : 520;
+  const removeDelayMs = 260;
 
   // Limpia cualquier overlay residual previo
   const existing = document.querySelectorAll('.gift-reveal-overlay');
@@ -558,28 +563,30 @@ export function playGiftRevealAnimation({
   overlay.innerHTML = `
     <div class="gift-reveal-scrim" aria-hidden="true"></div>
     <div class="gift-reveal-stage" aria-hidden="true">
-      <div class="gift-reveal-rays"></div>
-      <div class="gift-reveal-snowhill"></div>
-      <div class="gift-reveal-ring"></div>
+      <div class="gift-reveal-scene-content">
+        <div class="gift-reveal-rays"></div>
+        <div class="gift-reveal-snowhill"></div>
+        <div class="gift-reveal-ring"></div>
 
-      <div class="gift-reveal-present-wrap">
-        ${renderArticulatedGift()}
-      </div>
+        <div class="gift-reveal-present-wrap">
+          ${renderArticulatedGift()}
+        </div>
 
-      <div class="gift-reveal-actor">
-        ${renderRevealActor(scene.id)}
-      </div>
+        <div class="gift-reveal-actor">
+          ${renderRevealActor(scene.id)}
+        </div>
 
-      <div class="gift-reveal-magic-fx">
-        <span class="scene-fx-spark scene-fx-spark--1"></span>
-        <span class="scene-fx-spark scene-fx-spark--2"></span>
-        <span class="scene-fx-spark scene-fx-spark--3"></span>
-        <span class="scene-fx-spark scene-fx-spark--4"></span>
-      </div>
+        <div class="gift-reveal-magic-fx">
+          <span class="scene-fx-spark scene-fx-spark--1"></span>
+          <span class="scene-fx-spark scene-fx-spark--2"></span>
+          <span class="scene-fx-spark scene-fx-spark--3"></span>
+          <span class="scene-fx-spark scene-fx-spark--4"></span>
+        </div>
 
-      <div class="gift-reveal-badge">
-        <span class="gift-reveal-badge-day">Día ${Number(day) || ''}</span>
-        <span class="gift-reveal-badge-text">${scene.caption}</span>
+        <div class="gift-reveal-badge">
+          <span class="gift-reveal-badge-day">Día ${Number(day) || ''}</span>
+          <span class="gift-reveal-badge-text">${scene.caption}</span>
+        </div>
       </div>
 
       <div class="gift-reveal-flash"></div>
@@ -593,16 +600,26 @@ export function playGiftRevealAnimation({
   let lidPopped = false;
   let revealed = false;
   let cleaned = false;
+  let startRafId = null;
   let lidTimerId = null;
   let revealTimerId = null;
-  let cleanupTimerId = null;
+  let fadeTimerId = null;
+  let removeTimerId = null;
 
   function cleanupOverlay() {
     if (cleaned) return;
     cleaned = true;
-    if (cleanupTimerId !== null) {
-      window.clearTimeout(cleanupTimerId);
-      cleanupTimerId = null;
+    if (startRafId !== null) {
+      window.cancelAnimationFrame(startRafId);
+      startRafId = null;
+    }
+    if (fadeTimerId !== null) {
+      window.clearTimeout(fadeTimerId);
+      fadeTimerId = null;
+    }
+    if (removeTimerId !== null) {
+      window.clearTimeout(removeTimerId);
+      removeTimerId = null;
     }
     overlay.remove();
     onFinish?.();
@@ -612,6 +629,7 @@ export function playGiftRevealAnimation({
     if (lidPopped || revealed) return;
     lidPopped = true;
     overlay.classList.add('is-opening');
+    onLidPop?.(scene);
     if (presentWrapEl) {
       triggerCelebrationBurst(presentWrapEl, theme);
     }
@@ -620,6 +638,10 @@ export function playGiftRevealAnimation({
   function triggerReveal() {
     if (revealed) return;
     revealed = true;
+    if (startRafId !== null) {
+      window.cancelAnimationFrame(startRafId);
+      startRafId = null;
+    }
     if (lidTimerId !== null) {
       window.clearTimeout(lidTimerId);
       lidTimerId = null;
@@ -629,17 +651,17 @@ export function playGiftRevealAnimation({
       revealTimerId = null;
     }
 
-    overlay.classList.add('is-opening', 'is-bursting');
+    overlay.classList.add('is-running', 'is-opening', 'is-bursting');
     if (stageEl) {
       triggerCelebrationBurst(stageEl, theme);
     }
 
     onReveal?.(scene);
 
-    cleanupTimerId = window.setTimeout(() => {
+    fadeTimerId = window.setTimeout(() => {
       overlay.classList.add('is-leaving');
-      window.setTimeout(cleanupOverlay, 160);
-    }, cleanupDelayMs);
+      removeTimerId = window.setTimeout(cleanupOverlay, removeDelayMs);
+    }, fadeOutDelayMs);
   }
 
   // Permitir acelerar/saltar la escena haciendo clic en el overlay
@@ -651,8 +673,14 @@ export function playGiftRevealAnimation({
     { once: true }
   );
 
-  lidTimerId = window.setTimeout(triggerLidPop, popLidDelayMs);
-  revealTimerId = window.setTimeout(triggerReveal, revealDelayMs);
+  // Espera al siguiente frame de composición GPU para arrancar sin tirones iniciales
+  startRafId = window.requestAnimationFrame(() => {
+    startRafId = null;
+    if (revealed || cleaned) return;
+    overlay.classList.add('is-running');
+    lidTimerId = window.setTimeout(triggerLidPop, popLidDelayMs);
+    revealTimerId = window.setTimeout(triggerReveal, revealDelayMs);
+  });
 
   return {
     skipped: false,

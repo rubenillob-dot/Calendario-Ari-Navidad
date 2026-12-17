@@ -487,6 +487,29 @@ export function playGiftSuspenseSound({ enabled = true, durationSec = 0.95 } = {
 }
 
 /**
+ * Pequeño chasquido mágico de campanilla cuando el personaje levanta la tapa del regalo.
+ * @param {{ enabled?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function playLidPopSound({ enabled = true } = {}) {
+  if (!enabled) return false;
+  const ctx = getAudioContext();
+  if (!ctx) return false;
+
+  try {
+    const master = createMasterBus(ctx, 0.25);
+    const t = ctx.currentTime + 0.01;
+    playBellNote(ctx, master, NOTE.G5, t, 0.2, 0.24);
+    playBellNote(ctx, master, NOTE.C6, t + 0.055, 0.28, 0.28);
+    playBellNote(ctx, master, NOTE.E6, t + 0.11, 0.34, 0.26);
+    playSleighShake(ctx, master, t + 0.02, 0.22, 0.22);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Pequeño tintineo de confirmación al reactivar el sonido navideño.
  * @returns {boolean}
  */

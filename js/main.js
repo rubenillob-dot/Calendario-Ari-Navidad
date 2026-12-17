@@ -9,6 +9,7 @@ import { store } from './store.js';
 import {
   playRandomChristmasSound,
   playGiftSuspenseSound,
+  playLidPopSound,
   playSoundToggleChime,
   unlockAudioContext
 } from './audio.js';
@@ -500,13 +501,16 @@ function boot() {
             unlockAudioContext();
             playGiftSuspenseSound({
               enabled: true,
-              durationSec: isSoftFx ? 0.78 : 1.38
+              durationSec: isSoftFx ? 0.85 : 1.55
             });
           }
 
           const revealHandle = playGiftRevealAnimation({
             day,
             theme: dayObj?.theme || 'gold',
+            onLidPop: () => {
+              playLidPopSound({ enabled: store.getState().soundEnabled });
+            },
             onReveal: () => {
               activeGiftReveal = null;
               openAndNotify();
