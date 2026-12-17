@@ -500,7 +500,7 @@ function boot() {
             unlockAudioContext();
             playGiftSuspenseSound({
               enabled: true,
-              durationSec: isSoftFx ? 0.52 : 0.92
+              durationSec: isSoftFx ? 0.78 : 1.38
             });
           }
 

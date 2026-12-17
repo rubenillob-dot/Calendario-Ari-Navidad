@@ -476,7 +476,7 @@
 }
 
 /* ==========================================================================
-   7B. Animaciones aleatorias de apertura de regalo (playGiftRevealAnimation)
+   7B. Escenas animadas navideñas al abrir regalos (playGiftRevealAnimation)
    ========================================================================== */
 
 .gift-reveal-overlay {
@@ -486,10 +486,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   cursor: pointer;
   animation: backdropFadeIn 180ms var(--ease-out) both;
-  --reveal-glow: rgba(255, 223, 112, 0.6);
+  --reveal-glow: rgba(255, 223, 112, 0.65);
   --reveal-accent: #ffe680;
 }
 
@@ -502,38 +502,13 @@
   transition: opacity 160ms var(--ease-smooth);
 }
 
-.gift-reveal-theme-twitch {
-  --reveal-glow: rgba(168, 85, 247, 0.62);
-  --reveal-accent: #d8b4fe;
-}
-
-.gift-reveal-theme-frost {
-  --reveal-glow: rgba(103, 198, 255, 0.62);
-  --reveal-accent: #bae6fd;
-}
-
-.gift-reveal-theme-setup {
-  --reveal-glow: rgba(56, 178, 121, 0.62);
-  --reveal-accent: #86efac;
-}
-
-.gift-reveal-theme-grinch {
-  --reveal-glow: rgba(134, 239, 86, 0.62);
-  --reveal-accent: #bef264;
-}
-
-.gift-reveal-theme-finale {
-  --reveal-glow: rgba(255, 217, 102, 0.72);
-  --reveal-accent: #fff3b0;
-}
-
 .gift-reveal-scrim {
   position: fixed;
   inset: 0;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(24, 34, 78, 0.72) 0%,
-    rgba(4, 8, 22, 0.86) 72%
+    rgba(24, 38, 86, 0.76) 0%,
+    rgba(4, 8, 22, 0.88) 74%
   );
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -550,102 +525,299 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 280px;
-  height: 280px;
+  justify-content: flex-end;
+  width: min(94vw, 460px);
+  height: 330px;
   perspective: 960px;
+  overflow: visible;
 }
 
+/* Montículo de nieve donde se apoya el regalo y los personajes */
+.gift-reveal-snowhill {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  width: 340px;
+  height: 44px;
+  transform: translate3d(-50%, 0, 0);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(218, 238, 255, 0.88) 58%,
+    rgba(162, 200, 235, 0.28) 100%
+  );
+  box-shadow: 0 12px 34px rgba(2, 6, 20, 0.6), 0 0 26px rgba(186, 230, 253, 0.35);
+  z-index: 1;
+  transition: opacity 200ms var(--ease-smooth), transform 220ms var(--ease-out);
+}
+
+.gift-reveal-overlay.is-bursting .gift-reveal-snowhill {
+  opacity: 0;
+  transform: translate3d(-50%, 16px, 0) scale(0.88);
+}
+
+/* Rayos giratorios festivos de fondo */
 .gift-reveal-rays {
   position: absolute;
-  inset: -44px;
+  left: 50%;
+  top: 46%;
+  width: 340px;
+  height: 340px;
+  margin-left: -170px;
+  margin-top: -170px;
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 0deg,
     var(--reveal-glow) 0deg 14deg,
     transparent 14deg 36deg
   );
-  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 72%);
-  opacity: 0.68;
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 72%);
+  opacity: 0.52;
   will-change: transform, opacity;
-  animation: giftRaysSpin 2.6s linear infinite;
+  animation: giftRaysSpin 3.4s linear infinite;
+}
+
+.gift-reveal-overlay.is-opening .gift-reveal-rays {
+  opacity: 0.95;
 }
 
 .gift-reveal-overlay.is-bursting .gift-reveal-rays {
   animation: giftRaysBurst 280ms var(--ease-out) forwards;
 }
 
+/* Anillo expansivo cuando se destapa el regalo */
 .gift-reveal-ring {
   position: absolute;
-  width: 150px;
-  height: 150px;
+  left: 50%;
+  bottom: 92px;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
   border-radius: 50%;
-  border: 3px solid var(--reveal-accent);
-  box-shadow: 0 0 28px var(--reveal-glow), inset 0 0 18px var(--reveal-glow);
+  border: 3.5px solid var(--reveal-accent);
+  box-shadow: 0 0 30px var(--reveal-glow), inset 0 0 18px var(--reveal-glow);
   opacity: 0;
-  transform: scale(0.45);
+  transform: scale(0.42);
   pointer-events: none;
+  z-index: 4;
 }
 
-.gift-reveal-overlay.is-bursting .gift-reveal-ring {
-  animation: giftRingShockwave 320ms var(--ease-spring-out) forwards;
+.gift-reveal-overlay.is-opening .gift-reveal-ring {
+  animation: giftRingShockwave 460ms var(--ease-spring-out) forwards;
 }
 
-.gift-reveal-box-wrap {
-  position: relative;
+/* Regalo articulado (base + haz de luz interior + tapa que sale volando) */
+.gift-reveal-present-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 66px;
+  width: 142px;
+  height: 138px;
+  margin-left: -71px;
   z-index: 3;
-  width: 172px;
-  height: 172px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
+  transform-origin: center bottom;
   will-change: transform, opacity;
+  animation: giftPresentIdle 920ms var(--ease-smooth) both;
 }
 
-.gift-reveal-box {
-  width: 162px;
-  height: 162px;
-  filter: drop-shadow(0 18px 34px rgba(2, 6, 20, 0.68)) drop-shadow(0 0 28px var(--reveal-glow));
-}
-
-.gift-reveal-box-svg {
+.gift-present {
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
-.gift-reveal-overlay.is-bursting .gift-reveal-box-wrap {
+.gift-present-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  width: 120px;
+  height: 210px;
+  margin-left: -60px;
+  border-radius: 50% 50% 18% 18%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 250, 214, 0.98) 0%,
+    rgba(255, 226, 112, 0.72) 45%,
+    var(--reveal-glow) 72%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  transform-origin: center bottom;
+  opacity: 0;
+  transform: scaleY(0.12) scaleX(0.5);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gift-present-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  z-index: 2;
+  filter: drop-shadow(0 12px 22px rgba(2, 6, 20, 0.6));
+}
+
+.gift-present-lid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 68px;
+  height: 64px;
+  z-index: 4;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 14px rgba(2, 6, 20, 0.5));
+}
+
+.gift-present-base-svg,
+.gift-present-lid-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Cuando llega el momento .is-opening: la caja bota, la tapa vuela y sale el haz dorado */
+.gift-reveal-overlay.is-opening .gift-reveal-present-wrap {
+  animation: giftPresentPopOpen 620ms var(--ease-elastic) both;
+}
+
+.gift-reveal-overlay.is-opening .gift-present-lid {
+  animation: giftLidFlyOff 660ms cubic-bezier(0.16, 0.84, 0.36, 1) forwards;
+}
+
+.gift-reveal-overlay.is-opening .gift-present-beam {
+  animation: giftBeamErupt 620ms var(--ease-spring-out) forwards;
+}
+
+.gift-reveal-overlay.is-bursting .gift-reveal-present-wrap {
   animation: giftBoxPopVanish 220ms var(--ease-out) forwards !important;
 }
 
+/* Actor navideño (personaje animado de cada escena) */
+.gift-reveal-actor {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 14px 24px rgba(2, 6, 20, 0.62));
+}
+
+.scene-actor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gift-reveal-overlay.is-bursting .gift-reveal-actor {
+  opacity: 0;
+  transition: opacity 180ms var(--ease-smooth);
+}
+
+/* Chispas mágicas auxiliares */
+.gift-reveal-magic-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.scene-fx-spark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--reveal-accent);
+  box-shadow: 0 0 14px var(--reveal-glow);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  opacity: 0;
+}
+
+.gift-reveal-overlay.is-opening .scene-fx-spark--1 {
+  left: 44%;
+  bottom: 138px;
+  animation: sceneSparkPop 540ms var(--ease-out) 20ms both;
+  --sx: -54px;
+  --sy: -72px;
+}
+
+.gift-reveal-overlay.is-opening .scene-fx-spark--2 {
+  left: 55%;
+  bottom: 142px;
+  animation: sceneSparkPop 560ms var(--ease-out) 60ms both;
+  --sx: 64px;
+  --sy: -82px;
+}
+
+.gift-reveal-overlay.is-opening .scene-fx-spark--3 {
+  left: 48%;
+  bottom: 150px;
+  animation: sceneSparkPop 580ms var(--ease-out) 90ms both;
+  --sx: -20px;
+  --sy: -104px;
+}
+
+.gift-reveal-overlay.is-opening .scene-fx-spark--4 {
+  left: 52%;
+  bottom: 132px;
+  animation: sceneSparkPop 520ms var(--ease-out) 40ms both;
+  --sx: 40px;
+  --sy: -46px;
+}
+
+/* Etiqueta festiva inferior */
 .gift-reveal-badge {
   position: relative;
-  z-index: 4;
-  margin-top: 14px;
-  padding: 6px 16px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  padding: 7px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(9, 14, 38, 0.86);
+  background: rgba(9, 14, 38, 0.88);
   border: 1.5px solid rgba(255, 230, 128, 0.62);
   color: #fff6d1;
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 22px rgba(3, 6, 20, 0.55);
-  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(3, 6, 20, 0.58);
+  max-width: 92vw;
+  text-align: center;
   transition: opacity 150ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+}
+
+.gift-reveal-badge-day {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #ffe680 0%, #f5b932 100%);
+  color: #2b1602;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.gift-reveal-badge-text {
+  line-height: 1.25;
 }
 
 .gift-reveal-overlay.is-bursting .gift-reveal-badge {
   opacity: 0;
-  transform: translate3d(0, 8px, 0) scale(0.9);
+  transform: translate3d(0, 8px, 0) scale(0.92);
 }
 
+/* Destello final de revelación */
 .gift-reveal-flash {
   position: absolute;
-  inset: -60px;
-  z-index: 5;
+  left: 50%;
+  top: 46%;
+  width: 360px;
+  height: 360px;
+  margin-left: -180px;
+  margin-top: -180px;
+  z-index: 7;
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
@@ -653,7 +825,7 @@
   background: radial-gradient(
     circle,
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 241, 178, 0.82) 34%,
+    rgba(255, 241, 178, 0.85) 34%,
     var(--reveal-glow) 60%,
     transparent 76%
   );
@@ -663,39 +835,118 @@
   animation: giftRevealFlash 300ms var(--ease-out) forwards;
 }
 
-/* 1. Tornado Navideño 3D (giro acelerado en eje Y) */
-.gift-reveal-anim--spin-turbo {
-  animation: giftAnimSpinTurbo 1060ms cubic-bezier(0.32, 0.04, 0.28, 1) both;
+/* ==========================================================================
+   Coreografía individual de cada una de las 6 escenas navideñas
+   ========================================================================== */
+
+/* 1. MUÑECO DE NIEVE: entra dando saltitos desde la izquierda y levanta la tapa */
+.gift-scene--snowman-unbox .gift-reveal-actor {
+  left: 50%;
+  bottom: 58px;
+  width: 146px;
+  height: 170px;
+  margin-left: -168px;
+  transform-origin: center bottom;
+  animation: sceneSnowmanHopIn 1580ms var(--ease-smooth) both;
 }
 
-/* 2. Giro Mágico 360° (vueltas en plano frontal con carga elástica) */
-.gift-reveal-anim--wheel-spin {
-  animation: giftAnimWheelSpin 1060ms cubic-bezier(0.28, 0.08, 0.24, 1) both;
+.gift-scene--snowman-unbox .scene-snowman-arm {
+  transform-origin: 98px 98px;
 }
 
-/* 3. Sacudida Sorpresa (temblor creciente + salto explosivo) */
-.gift-reveal-anim--shake-pop {
-  animation: giftAnimShakePop 1060ms var(--ease-smooth) both;
+.gift-scene--snowman-unbox.is-opening .scene-snowman-arm {
+  animation: sceneSnowmanArmLift 560ms var(--ease-elastic) both;
 }
 
-/* 4. Voltereta Estelar 3D (giro combinado 3D con levitación) */
-.gift-reveal-anim--portal-flip {
-  animation: giftAnimPortalFlip 1060ms cubic-bezier(0.26, 0.08, 0.25, 1) both;
+/* 2. TRINEO DE PAPÁ NOEL: sobrevuela el cielo dejando estela y abre el regalo desde arriba */
+.gift-scene--santa-sleigh .gift-reveal-actor {
+  left: 50%;
+  top: 12px;
+  width: 248px;
+  height: 134px;
+  margin-left: -124px;
+  animation: sceneSantaSwoop 1620ms cubic-bezier(0.24, 0.1, 0.28, 1) both;
 }
 
-/* 5. Salto de Duende (3 botes crecientes con giro en el aire) */
-.gift-reveal-anim--bounce-rocket {
-  animation: giftAnimBounceRocket 1060ms var(--ease-smooth) both;
+.gift-scene--santa-sleigh.is-opening .gift-present-lid {
+  animation: giftLidFlyUpSpin 660ms cubic-bezier(0.16, 0.84, 0.36, 1) forwards;
 }
 
-/* 6. Levitación Mágica (flota hacia arriba girando cada vez más rápido) */
-.gift-reveal-anim--levitate-burst {
-  animation: giftAnimLevitateBurst 1060ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+/* 3. EL GRINCH TRAVIESO: llega de puntillas desde la derecha y arranca la tapa */
+.gift-scene--grinch-sneak .gift-reveal-actor {
+  left: 50%;
+  bottom: 58px;
+  width: 146px;
+  height: 170px;
+  margin-left: 24px;
+  transform-origin: center bottom;
+  animation: sceneGrinchSneakIn 1580ms var(--ease-smooth) both;
 }
 
+.gift-scene--grinch-sneak .scene-grinch-arm {
+  transform-origin: 56px 106px;
+}
+
+.gift-scene--grinch-sneak.is-opening .scene-grinch-arm {
+  animation: sceneGrinchYank 540ms var(--ease-elastic) both;
+}
+
+.gift-scene--grinch-sneak.is-opening .gift-present-lid {
+  animation: giftLidFlyLeft 660ms cubic-bezier(0.16, 0.84, 0.36, 1) forwards;
+}
+
+/* 4. DUENDE MÁGICO: entra dando botes desde la derecha y agita su varita de caramelo */
+.gift-scene--elf-magic .gift-reveal-actor {
+  left: 50%;
+  bottom: 58px;
+  width: 152px;
+  height: 168px;
+  margin-left: 22px;
+  transform-origin: center bottom;
+  animation: sceneElfBounceIn 1580ms var(--ease-smooth) both;
+}
+
+.gift-scene--elf-magic .scene-elf-wand {
+  transform-origin: 64px 106px;
+}
+
+.gift-scene--elf-magic.is-opening .scene-elf-wand {
+  animation: sceneElfWandCast 560ms var(--ease-elastic) both;
+}
+
+.gift-scene--elf-magic.is-opening .gift-reveal-present-wrap {
+  animation: giftPresentMagicSpin 640ms var(--ease-elastic) both;
+}
+
+/* 5. RODOLFO EL RENO: galopa desde la izquierda y abre el regalo con un toque de su nariz roja */
+.gift-scene--reindeer-dash .gift-reveal-actor {
+  left: 50%;
+  bottom: 62px;
+  width: 174px;
+  height: 162px;
+  margin-left: -190px;
+  transform-origin: center bottom;
+  animation: sceneReindeerGallop 1580ms var(--ease-smooth) both;
+}
+
+/* 6. ESTRELLA FUGAZ DE NAVIDAD: baja en arco luminoso, rodea el regalo y lo hace girar en 3D */
+.gift-scene--shooting-star .gift-reveal-actor {
+  left: 50%;
+  top: 24px;
+  width: 166px;
+  height: 138px;
+  margin-left: -83px;
+  animation: sceneShootingStarDive 1580ms cubic-bezier(0.24, 0.08, 0.25, 1) both;
+}
+
+.gift-scene--shooting-star.is-opening .gift-reveal-present-wrap {
+  animation: giftPresentMagicSpin 640ms var(--ease-elastic) both;
+}
+
+/* Keyframes generales del regalo y destellos */
 @keyframes giftRaysSpin {
   0% {
-    transform: rotate(0deg) scale(0.86);
+    transform: rotate(0deg) scale(0.9);
   }
   100% {
     transform: rotate(360deg) scale(1.06);
@@ -704,34 +955,145 @@
 
 @keyframes giftRaysBurst {
   0% {
-    opacity: 0.9;
+    opacity: 0.95;
     transform: scale(1.05);
   }
   100% {
     opacity: 0;
-    transform: scale(1.75);
+    transform: scale(1.85);
   }
 }
 
 @keyframes giftRingShockwave {
   0% {
     opacity: 0.95;
-    transform: scale(0.5);
+    transform: scale(0.45);
   }
   100% {
     opacity: 0;
-    transform: scale(2.45);
+    transform: scale(2.6);
+  }
+}
+
+@keyframes giftPresentIdle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.74);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.04);
+  }
+  42% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  68% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-2deg);
+  }
+  84% {
+    transform: translate3d(0, 0, 0) scale(1.03, 0.96) rotate(2.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.04, 0.94) rotate(0deg);
+  }
+}
+
+@keyframes giftPresentPopOpen {
+  0% {
+    transform: translate3d(0, 2px, 0) scale(1.12, 0.86);
+  }
+  38% {
+    transform: translate3d(0, -14px, 0) scale(0.95, 1.09);
+  }
+  70% {
+    transform: translate3d(0, 2px, 0) scale(1.04, 0.96);
+  }
+  100% {
+    transform: translate3d(0, -4px, 0) scale(1.08);
+  }
+}
+
+@keyframes giftPresentMagicSpin {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+  }
+  45% {
+    transform: translate3d(0, -24px, 0) scale(1.08) rotateY(360deg);
+  }
+  100% {
+    transform: translate3d(0, -14px, 0) scale(1.12) rotateY(720deg);
+  }
+}
+
+@keyframes giftLidFlyOff {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(26px, -68px, 0) rotate(26deg) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(96px, -145px, 0) rotate(68deg) scale(0.75);
+  }
+}
+
+@keyframes giftLidFlyLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(-28px, -72px, 0) rotate(-28deg) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-104px, -148px, 0) rotate(-74deg) scale(0.75);
+  }
+}
+
+@keyframes giftLidFlyUpSpin {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -82px, 0) rotate(180deg) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -160px, 0) rotate(360deg) scale(0.7);
+  }
+}
+
+@keyframes giftBeamErupt {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.12) scaleX(0.45);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleY(1.08) scaleX(1.08);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scaleY(1.22) scaleX(1.26);
   }
 }
 
 @keyframes giftBoxPopVanish {
   0% {
     opacity: 1;
-    transform: scale(1.16);
+    transform: scale(1.1);
   }
   100% {
     opacity: 0;
-    transform: scale(1.62);
+    transform: scale(1.55);
   }
 }
 
@@ -742,173 +1104,251 @@
   }
   38% {
     opacity: 1;
-    transform: scale(1.18);
+    transform: scale(1.2);
   }
   100% {
     opacity: 0;
-    transform: scale(1.65);
+    transform: scale(1.7);
   }
 }
 
-@keyframes giftAnimSpinTurbo {
+@keyframes sceneSparkPop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.62) rotateY(0deg);
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
   }
-  16% {
+  30% {
     opacity: 1;
-    transform: translate3d(0, -6px, 0) scale(1.04) rotateY(90deg);
-  }
-  42% {
-    transform: translate3d(0, -10px, 0) scale(1.08) rotateY(450deg) rotateZ(-5deg);
-  }
-  72% {
-    transform: translate3d(0, -14px, 0) scale(0.92) rotateY(990deg) rotateZ(5deg);
-  }
-  92% {
-    transform: translate3d(0, -4px, 0) scale(1.18) rotateY(1440deg) rotateZ(0deg);
   }
   100% {
-    transform: translate3d(0, 0, 0) scale(1.24) rotateY(1440deg);
+    opacity: 0;
+    transform: translate3d(var(--sx, 40px), var(--sy, -70px), 0) scale(1.15) rotate(180deg);
   }
 }
 
-@keyframes giftAnimWheelSpin {
+/* Keyframes de los 6 personajes */
+@keyframes sceneSnowmanHopIn {
   0% {
     opacity: 0;
-    transform: scale(0.58) rotate(-25deg);
-  }
-  18% {
-    opacity: 1;
-    transform: scale(1.05) rotate(120deg);
-  }
-  48% {
-    transform: scale(0.95) rotate(500deg);
-  }
-  76% {
-    transform: scale(0.84) rotate(890deg);
-  }
-  92% {
-    transform: scale(1.18) rotate(1080deg);
-  }
-  100% {
-    transform: scale(1.24) rotate(1080deg);
-  }
-}
-
-@keyframes giftAnimShakePop {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.65) rotate(0deg);
+    transform: translate3d(-180px, 0, 0) rotate(-10deg) scale(0.84);
   }
   14% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    transform: translate3d(-126px, -28px, 0) rotate(8deg) scale(0.96);
   }
-  24% {
-    transform: translate3d(-10px, 0, 0) scale(1.02, 0.96) rotate(-9deg);
-  }
-  34% {
-    transform: translate3d(11px, -2px, 0) scale(0.98, 1.04) rotate(10deg);
+  28% {
+    transform: translate3d(-76px, 4px, 0) rotate(-6deg) scale(1.04, 0.94);
   }
   44% {
-    transform: translate3d(-13px, -4px, 0) scale(1.04, 0.95) rotate(-13deg);
+    transform: translate3d(-24px, -24px, 0) rotate(9deg) scale(0.96, 1.05);
   }
-  54% {
-    transform: translate3d(13px, -5px, 0) scale(0.96, 1.05) rotate(13deg);
+  58% {
+    transform: translate3d(8px, 0, 0) rotate(4deg) scale(1.04, 0.96);
   }
-  64% {
-    transform: translate3d(-11px, -3px, 0) scale(1.06, 0.92) rotate(-11deg);
+  70% {
+    transform: translate3d(14px, -16px, 0) rotate(-6deg) scale(1.02);
   }
-  74% {
-    transform: translate3d(0, 8px, 0) scale(1.14, 0.84) rotate(0deg);
-  }
-  90% {
-    transform: translate3d(0, -28px, 0) scale(1.16, 1.16) rotate(12deg);
+  84% {
+    transform: translate3d(4px, 0, 0) rotate(4deg) scale(1.04, 0.96);
   }
   100% {
-    transform: translate3d(0, -20px, 0) scale(1.24) rotate(0deg);
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) rotate(-4deg) scale(1.06);
   }
 }
 
-@keyframes giftAnimPortalFlip {
+@keyframes sceneSnowmanArmLift {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-42deg);
+  }
+  68% {
+    transform: rotate(-28deg);
+  }
+  100% {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes sceneSantaSwoop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.55) rotateX(0deg) rotateY(0deg);
+    transform: translate3d(-280px, -48px, 0) rotate(12deg) scale(0.76);
   }
   20% {
     opacity: 1;
-    transform: translate3d(0, -14px, 0) scale(1.06) rotateX(180deg) rotateY(90deg);
+    transform: translate3d(-140px, -12px, 0) rotate(7deg) scale(0.95);
   }
-  55% {
-    transform: translate3d(0, -18px, 0) scale(0.96) rotateX(360deg) rotateY(360deg);
+  56% {
+    opacity: 1;
+    transform: translate3d(0, 14px, 0) rotate(-4deg) scale(1.06);
   }
-  82% {
-    transform: translate3d(0, -8px, 0) scale(0.88) rotateX(540deg) rotateY(630deg);
+  76% {
+    opacity: 1;
+    transform: translate3d(76px, -6px, 0) rotate(-11deg) scale(1.02);
   }
   100% {
-    transform: translate3d(0, 0, 0) scale(1.22) rotateX(720deg) rotateY(720deg);
+    opacity: 0;
+    transform: translate3d(260px, -54px, 0) rotate(-16deg) scale(0.84);
   }
 }
 
-@keyframes giftAnimBounceRocket {
+@keyframes sceneGrinchSneakIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.6);
+    transform: translate3d(190px, 0, 0) rotate(6deg) scale(0.86);
   }
-  15% {
+  18% {
     opacity: 1;
-    transform: translate3d(0, 6px, 0) scale(1.12, 0.88);
+    transform: translate3d(125px, -12px, 0) rotate(-7deg) scale(0.95);
   }
-  30% {
-    transform: translate3d(0, -24px, 0) scale(0.94, 1.08) rotate(-14deg);
+  36% {
+    transform: translate3d(68px, 3px, 0) rotate(-12deg) scale(1.02, 0.95);
   }
-  44% {
-    transform: translate3d(0, 8px, 0) scale(1.14, 0.85) rotate(0deg);
+  54% {
+    transform: translate3d(10px, -8px, 0) rotate(-15deg) scale(1);
   }
-  60% {
-    transform: translate3d(0, -34px, 0) scale(0.92, 1.1) rotate(180deg);
+  64% {
+    transform: translate3d(-4px, 2px, 0) rotate(-8deg) scale(1.05, 0.94);
   }
-  75% {
-    transform: translate3d(0, 10px, 0) scale(1.18, 0.82) rotate(360deg);
-  }
-  92% {
-    transform: translate3d(0, -24px, 0) scale(1.18) rotate(360deg);
+  80% {
+    transform: translate3d(18px, -16px, 0) rotate(10deg) scale(1.06);
   }
   100% {
-    transform: translate3d(0, -16px, 0) scale(1.24) rotate(360deg);
+    opacity: 1;
+    transform: translate3d(28px, -6px, 0) rotate(8deg) scale(1.04);
   }
 }
 
-@keyframes giftAnimLevitateBurst {
+@keyframes sceneGrinchYank {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(36deg);
+  }
+  100% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes sceneElfBounceIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 36px, 0) scale(0.64) rotate(0deg);
+    transform: translate3d(185px, 0, 0) scale(0.82);
   }
-  26% {
+  16% {
     opacity: 1;
-    transform: translate3d(0, -12px, 0) scale(1.04) rotate(-8deg);
+    transform: translate3d(120px, -32px, 0) rotate(-10deg) scale(0.96);
+  }
+  34% {
+    transform: translate3d(56px, 4px, 0) rotate(6deg) scale(1.05, 0.93);
   }
   52% {
-    transform: translate3d(0, -26px, 0) scale(1.06) rotateY(360deg) rotateZ(8deg);
+    transform: translate3d(8px, -24px, 0) rotate(-8deg) scale(1.02);
   }
-  78% {
-    transform: translate3d(0, -18px, 0) scale(0.86) rotateY(720deg) rotateZ(-6deg);
+  64% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.04, 0.95);
   }
-  94% {
-    transform: translate3d(0, -10px, 0) scale(1.18) rotateY(1080deg) rotateZ(0deg);
+  82% {
+    transform: translate3d(4px, -20px, 0) rotate(8deg) scale(1.06);
   }
   100% {
-    transform: translate3d(0, -6px, 0) scale(1.24) rotateY(1080deg);
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotate(-4deg) scale(1.05);
   }
 }
 
-.gift-reveal-overlay.is-soft .gift-reveal-box-wrap {
-  animation-duration: 640ms !important;
+@keyframes sceneElfWandCast {
+  0% {
+    transform: rotate(0deg);
+  }
+  32% {
+    transform: rotate(34deg);
+  }
+  68% {
+    transform: rotate(-28deg);
+  }
+  100% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes sceneReindeerGallop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-210px, 0, 0) rotate(-6deg) scale(0.84);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-138px, -24px, 0) rotate(6deg) scale(0.96);
+  }
+  36% {
+    transform: translate3d(-66px, 4px, 0) rotate(-5deg) scale(1.04, 0.95);
+  }
+  56% {
+    transform: translate3d(12px, -14px, 0) rotate(8deg) scale(1.04);
+  }
+  66% {
+    transform: translate3d(26px, 0, 0) rotate(12deg) scale(1.08, 0.92);
+  }
+  84% {
+    transform: translate3d(-8px, -18px, 0) rotate(-10deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-14px, -4px, 0) rotate(-6deg) scale(1.04);
+  }
+}
+
+@keyframes sceneShootingStarDive {
+  0% {
+    opacity: 0;
+    transform: translate3d(-230px, -110px, 0) rotate(-20deg) scale(0.58);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(-85px, -34px, 0) rotate(12deg) scale(0.96);
+  }
+  54% {
+    opacity: 1;
+    transform: translate3d(42px, 56px, 0) rotate(28deg) scale(1.12);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 72px, 0) rotate(180deg) scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) rotate(360deg) scale(1.6);
+  }
+}
+
+/* Modo SOFT: escena más breve y suave */
+.gift-reveal-overlay.is-soft .gift-reveal-actor {
+  animation-duration: 920ms !important;
+}
+
+.gift-reveal-overlay.is-soft .gift-reveal-present-wrap {
+  animation-duration: 480ms !important;
 }
 
 .gift-reveal-overlay.is-soft .gift-reveal-rays {
-  opacity: 0.4;
+  opacity: 0.36;
+}
+
+@media (max-width: 520px) {
+  .gift-reveal-stage {
+    height: 300px;
+    transform: scale(0.86);
+  }
+
+  .gift-reveal-badge {
+    font-size: 0.86rem;
+    padding: 6px 13px;
+  }
 }
 
 /* ==========================================================================
