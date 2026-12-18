@@ -505,6 +505,7 @@ function boot() {
             });
           }
 
+          snowAtmosphere.pause();
           const revealHandle = playGiftRevealAnimation({
             day,
             theme: dayObj?.theme || 'gold',
@@ -517,10 +518,13 @@ function boot() {
             },
             onFinish: () => {
               activeGiftReveal = null;
+              snowAtmosphere.resume();
             }
           });
           if (!revealHandle.skipped) {
             activeGiftReveal = revealHandle;
+          } else {
+            snowAtmosphere.resume();
           }
         } else {
           openAndNotify();
@@ -732,6 +736,7 @@ function boot() {
           });
         }
 
+        snowAtmosphere.pause();
         const revealHandle = playGiftRevealAnimation({
           day: statsNow.effectiveCurrentDay || 1,
           theme: 'gold',
@@ -748,11 +753,14 @@ function boot() {
           },
           onFinish: () => {
             activeGiftReveal = null;
+            snowAtmosphere.resume();
           }
         });
 
         if (!revealHandle.skipped) {
           activeGiftReveal = revealHandle;
+        } else {
+          snowAtmosphere.resume();
         }
         break;
       }

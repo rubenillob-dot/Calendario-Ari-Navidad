@@ -477,7 +477,17 @@
 
 /* ==========================================================================
    7B. Escenas animadas navideñas al abrir regalos (playGiftRevealAnimation)
+   Optimizadas para 60fps estables en compositor GPU (sin backdrop-filter ni
+   drop-shadow dinámico, con físicas continuas por segmento).
    ========================================================================== */
+
+body.is-gift-revealing .advent-card::after,
+body.is-gift-revealing .golden-pass-card::after,
+body.is-gift-revealing .sparkle-dot,
+body.is-gift-revealing .today-pulse,
+body.is-gift-revealing .advent-card.is-today .today-badge {
+  animation-play-state: paused !important;
+}
 
 .gift-reveal-overlay {
   position: fixed;
@@ -489,7 +499,9 @@
   padding: 20px;
   cursor: pointer;
   opacity: 0;
-  transition: opacity 220ms var(--ease-out);
+  contain: layout style paint;
+  will-change: opacity;
+  transition: opacity 200ms var(--ease-out);
   --reveal-glow: rgba(255, 223, 112, 0.65);
   --reveal-accent: #ffe680;
 }
@@ -512,13 +524,13 @@
   inset: 0;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(24, 38, 86, 0.74) 0%,
-    rgba(4, 8, 22, 0.86) 74%
+    rgba(20, 32, 74, 0.84) 0%,
+    rgba(7, 12, 32, 0.91) 56%,
+    rgba(3, 6, 18, 0.96) 100%
   );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   opacity: 1;
-  transition: opacity 420ms var(--ease-out);
+  will-change: opacity;
+  transition: opacity 400ms var(--ease-out);
 }
 
 .gift-reveal-overlay.is-bursting .gift-reveal-scrim {
@@ -545,14 +557,15 @@
   justify-content: flex-end;
   transform-origin: center 54%;
   will-change: transform, opacity;
+  backface-visibility: hidden;
   transition:
-    opacity 380ms var(--ease-spring-out),
-    transform 440ms var(--ease-spring-out);
+    opacity 360ms var(--ease-spring-out),
+    transform 420ms var(--ease-spring-out);
 }
 
 .gift-reveal-overlay.is-bursting .gift-reveal-scene-content {
   opacity: 0;
-  transform: scale(1.1);
+  transform: translate3d(0, 0, 0) scale(1.09);
 }
 
 /* Montículo de nieve donde se apoya el regalo y los personajes */
@@ -570,7 +583,7 @@
     rgba(218, 238, 255, 0.88) 58%,
     rgba(162, 200, 235, 0.28) 100%
   );
-  box-shadow: 0 12px 34px rgba(2, 6, 20, 0.6), 0 0 26px rgba(186, 230, 253, 0.35);
+  box-shadow: 0 12px 30px rgba(2, 6, 20, 0.56), 0 0 24px rgba(186, 230, 253, 0.32);
   z-index: 1;
 }
 
@@ -593,8 +606,9 @@
   -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.35) 52%, transparent 72%);
   opacity: 0.48;
   will-change: transform, opacity;
-  transition: opacity 320ms var(--ease-out);
-  animation: giftRaysSpin 3.8s linear infinite;
+  backface-visibility: hidden;
+  transition: opacity 300ms var(--ease-out);
+  animation: giftRaysSpin 4.2s linear infinite;
 }
 
 .gift-reveal-overlay.is-opening .gift-reveal-rays {
@@ -611,9 +625,11 @@
   margin-left: -70px;
   border-radius: 50%;
   border: 3.5px solid var(--reveal-accent);
-  box-shadow: 0 0 30px var(--reveal-glow), inset 0 0 18px var(--reveal-glow);
+  box-shadow: 0 0 28px var(--reveal-glow), inset 0 0 16px var(--reveal-glow);
   opacity: 0;
-  transform: scale(0.45);
+  transform: translate3d(0, 0, 0) scale(0.45);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
   pointer-events: none;
   z-index: 4;
 }
@@ -633,39 +649,42 @@
   z-index: 3;
   transform-origin: center bottom;
   will-change: transform, opacity;
+  backface-visibility: hidden;
   opacity: 0;
 }
 
 .gift-reveal-overlay.is-running .gift-reveal-present-wrap {
   opacity: 1;
-  animation: giftPresentIdle 1020ms var(--ease-spring-out) both;
+  animation: giftPresentIdle 1020ms linear both;
 }
 
 .gift-present {
   position: relative;
   width: 100%;
   height: 100%;
+  transform-style: preserve-3d;
 }
 
 .gift-present-beam {
   position: absolute;
   left: 50%;
   bottom: 64px;
-  width: 124px;
-  height: 220px;
-  margin-left: -62px;
-  border-radius: 50% 50% 18% 18%;
-  background: linear-gradient(
-    to top,
-    rgba(255, 250, 214, 0.98) 0%,
-    rgba(255, 226, 112, 0.72) 45%,
-    var(--reveal-glow) 72%,
-    transparent 100%
+  width: 132px;
+  height: 224px;
+  margin-left: -66px;
+  border-radius: 50% 50% 22% 22%;
+  background: radial-gradient(
+    ellipse 52% 88% at 50% 96%,
+    rgba(255, 252, 224, 0.96) 0%,
+    rgba(255, 228, 122, 0.72) 38%,
+    var(--reveal-glow) 64%,
+    transparent 96%
   );
-  filter: blur(4px);
   transform-origin: center bottom;
   opacity: 0;
-  transform: scaleY(0.12) scaleX(0.5);
+  transform: translate3d(0, 0, 0) scaleY(0.12) scaleX(0.5);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
   pointer-events: none;
   z-index: 1;
 }
@@ -677,7 +696,6 @@
   bottom: 0;
   height: 92px;
   z-index: 2;
-  filter: drop-shadow(0 12px 22px rgba(2, 6, 20, 0.6));
 }
 
 .gift-present-lid {
@@ -689,7 +707,7 @@
   z-index: 4;
   transform-origin: center bottom;
   will-change: transform, opacity;
-  filter: drop-shadow(0 8px 14px rgba(2, 6, 20, 0.5));
+  backface-visibility: hidden;
 }
 
 .gift-present-base-svg,
@@ -701,11 +719,11 @@
 
 /* Al destapar (.is-opening): arranque continuo desde el mismo transform (0,0,scale 1) */
 .gift-reveal-overlay.is-running.is-opening .gift-reveal-present-wrap {
-  animation: giftPresentPopOpen 760ms var(--ease-spring-out) forwards;
+  animation: giftPresentPopOpen 760ms linear forwards;
 }
 
 .gift-reveal-overlay.is-opening .gift-present-lid {
-  animation: giftLidFlyOff 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidFlyOff 760ms linear forwards;
 }
 
 .gift-reveal-overlay.is-opening .gift-present-beam {
@@ -718,8 +736,8 @@
   z-index: 5;
   pointer-events: none;
   will-change: transform, opacity;
+  backface-visibility: hidden;
   opacity: 0;
-  filter: drop-shadow(0 14px 24px rgba(2, 6, 20, 0.62));
 }
 
 .scene-actor-svg {
@@ -741,9 +759,11 @@
   width: 14px;
   height: 14px;
   background: var(--reveal-accent);
-  box-shadow: 0 0 14px var(--reveal-glow);
+  box-shadow: 0 0 12px var(--reveal-glow);
   clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
   opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .gift-reveal-overlay.is-opening .scene-fx-spark--1 {
@@ -788,13 +808,13 @@
   margin-bottom: 2px;
   padding: 7px 16px;
   border-radius: var(--radius-pill);
-  background: rgba(9, 14, 38, 0.88);
+  background: rgba(9, 14, 38, 0.9);
   border: 1.5px solid rgba(255, 230, 128, 0.62);
   color: #fff6d1;
   font-family: var(--font-display);
   font-size: 0.94rem;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(3, 6, 20, 0.58);
+  box-shadow: 0 8px 22px rgba(3, 6, 20, 0.56);
   max-width: 92vw;
   text-align: center;
 }
@@ -826,7 +846,9 @@
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.32);
+  transform: translate3d(0, 0, 0) scale(0.32);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
   background: radial-gradient(
     circle,
     rgba(255, 255, 255, 0.96) 0%,
@@ -842,9 +864,11 @@
 
 /* ==========================================================================
    Coreografía fluida de cada una de las 12 escenas navideñas (1780ms continuos)
+   Usa curvas físicas por segmento (subida ease-out, caída ease-in, vuelos
+   continuos en spline) para evitar frenazos entre keyframes.
    ========================================================================== */
 
-/* 1. MUÑECO DE NIEVE: entra dando saltitos suaves desde la izquierda y levanta la tapa */
+/* 1. MUÑECO DE NIEVE: entra dando saltitos con física real desde la izquierda y levanta la tapa */
 .gift-scene--snowman-unbox .gift-reveal-actor {
   left: 50%;
   bottom: 58px;
@@ -855,18 +879,19 @@
 }
 
 .gift-scene--snowman-unbox.is-running .gift-reveal-actor {
-  animation: sceneSnowmanHopIn 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: sceneSnowmanHopIn 1780ms linear forwards;
 }
 
 .gift-scene--snowman-unbox .scene-snowman-arm {
   transform-origin: 98px 98px;
+  will-change: transform;
 }
 
 .gift-scene--snowman-unbox.is-opening .scene-snowman-arm {
   animation: sceneSnowmanArmLift 680ms var(--ease-spring-out) forwards;
 }
 
-/* 2. TRINEO DE PAPÁ NOEL: sobrevuela el cielo dejando estela y abre el regalo desde arriba */
+/* 2. TRINEO DE PAPÁ NOEL: vuelo parabólico continuo sin pausas dejando estela */
 .gift-scene--santa-sleigh .gift-reveal-actor {
   left: 50%;
   top: 10px;
@@ -876,14 +901,14 @@
 }
 
 .gift-scene--santa-sleigh.is-running .gift-reveal-actor {
-  animation: sceneSantaSwoop 1800ms cubic-bezier(0.28, 0.06, 0.24, 1) forwards;
+  animation: sceneSantaSwoop 1780ms linear forwards;
 }
 
 .gift-scene--santa-sleigh.is-opening .gift-present-lid {
-  animation: giftLidFlyUpSpin 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidFlyUpSpin 760ms linear forwards;
 }
 
-/* 3. EL GRINCH TRAVIESO: llega de puntillas desde la derecha y arranca la tapa */
+/* 3. EL GRINCH TRAVIESO: entra sigiloso de puntillas desde la derecha y arranca la tapa */
 .gift-scene--grinch-sneak .gift-reveal-actor {
   left: 50%;
   bottom: 58px;
@@ -894,11 +919,12 @@
 }
 
 .gift-scene--grinch-sneak.is-running .gift-reveal-actor {
-  animation: sceneGrinchSneakIn 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: sceneGrinchSneakIn 1780ms linear forwards;
 }
 
 .gift-scene--grinch-sneak .scene-grinch-arm {
   transform-origin: 56px 106px;
+  will-change: transform;
 }
 
 .gift-scene--grinch-sneak.is-opening .scene-grinch-arm {
@@ -906,10 +932,10 @@
 }
 
 .gift-scene--grinch-sneak.is-opening .gift-present-lid {
-  animation: giftLidFlyLeft 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidFlyLeft 760ms linear forwards;
 }
 
-/* 4. DUENDE MÁGICO: entra dando botes desde la derecha y agita su varita de caramelo */
+/* 4. DUENDE MÁGICO: entra dando botes elásticos desde la derecha y agita su varita */
 .gift-scene--elf-magic .gift-reveal-actor {
   left: 50%;
   bottom: 58px;
@@ -920,11 +946,12 @@
 }
 
 .gift-scene--elf-magic.is-running .gift-reveal-actor {
-  animation: sceneElfBounceIn 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: sceneElfBounceIn 1780ms linear forwards;
 }
 
 .gift-scene--elf-magic .scene-elf-wand {
   transform-origin: 64px 106px;
+  will-change: transform;
 }
 
 .gift-scene--elf-magic.is-opening .scene-elf-wand {
@@ -935,7 +962,7 @@
   animation: giftPresentMagicSpin 760ms var(--ease-spring-out) forwards;
 }
 
-/* 5. RODOLFO EL RENO: galopa desde la izquierda y abre el regalo con un toque de su nariz roja */
+/* 5. RODOLFO EL RENO: galopa en arcos continuos desde la izquierda y toca el regalo */
 .gift-scene--reindeer-dash .gift-reveal-actor {
   left: 50%;
   bottom: 62px;
@@ -946,10 +973,10 @@
 }
 
 .gift-scene--reindeer-dash.is-running .gift-reveal-actor {
-  animation: sceneReindeerGallop 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: sceneReindeerGallop 1780ms linear forwards;
 }
 
-/* 6. ESTRELLA FUGAZ DE NAVIDAD: baja en arco luminoso, rodea el regalo y lo hace girar en 3D */
+/* 6. ESTRELLA FUGAZ DE NAVIDAD: arco continuo de cometa, orbita el regalo y lo hace girar en 3D */
 .gift-scene--shooting-star .gift-reveal-actor {
   left: 50%;
   top: 22px;
@@ -959,14 +986,14 @@
 }
 
 .gift-scene--shooting-star.is-running .gift-reveal-actor {
-  animation: sceneShootingStarDive 1780ms cubic-bezier(0.28, 0.06, 0.24, 1) forwards;
+  animation: sceneShootingStarDive 1780ms linear forwards;
 }
 
 .gift-scene--shooting-star.is-running.is-opening .gift-reveal-present-wrap {
   animation: giftPresentMagicSpin 760ms var(--ease-spring-out) forwards;
 }
 
-/* 7. GALLETA DE JENGIBRE: salta en voltereta por encima del regalo y lo hace rebotar */
+/* 7. GALLETA DE JENGIBRE: salto con impulso y voltereta fluida sobre el regalo */
 .gift-scene--gingerbread-jump .gift-reveal-actor {
   left: 50%;
   bottom: 60px;
@@ -977,18 +1004,18 @@
 }
 
 .gift-scene--gingerbread-jump.is-running .gift-reveal-actor {
-  animation: sceneGingerbreadFlip 1780ms cubic-bezier(0.32, 0.04, 0.24, 1) forwards;
+  animation: sceneGingerbreadFlip 1780ms linear forwards;
 }
 
 .gift-scene--gingerbread-jump.is-running.is-opening .gift-reveal-present-wrap {
-  animation: giftPresentSpringLaunch 760ms var(--ease-spring-out) forwards;
+  animation: giftPresentSpringLaunch 760ms linear forwards;
 }
 
 .gift-scene--gingerbread-jump.is-opening .gift-present-lid {
-  animation: giftLidJoyFlip 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidJoyFlip 760ms linear forwards;
 }
 
-/* 8. PINGÜINO DESLIZÁNDOSE: se desliza sobre la panza y empuja el regalo de lado */
+/* 8. PINGÜINO DESLIZÁNDOSE: deslizamiento continuo sobre la nieve y empuje lateral */
 .gift-scene--penguin-slide .gift-reveal-actor {
   left: 50%;
   bottom: 58px;
@@ -999,18 +1026,18 @@
 }
 
 .gift-scene--penguin-slide.is-running .gift-reveal-actor {
-  animation: scenePenguinSlideIn 1780ms cubic-bezier(0.3, 0.04, 0.24, 1) forwards;
+  animation: scenePenguinSlideIn 1780ms linear forwards;
 }
 
 .gift-scene--penguin-slide.is-running.is-opening .gift-reveal-present-wrap {
-  animation: giftPresentKnockTilt 760ms var(--ease-spring-out) forwards;
+  animation: giftPresentKnockTilt 760ms linear forwards;
 }
 
 .gift-scene--penguin-slide.is-opening .gift-present-lid {
-  animation: giftLidSlideLaunch 760ms cubic-bezier(0.16, 0.88, 0.3, 1) forwards;
+  animation: giftLidSlideLaunch 760ms linear forwards;
 }
 
-/* 9. OSO POLAR NAVIDEÑO: camina desde la derecha, sacude la caja con su pata y la destapa */
+/* 9. OSO POLAR NAVIDEÑO: camina balanceándose desde la derecha, sacude la caja y la destapa */
 .gift-scene--polar-bear-hug .gift-reveal-actor {
   left: 50%;
   bottom: 56px;
@@ -1021,26 +1048,27 @@
 }
 
 .gift-scene--polar-bear-hug.is-running .gift-reveal-actor {
-  animation: scenePolarBearWaddle 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: scenePolarBearWaddle 1780ms linear forwards;
 }
 
 .gift-scene--polar-bear-hug .scene-bear-paw {
   transform-origin: 62px 104px;
+  will-change: transform;
 }
 
 .gift-scene--polar-bear-hug.is-opening .scene-bear-paw {
-  animation: sceneBearPawShake 680ms var(--ease-spring-out) forwards;
+  animation: sceneBearPawShake 680ms ease-in-out forwards;
 }
 
 .gift-scene--polar-bear-hug.is-running.is-opening .gift-reveal-present-wrap {
-  animation: giftPresentShakeBurst 760ms var(--ease-spring-out) forwards;
+  animation: giftPresentShakeBurst 760ms linear forwards;
 }
 
 .gift-scene--polar-bear-hug.is-opening .gift-present-lid {
-  animation: giftLidStraightBlast 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidStraightBlast 760ms linear forwards;
 }
 
-/* 10. CASCANUECES REAL: marcha con paso firme y toca el lazo con su sable dorado */
+/* 10. CASCANUECES REAL: marcha rítmica con paso fluido y saludo ceremonial */
 .gift-scene--nutcracker-march .gift-reveal-actor {
   left: 50%;
   bottom: 56px;
@@ -1051,11 +1079,12 @@
 }
 
 .gift-scene--nutcracker-march.is-running .gift-reveal-actor {
-  animation: sceneNutcrackerMarchIn 1780ms cubic-bezier(0.33, 0, 0.25, 1) forwards;
+  animation: sceneNutcrackerMarchIn 1780ms linear forwards;
 }
 
 .gift-scene--nutcracker-march .scene-nutcracker-arm {
   transform-origin: 62px 102px;
+  will-change: transform;
 }
 
 .gift-scene--nutcracker-march.is-opening .scene-nutcracker-arm {
@@ -1063,10 +1092,10 @@
 }
 
 .gift-scene--nutcracker-march.is-opening .gift-present-lid {
-  animation: giftLidRoyalPop 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidRoyalPop 760ms linear forwards;
 }
 
-/* 11. BÚHO NIVAL MENSAJERO: baja batiendo las alas y se lleva volando la tapa */
+/* 11. BÚHO NIVAL MENSAJERO: planeo en curva continua batiendo las alas y se lleva la tapa */
 .gift-scene--christmas-owl .gift-reveal-actor {
   left: 50%;
   top: 8px;
@@ -1077,15 +1106,17 @@
 }
 
 .gift-scene--christmas-owl.is-running .gift-reveal-actor {
-  animation: sceneOwlSwoop 1780ms cubic-bezier(0.28, 0.06, 0.24, 1) forwards;
+  animation: sceneOwlSwoop 1780ms linear forwards;
 }
 
 .gift-scene--christmas-owl .scene-owl-wing-l {
   transform-origin: 74px 86px;
+  will-change: transform;
 }
 
 .gift-scene--christmas-owl .scene-owl-wing-r {
   transform-origin: 116px 86px;
+  will-change: transform;
 }
 
 .gift-scene--christmas-owl.is-running .scene-owl-wing-l {
@@ -1097,10 +1128,10 @@
 }
 
 .gift-scene--christmas-owl.is-opening .gift-present-lid {
-  animation: giftLidCarriedAway 760ms cubic-bezier(0.22, 0.82, 0.32, 1) forwards;
+  animation: giftLidCarriedAway 760ms linear forwards;
 }
 
-/* 12. CRISTAL DE AURORA BOREAL: desciende girando y hace levitar el regalo en 3D */
+/* 12. CRISTAL DE AURORA BOREAL: descenso hipnótico continuo que hace levitar el regalo */
 .gift-scene--aurora-crystal .gift-reveal-actor {
   left: 50%;
   top: 14px;
@@ -1111,55 +1142,64 @@
 }
 
 .gift-scene--aurora-crystal.is-running .gift-reveal-actor {
-  animation: sceneAuroraCrystalDescend 1780ms cubic-bezier(0.28, 0.06, 0.24, 1) forwards;
+  animation: sceneAuroraCrystalDescend 1780ms linear forwards;
 }
 
 .gift-scene--aurora-crystal.is-running.is-opening .gift-reveal-present-wrap {
-  animation: giftPresentLevitate 760ms var(--ease-spring-out) forwards;
+  animation: giftPresentLevitate 760ms ease-out forwards;
 }
 
 .gift-scene--aurora-crystal.is-opening .gift-present-lid {
-  animation: giftLidLevitateSpin 760ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+  animation: giftLidLevitateSpin 760ms linear forwards;
 }
 
 /* Keyframes generales del regalo y destellos (empalme 0% -> 100% sin saltos) */
 @keyframes giftRaysSpin {
   0% {
-    transform: rotate(0deg) scale(0.92);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.94);
   }
   100% {
-    transform: rotate(360deg) scale(1.06);
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(1.06);
   }
 }
 
 @keyframes giftRingShockwave {
   0% {
     opacity: 0.92;
-    transform: scale(0.45);
+    transform: translate3d(0, 0, 0) scale(0.45);
   }
   100% {
     opacity: 0;
-    transform: scale(2.65);
+    transform: translate3d(0, 0, 0) scale(2.65);
   }
 }
 
 @keyframes giftPresentIdle {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.8);
+    transform: translate3d(0, 22px, 0) scale(0.82);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  28% {
+  26% {
     opacity: 1;
-    transform: translate3d(0, -3px, 0) scale(1.03);
+    transform: translate3d(0, -4px, 0) scale(1.03);
+    animation-timing-function: ease-in-out;
   }
-  48% {
+  44% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    animation-timing-function: ease-in-out;
   }
-  70% {
-    transform: translate3d(0, 0, 0) scale(1.01, 0.99) rotate(-2deg);
+  64% {
+    transform: translate3d(0, 0, 0) scale(1.015, 0.985) rotate(-1.8deg);
+    animation-timing-function: ease-in-out;
   }
-  86% {
-    transform: translate3d(0, 0, 0) scale(1.02, 0.98) rotate(2deg);
+  80% {
+    transform: translate3d(0, 0, 0) scale(1.015, 0.985) rotate(1.6deg);
+    animation-timing-function: ease-out;
+  }
+  92% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
   100% {
     opacity: 1;
@@ -1170,15 +1210,19 @@
 @keyframes giftPresentPopOpen {
   0% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    animation-timing-function: ease-out;
   }
   18% {
-    transform: translate3d(0, 3px, 0) scale(1.1, 0.88) rotate(0deg);
+    transform: translate3d(0, 4px, 0) scale(1.1, 0.88) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   48% {
-    transform: translate3d(0, -14px, 0) scale(0.96, 1.07) rotate(-2deg);
+    transform: translate3d(0, -15px, 0) scale(0.95, 1.08) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
   }
-  76% {
+  78% {
     transform: translate3d(0, 0, 0) scale(1.03, 0.98) rotate(1deg);
+    animation-timing-function: ease-out;
   }
   100% {
     transform: translate3d(0, -4px, 0) scale(1.06) rotate(0deg);
@@ -1200,54 +1244,67 @@
 @keyframes giftPresentSpringLaunch {
   0% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    animation-timing-function: ease-out;
   }
-  20% {
-    transform: translate3d(0, 8px, 0) scale(1.18, 0.78) rotate(0deg);
+  18% {
+    transform: translate3d(0, 7px, 0) scale(1.16, 0.8) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.72, 0.32, 1);
   }
   52% {
-    transform: translate3d(0, -24px, 0) scale(0.92, 1.14) rotate(3deg);
+    transform: translate3d(0, -24px, 0) scale(0.93, 1.12) rotate(2.5deg);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
   }
-  78% {
-    transform: translate3d(0, 2px, 0) scale(1.05, 0.96) rotate(-2deg);
+  80% {
+    transform: translate3d(0, 1px, 0) scale(1.04, 0.96) rotate(-1.5deg);
+    animation-timing-function: ease-out;
   }
   100% {
-    transform: translate3d(0, -6px, 0) scale(1.07) rotate(0deg);
+    transform: translate3d(0, -5px, 0) scale(1.06) rotate(0deg);
   }
 }
 
 @keyframes giftPresentKnockTilt {
   0% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.18, 0.85, 0.32, 1);
   }
-  24% {
-    transform: translate3d(16px, -4px, 0) scale(1.06, 0.94) rotate(13deg);
+  26% {
+    transform: translate3d(15px, -4px, 0) scale(1.06, 0.94) rotate(12deg);
+    animation-timing-function: ease-in-out;
   }
-  54% {
-    transform: translate3d(-8px, -12px, 0) scale(0.97, 1.06) rotate(-7deg);
+  56% {
+    transform: translate3d(-7px, -11px, 0) scale(0.97, 1.05) rotate(-6deg);
+    animation-timing-function: ease-in-out;
   }
-  80% {
-    transform: translate3d(3px, 0, 0) scale(1.03, 0.98) rotate(2deg);
+  82% {
+    transform: translate3d(2px, 0, 0) scale(1.02, 0.98) rotate(1.5deg);
+    animation-timing-function: ease-out;
   }
   100% {
-    transform: translate3d(0, -4px, 0) scale(1.06) rotate(0deg);
+    transform: translate3d(0, -4px, 0) scale(1.05) rotate(0deg);
   }
 }
 
 @keyframes giftPresentShakeBurst {
   0% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    animation-timing-function: ease-in-out;
   }
   16% {
-    transform: translate3d(-9px, -2px, 0) scale(1.04, 0.95) rotate(-8deg);
+    transform: translate3d(-8px, -2px, 0) scale(1.04, 0.96) rotate(-7deg);
+    animation-timing-function: ease-in-out;
   }
   34% {
-    transform: translate3d(10px, -4px, 0) scale(1.05, 0.94) rotate(8deg);
+    transform: translate3d(9px, -4px, 0) scale(1.04, 0.95) rotate(7deg);
+    animation-timing-function: ease-in-out;
   }
   52% {
-    transform: translate3d(-6px, -10px, 0) scale(0.96, 1.08) rotate(-5deg);
+    transform: translate3d(-5px, -10px, 0) scale(0.97, 1.07) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  76% {
-    transform: translate3d(0, -14px, 0) scale(1.08) rotate(2deg);
+  78% {
+    transform: translate3d(0, -14px, 0) scale(1.08) rotate(1.5deg);
+    animation-timing-function: ease-out;
   }
   100% {
     transform: translate3d(0, -6px, 0) scale(1.06) rotate(0deg);
@@ -1258,33 +1315,32 @@
   0% {
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
-  35% {
-    transform: translate3d(0, -24px, 0) scale(1.05) rotate(-4deg);
+  38% {
+    transform: translate3d(0, -22px, 0) scale(1.05) rotate(-3.5deg);
   }
-  72% {
-    transform: translate3d(0, -34px, 0) scale(1.09) rotate(4deg);
+  74% {
+    transform: translate3d(0, -32px, 0) scale(1.09) rotate(3deg);
   }
   100% {
     transform: translate3d(0, -26px, 0) scale(1.1) rotate(0deg);
   }
 }
 
+/* Vuelos parabólicos continuos de tapas (sin frenazos intermedios) */
 @keyframes giftLidFlyOff {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  38% {
+  55% {
     opacity: 1;
-    transform: translate3d(28px, -74px, 0) rotate(26deg) scale(1.05);
-  }
-  78% {
-    opacity: 0.72;
-    transform: translate3d(78px, -132px, 0) rotate(56deg) scale(0.86);
+    transform: translate3d(52px, -108px, 0) rotate(42deg) scale(0.98);
+    animation-timing-function: cubic-bezier(0.32, 0.14, 0.68, 0.88);
   }
   100% {
     opacity: 0;
-    transform: translate3d(106px, -158px, 0) rotate(72deg) scale(0.72);
+    transform: translate3d(112px, -162px, 0) rotate(76deg) scale(0.7);
   }
 }
 
@@ -1292,18 +1348,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  38% {
+  55% {
     opacity: 1;
-    transform: translate3d(-28px, -74px, 0) rotate(-26deg) scale(1.05);
-  }
-  78% {
-    opacity: 0.72;
-    transform: translate3d(-82px, -134px, 0) rotate(-58deg) scale(0.86);
+    transform: translate3d(-54px, -108px, 0) rotate(-42deg) scale(0.98);
+    animation-timing-function: cubic-bezier(0.32, 0.14, 0.68, 0.88);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-110px, -160px, 0) rotate(-74deg) scale(0.72);
+    transform: translate3d(-116px, -164px, 0) rotate(-78deg) scale(0.7);
   }
 }
 
@@ -1311,18 +1365,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  42% {
+  58% {
     opacity: 1;
-    transform: translate3d(4px, -86px, 0) rotate(180deg) scale(1.06);
-  }
-  80% {
-    opacity: 0.68;
-    transform: translate3d(14px, -142px, 0) rotate(310deg) scale(0.84);
+    transform: translate3d(10px, -118px, 0) rotate(225deg) scale(0.98);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(20px, -168px, 0) rotate(360deg) scale(0.68);
+    transform: translate3d(22px, -172px, 0) rotate(360deg) scale(0.68);
   }
 }
 
@@ -1330,18 +1382,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  34% {
+  56% {
     opacity: 1;
-    transform: translate3d(-16px, -96px, 0) rotate(-140deg) scale(1.08);
-  }
-  76% {
-    opacity: 0.74;
-    transform: translate3d(-44px, -152px, 0) rotate(-290deg) scale(0.86);
+    transform: translate3d(-32px, -126px, 0) rotate(-220deg) scale(0.98);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(-66px, -176px, 0) rotate(-360deg) scale(0.68);
+    transform: translate3d(-68px, -180px, 0) rotate(-360deg) scale(0.68);
   }
 }
 
@@ -1349,18 +1399,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.14, 0.86, 0.36, 1);
   }
-  36% {
+  55% {
     opacity: 1;
-    transform: translate3d(62px, -68px, 0) rotate(68deg) scale(1.06);
-  }
-  76% {
-    opacity: 0.72;
-    transform: translate3d(136px, -118px, 0) rotate(135deg) scale(0.84);
+    transform: translate3d(104px, -98px, 0) rotate(106deg) scale(0.96);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(178px, -144px, 0) rotate(172deg) scale(0.66);
+    transform: translate3d(182px, -148px, 0) rotate(176deg) scale(0.66);
   }
 }
 
@@ -1368,18 +1416,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.14, 0.88, 0.38, 1);
   }
-  34% {
+  56% {
     opacity: 1;
-    transform: translate3d(0, -104px, 0) rotate(-10deg) scale(1.08);
-  }
-  76% {
-    opacity: 0.72;
-    transform: translate3d(4px, -164px, 0) rotate(12deg) scale(0.86);
+    transform: translate3d(2px, -138px, 0) rotate(-6deg) scale(0.98);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(6px, -198px, 0) rotate(22deg) scale(0.66);
+    transform: translate3d(6px, -202px, 0) rotate(18deg) scale(0.66);
   }
 }
 
@@ -1387,18 +1433,16 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  40% {
+  56% {
     opacity: 1;
-    transform: translate3d(-12px, -98px, 0) rotate(-180deg) scale(1.08);
-  }
-  80% {
-    opacity: 0.72;
-    transform: translate3d(-24px, -154px, 0) rotate(-325deg) scale(0.86);
+    transform: translate3d(-18px, -128px, 0) rotate(-225deg) scale(0.98);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(-34px, -180px, 0) rotate(-360deg) scale(0.7);
+    transform: translate3d(-36px, -184px, 0) rotate(-360deg) scale(0.7);
   }
 }
 
@@ -1406,18 +1450,21 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.32, 0.08, 0.56, 0.92);
   }
-  26% {
+  32% {
     opacity: 1;
-    transform: translate3d(-10px, -46px, 0) rotate(-8deg) scale(1.02);
+    transform: translate3d(-24px, -60px, 0) rotate(-10deg) scale(1);
+    animation-timing-function: linear;
   }
   68% {
     opacity: 0.92;
-    transform: translate3d(-110px, -124px, 0) rotate(-18deg) scale(0.88);
+    transform: translate3d(-118px, -128px, 0) rotate(-18deg) scale(0.86);
+    animation-timing-function: ease-in;
   }
   100% {
     opacity: 0;
-    transform: translate3d(-206px, -182px, 0) rotate(-26deg) scale(0.68);
+    transform: translate3d(-214px, -186px, 0) rotate(-26deg) scale(0.68);
   }
 }
 
@@ -1425,48 +1472,46 @@
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.18, 0.82, 0.42, 1);
   }
-  45% {
+  58% {
     opacity: 1;
-    transform: translate3d(0, -88px, 0) rotateY(270deg) scale(1.06);
-  }
-  82% {
-    opacity: 0.72;
-    transform: translate3d(0, -148px, 0) rotateY(460deg) scale(0.84);
+    transform: translate3d(0, -118px, 0) rotateY(330deg) scale(0.98);
+    animation-timing-function: linear;
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, -184px, 0) rotateY(540deg) scale(0.66);
+    transform: translate3d(0, -188px, 0) rotateY(540deg) scale(0.66);
   }
 }
 
 @keyframes giftBeamErupt {
   0% {
     opacity: 0;
-    transform: scaleY(0.12) scaleX(0.45);
+    transform: translate3d(0, 0, 0) scaleY(0.12) scaleX(0.45);
   }
   36% {
     opacity: 0.96;
-    transform: scaleY(1.06) scaleX(1.06);
+    transform: translate3d(0, 0, 0) scaleY(1.06) scaleX(1.06);
   }
   100% {
     opacity: 0.94;
-    transform: scaleY(1.2) scaleX(1.24);
+    transform: translate3d(0, 0, 0) scaleY(1.2) scaleX(1.24);
   }
 }
 
 @keyframes giftRevealFlash {
   0% {
     opacity: 0;
-    transform: scale(0.35);
+    transform: translate3d(0, 0, 0) scale(0.35);
   }
   32% {
     opacity: 0.95;
-    transform: scale(1.14);
+    transform: translate3d(0, 0, 0) scale(1.14);
   }
   100% {
     opacity: 0;
-    transform: scale(1.75);
+    transform: translate3d(0, 0, 0) scale(1.75);
   }
 }
 
@@ -1484,34 +1529,45 @@
   }
 }
 
-/* Keyframes suaves de los 12 personajes */
+/* ==========================================================================
+   Keyframes físicos fluidos de los 12 personajes
+   ========================================================================== */
+
+/* 1. Muñeco de Nieve: saltitos parabólicos (sube ease-out, cae ease-in) */
 @keyframes sceneSnowmanHopIn {
   0% {
     opacity: 0;
     transform: translate3d(-176px, 0, 0) rotate(-8deg) scale(0.86);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   16% {
     opacity: 1;
-    transform: translate3d(-118px, -24px, 0) rotate(7deg) scale(0.96);
+    transform: translate3d(-118px, -24px, 0) rotate(6deg) scale(0.96, 1.03);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   32% {
-    transform: translate3d(-66px, 2px, 0) rotate(-5deg) scale(1.03, 0.95);
+    transform: translate3d(-64px, 2px, 0) rotate(-4deg) scale(1.04, 0.94);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  48% {
-    transform: translate3d(-16px, -20px, 0) rotate(7deg) scale(0.97, 1.04);
+  47% {
+    transform: translate3d(-14px, -22px, 0) rotate(6deg) scale(0.97, 1.04);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   60% {
-    transform: translate3d(8px, 0, 0) rotate(2deg) scale(1.02, 0.97);
+    transform: translate3d(8px, 1px, 0) rotate(1deg) scale(1.03, 0.96);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   76% {
-    transform: translate3d(12px, -16px, 0) rotate(-5deg) scale(1.03);
+    transform: translate3d(12px, -16px, 0) rotate(-5deg) scale(1.02, 1.04);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   90% {
-    transform: translate3d(6px, -2px, 0) rotate(2deg) scale(1.02);
+    transform: translate3d(6px, 0, 0) rotate(2deg) scale(1.03, 0.98);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
-    transform: translate3d(4px, -8px, 0) rotate(-3deg) scale(1.04);
+    transform: translate3d(4px, -6px, 0) rotate(-2deg) scale(1.03);
   }
 }
 
@@ -1530,53 +1586,69 @@
   }
 }
 
+/* 2. Trineo de Papá Noel: curva aérea continua sin desacelerar a mitad */
 @keyframes sceneSantaSwoop {
   0% {
     opacity: 0;
-    transform: translate3d(-270px, -46px, 0) rotate(11deg) scale(0.78);
+    transform: translate3d(-270px, -48px, 0) rotate(11deg) scale(0.78);
   }
-  20% {
+  16% {
     opacity: 1;
-    transform: translate3d(-134px, -12px, 0) rotate(6deg) scale(0.95);
+    transform: translate3d(-178px, -22px, 0) rotate(8deg) scale(0.91);
   }
-  56% {
+  34% {
     opacity: 1;
-    transform: translate3d(4px, 14px, 0) rotate(-3deg) scale(1.05);
+    transform: translate3d(-86px, 4px, 0) rotate(3deg) scale(1);
   }
-  78% {
+  52% {
     opacity: 1;
-    transform: translate3d(102px, -10px, 0) rotate(-11deg) scale(1);
+    transform: translate3d(4px, 15px, 0) rotate(-3deg) scale(1.05);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(94px, 4px, 0) rotate(-9deg) scale(1.02);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(182px, -24px, 0) rotate(-13deg) scale(0.93);
   }
   100% {
     opacity: 0;
-    transform: translate3d(265px, -58px, 0) rotate(-15deg) scale(0.84);
+    transform: translate3d(274px, -60px, 0) rotate(-16deg) scale(0.82);
   }
 }
 
+/* 3. El Grinch Travieso: pasos sigilosos elásticos y tirón pícaro */
 @keyframes sceneGrinchSneakIn {
   0% {
     opacity: 0;
     transform: translate3d(184px, 0, 0) rotate(5deg) scale(0.88);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   20% {
     opacity: 1;
-    transform: translate3d(118px, -10px, 0) rotate(-6deg) scale(0.95);
+    transform: translate3d(118px, -11px, 0) rotate(-5deg) scale(0.95);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   38% {
-    transform: translate3d(60px, 2px, 0) rotate(-10deg) scale(1.02, 0.96);
+    transform: translate3d(60px, 2px, 0) rotate(-9deg) scale(1.03, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  56% {
-    transform: translate3d(8px, -6px, 0) rotate(-13deg) scale(1);
+  54% {
+    transform: translate3d(10px, -8px, 0) rotate(-12deg) scale(1);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
-  68% {
+  66% {
     transform: translate3d(2px, 1px, 0) rotate(-6deg) scale(1.04, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  86% {
-    transform: translate3d(20px, -14px, 0) rotate(9deg) scale(1.05);
+  84% {
+    transform: translate3d(20px, -14px, 0) rotate(8deg) scale(1.04);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
-    transform: translate3d(24px, -6px, 0) rotate(7deg) scale(1.03);
+    transform: translate3d(24px, -5px, 0) rotate(6deg) scale(1.03);
   }
 }
 
@@ -1592,30 +1664,37 @@
   }
 }
 
+/* 4. Duende Mágico: botes alegres con física gravitatoria */
 @keyframes sceneElfBounceIn {
   0% {
     opacity: 0;
     transform: translate3d(180px, 0, 0) scale(0.84);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   18% {
     opacity: 1;
-    transform: translate3d(114px, -28px, 0) rotate(-9deg) scale(0.96);
+    transform: translate3d(114px, -28px, 0) rotate(-8deg) scale(0.96, 1.04);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   36% {
-    transform: translate3d(52px, 2px, 0) rotate(5deg) scale(1.04, 0.94);
+    transform: translate3d(52px, 2px, 0) rotate(5deg) scale(1.05, 0.93);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  54% {
-    transform: translate3d(8px, -20px, 0) rotate(-7deg) scale(1.02);
+  52% {
+    transform: translate3d(8px, -22px, 0) rotate(-6deg) scale(0.98, 1.04);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
-  66% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.03, 0.96);
+  65% {
+    transform: translate3d(0, 1px, 0) rotate(0deg) scale(1.04, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   84% {
-    transform: translate3d(4px, -18px, 0) rotate(7deg) scale(1.05);
+    transform: translate3d(4px, -18px, 0) rotate(6deg) scale(1.04);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
-    transform: translate3d(2px, -8px, 0) rotate(-3deg) scale(1.04);
+    transform: translate3d(2px, -6px, 0) rotate(-2deg) scale(1.03);
   }
 }
 
@@ -1634,100 +1713,133 @@
   }
 }
 
+/* 5. Rodolfo el Reno: galope natural en zancadas fluidas */
 @keyframes sceneReindeerGallop {
   0% {
     opacity: 0;
     transform: translate3d(-204px, 0, 0) rotate(-6deg) scale(0.86);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  20% {
+  19% {
     opacity: 1;
-    transform: translate3d(-130px, -22px, 0) rotate(5deg) scale(0.96);
+    transform: translate3d(-130px, -23px, 0) rotate(5deg) scale(0.96);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   38% {
-    transform: translate3d(-60px, 2px, 0) rotate(-4deg) scale(1.03, 0.96);
+    transform: translate3d(-60px, 2px, 0) rotate(-4deg) scale(1.04, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  56% {
-    transform: translate3d(14px, -12px, 0) rotate(7deg) scale(1.04);
+  54% {
+    transform: translate3d(14px, -14px, 0) rotate(7deg) scale(1.03);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
-  66% {
-    transform: translate3d(24px, 0, 0) rotate(10deg) scale(1.06, 0.94);
+  65% {
+    transform: translate3d(24px, 1px, 0) rotate(9deg) scale(1.06, 0.94);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   84% {
-    transform: translate3d(-6px, -16px, 0) rotate(-8deg) scale(1.03);
+    transform: translate3d(-6px, -15px, 0) rotate(-7deg) scale(1.03);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
-    transform: translate3d(-10px, -4px, 0) rotate(-4deg) scale(1.04);
+    transform: translate3d(-10px, -4px, 0) rotate(-3deg) scale(1.03);
   }
 }
 
+/* 6. Estrella Fugaz de Navidad: trayectoria orbital suave en spline continuo */
 @keyframes sceneShootingStarDive {
   0% {
     opacity: 0;
-    transform: translate3d(-224px, -104px, 0) rotate(-18deg) scale(0.6);
-  }
-  26% {
-    opacity: 1;
-    transform: translate3d(-80px, -28px, 0) rotate(10deg) scale(0.96);
-  }
-  56% {
-    opacity: 1;
-    transform: translate3d(38px, 52px, 0) rotate(26deg) scale(1.1);
-  }
-  76% {
-    opacity: 1;
-    transform: translate3d(0, 68px, 0) rotate(180deg) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) rotate(340deg) scale(1.55);
-  }
-}
-
-@keyframes sceneGingerbreadFlip {
-  0% {
-    opacity: 0;
-    transform: translate3d(-196px, 0, 0) rotate(-14deg) scale(0.82);
+    transform: translate3d(-224px, -104px, 0) rotate(-18deg) scale(0.62);
   }
   18% {
     opacity: 1;
-    transform: translate3d(-132px, -44px, 0) rotate(12deg) scale(0.95);
+    transform: translate3d(-126px, -50px, 0) rotate(2deg) scale(0.86);
   }
-  36% {
-    transform: translate3d(-72px, 2px, 0) rotate(-6deg) scale(1.06, 0.9);
+  38% {
+    opacity: 1;
+    transform: translate3d(-26px, 8px, 0) rotate(18deg) scale(1.02);
   }
-  54% {
-    transform: translate3d(-4px, -108px, 0) rotate(210deg) scale(1.02);
+  56% {
+    opacity: 1;
+    transform: translate3d(34px, 52px, 0) rotate(42deg) scale(1.1);
   }
-  64% {
-    transform: translate3d(28px, -82px, 0) rotate(360deg) scale(1.05);
+  74% {
+    opacity: 1;
+    transform: translate3d(8px, 66px, 0) rotate(170deg) scale(1.22);
   }
-  84% {
-    transform: translate3d(114px, 2px, 0) rotate(368deg) scale(1.05, 0.94);
+  88% {
+    opacity: 0.72;
+    transform: translate3d(-6px, 42px, 0) rotate(265deg) scale(1.38);
   }
   100% {
-    opacity: 1;
-    transform: translate3d(110px, -12px, 0) rotate(356deg) scale(1.04);
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) rotate(350deg) scale(1.52);
   }
 }
 
+/* 7. Galleta de Jengibre: salto con impulso y voltereta limpia en el aire */
+@keyframes sceneGingerbreadFlip {
+  0% {
+    opacity: 0;
+    transform: translate3d(-196px, 0, 0) rotate(-12deg) scale(0.84);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-132px, -40px, 0) rotate(10deg) scale(0.95);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
+  }
+  34% {
+    transform: translate3d(-74px, 3px, 0) rotate(-6deg) scale(1.08, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.72, 0.34, 1);
+  }
+  54% {
+    transform: translate3d(4px, -110px, 0) rotate(185deg) scale(1.02);
+    animation-timing-function: cubic-bezier(0.5, 0.06, 0.72, 0.24);
+  }
+  74% {
+    transform: translate3d(84px, -42px, 0) rotate(325deg) scale(1.03);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
+  }
+  86% {
+    transform: translate3d(114px, 3px, 0) rotate(366deg) scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(110px, -10px, 0) rotate(356deg) scale(1.04);
+  }
+}
+
+/* 8. Pingüino Deslizándose: deslizamiento continuo sin frenazo hasta el toque */
 @keyframes scenePenguinSlideIn {
   0% {
     opacity: 0;
-    transform: translate3d(-220px, -6px, 0) rotate(-6deg) scale(0.86);
+    transform: translate3d(-224px, -4px, 0) rotate(-5deg) scale(0.86);
+    animation-timing-function: linear;
   }
-  22% {
+  18% {
     opacity: 1;
-    transform: translate3d(-124px, 2px, 0) rotate(2deg) scale(0.98);
+    transform: translate3d(-146px, 0, 0) rotate(1deg) scale(0.96);
+    animation-timing-function: linear;
   }
-  48% {
-    transform: translate3d(-10px, 0, 0) rotate(5deg) scale(1.04, 0.96);
+  42% {
+    transform: translate3d(-38px, 1px, 0) rotate(4deg) scale(1.03, 0.97);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
-  58% {
-    transform: translate3d(22px, 0, 0) rotate(8deg) scale(0.92, 1.08);
+  57% {
+    transform: translate3d(20px, 0, 0) rotate(7deg) scale(0.93, 1.07);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
   76% {
-    transform: translate3d(-14px, -16px, 0) rotate(-10deg) scale(1.02);
+    transform: translate3d(-12px, -15px, 0) rotate(-9deg) scale(1.02);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
+  }
+  90% {
+    transform: translate3d(-18px, 1px, 0) rotate(-2deg) scale(1.04, 0.96);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
@@ -1735,26 +1847,33 @@
   }
 }
 
+/* 9. Oso Polar Navideño: pasos mullidos balanceándose con ritmo orgánico */
 @keyframes scenePolarBearWaddle {
   0% {
     opacity: 0;
-    transform: translate3d(186px, 0, 0) rotate(5deg) scale(0.86);
+    transform: translate3d(186px, 0, 0) rotate(4deg) scale(0.86);
+    animation-timing-function: ease-in-out;
   }
   20% {
     opacity: 1;
-    transform: translate3d(122px, -10px, 0) rotate(-5deg) scale(0.96);
+    transform: translate3d(122px, -9px, 0) rotate(-5deg) scale(0.96);
+    animation-timing-function: ease-in-out;
   }
   40% {
-    transform: translate3d(58px, 2px, 0) rotate(5deg) scale(1.02, 0.96);
+    transform: translate3d(58px, 2px, 0) rotate(4deg) scale(1.02, 0.97);
+    animation-timing-function: ease-in-out;
   }
   56% {
     transform: translate3d(6px, -6px, 0) rotate(-4deg) scale(1.03);
+    animation-timing-function: ease-in-out;
   }
   68% {
-    transform: translate3d(0, 2px, 0) rotate(-8deg) scale(1.05, 0.95);
+    transform: translate3d(0, 2px, 0) rotate(-7deg) scale(1.05, 0.95);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  84% {
-    transform: translate3d(10px, -12px, 0) rotate(4deg) scale(1.04);
+  85% {
+    transform: translate3d(10px, -11px, 0) rotate(4deg) scale(1.04);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
@@ -1766,47 +1885,55 @@
   0% {
     transform: rotate(0deg);
   }
-  24% {
-    transform: rotate(22deg);
+  25% {
+    transform: rotate(20deg);
   }
   52% {
-    transform: rotate(-22deg);
+    transform: rotate(-20deg);
   }
   78% {
-    transform: rotate(16deg);
+    transform: rotate(14deg);
   }
   100% {
-    transform: rotate(8deg);
+    transform: rotate(6deg);
   }
 }
 
+/* 10. Cascanueces Real: zancadas de marcha precisas con caída natural */
 @keyframes sceneNutcrackerMarchIn {
   0% {
     opacity: 0;
     transform: translate3d(184px, 0, 0) rotate(0deg) scale(0.88);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  16% {
+  15% {
     opacity: 1;
-    transform: translate3d(136px, -16px, 0) rotate(-4deg) scale(0.94);
+    transform: translate3d(136px, -15px, 0) rotate(-3.5deg) scale(0.94);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
   28% {
-    transform: translate3d(96px, 0, 0) rotate(3deg) scale(0.98);
+    transform: translate3d(96px, 1px, 0) rotate(2.5deg) scale(0.98);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
   }
-  40% {
-    transform: translate3d(52px, -16px, 0) rotate(-4deg) scale(1);
+  41% {
+    transform: translate3d(52px, -15px, 0) rotate(-3.5deg) scale(1);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.72, 0.22);
   }
-  52% {
-    transform: translate3d(10px, 0, 0) rotate(2deg) scale(1.02);
+  54% {
+    transform: translate3d(10px, 1px, 0) rotate(1.5deg) scale(1.02);
+    animation-timing-function: ease-out;
   }
-  64% {
-    transform: translate3d(6px, -4px, 0) rotate(-5deg) scale(1.03);
+  68% {
+    transform: translate3d(6px, -4px, 0) rotate(-4deg) scale(1.03);
+    animation-timing-function: ease-in-out;
   }
-  84% {
+  86% {
     transform: translate3d(8px, 0, 0) rotate(0deg) scale(1.03);
+    animation-timing-function: ease-out;
   }
   100% {
     opacity: 1;
-    transform: translate3d(8px, -3px, 0) rotate(0deg) scale(1.04);
+    transform: translate3d(8px, -2px, 0) rotate(0deg) scale(1.04);
   }
 }
 
@@ -1825,30 +1952,35 @@
   }
 }
 
+/* 11. Búho Nival Mensajero: planeo continuo en U fluida sin detenerse en el aire */
 @keyframes sceneOwlSwoop {
   0% {
     opacity: 0;
-    transform: translate3d(230px, -68px, 0) rotate(-14deg) scale(0.72);
+    transform: translate3d(232px, -70px, 0) rotate(-14deg) scale(0.74);
   }
-  24% {
+  18% {
     opacity: 1;
-    transform: translate3d(106px, -8px, 0) rotate(-8deg) scale(0.94);
+    transform: translate3d(144px, -22px, 0) rotate(-10deg) scale(0.89);
   }
-  52% {
+  38% {
     opacity: 1;
-    transform: translate3d(4px, 44px, 0) rotate(2deg) scale(1.04);
+    transform: translate3d(54px, 24px, 0) rotate(-4deg) scale(1);
   }
-  62% {
+  55% {
     opacity: 1;
-    transform: translate3d(-4px, 40px, 0) rotate(6deg) scale(1.06);
+    transform: translate3d(0, 44px, 0) rotate(2deg) scale(1.05);
   }
-  82% {
+  70% {
     opacity: 1;
-    transform: translate3d(-108px, -24px, 0) rotate(14deg) scale(0.96);
+    transform: translate3d(-58px, 16px, 0) rotate(9deg) scale(1.02);
+  }
+  86% {
+    opacity: 1;
+    transform: translate3d(-144px, -38px, 0) rotate(14deg) scale(0.91);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-238px, -96px, 0) rotate(18deg) scale(0.76);
+    transform: translate3d(-240px, -98px, 0) rotate(18deg) scale(0.76);
   }
 }
 
@@ -1870,26 +2002,31 @@
   }
 }
 
+/* 12. Cristal de Aurora Boreal: descenso giratorio sedoso y expansión luminosa */
 @keyframes sceneAuroraCrystalDescend {
   0% {
     opacity: 0;
-    transform: translate3d(0, -110px, 0) rotate(0deg) scale(0.45);
+    transform: translate3d(0, -112px, 0) rotate(0deg) scale(0.48);
   }
-  28% {
+  20% {
     opacity: 1;
-    transform: translate3d(0, -18px, 0) rotate(110deg) scale(0.92);
+    transform: translate3d(0, -44px, 0) rotate(80deg) scale(0.82);
   }
-  56% {
+  40% {
     opacity: 1;
-    transform: translate3d(0, 42px, 0) rotate(220deg) scale(1.08);
+    transform: translate3d(0, 10px, 0) rotate(160deg) scale(1);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 40px, 0) rotate(232deg) scale(1.09);
   }
   78% {
     opacity: 1;
-    transform: translate3d(0, 26px, 0) rotate(320deg) scale(1.24);
+    transform: translate3d(0, 20px, 0) rotate(320deg) scale(1.24);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, -34px, 0) rotate(420deg) scale(1.5);
+    transform: translate3d(0, -34px, 0) rotate(415deg) scale(1.48);
   }
 }
 

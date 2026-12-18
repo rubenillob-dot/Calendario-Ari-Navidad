@@ -79,6 +79,8 @@ function createNoopController(initialMode) {
   return {
     start() {},
     stop() {},
+    pause() {},
+    resume() {},
     setMode(nextMode) {
       currentMode = normalizeMode(nextMode);
     },
@@ -114,6 +116,7 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
   let rafId = null;
   let resizeTimer = null;
   let isRunning = false;
+  let isPaused = false;
   let isDestroyed = false;
   let lastTime = 0;
   let elapsed = 0;
@@ -277,7 +280,7 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
   }
 
   function tick(now) {
-    if (!isRunning || isDestroyed) {
+    if (!isRunning || isPaused || isDestroyed) {
       rafId = null;
       return;
     }
@@ -311,7 +314,7 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
       return;
     }
 
-    if (!isRunning || document.hidden) {
+    if (!isRunning || isPaused || document.hidden) {
       return;
     }
 
@@ -372,7 +375,22 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
 
     stop() {
       isRunning = false;
+      isPaused = false;
       cancelLoop();
+    },
+
+    pause() {
+      if (isDestroyed || isPaused) return;
+      isPaused = true;
+      cancelLoop();
+    },
+
+    resume() {
+      if (isDestroyed || !isPaused) return;
+      isPaused = false;
+      if (isRunning && !document.hidden) {
+        renderOrAnimate();
+      }
     },
 
     setMode(nextMode) {
