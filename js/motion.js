@@ -504,11 +504,9 @@ export function pickRandomGiftRevealAnimation(forceAnimationId) {
 }
 
 /**
- * Reproduce una escena animada navideña aleatoria entre las 12 disponibles
- * (muñeco de nieve, trineo de Papá Noel, Grinch travieso, duende mágico,
- * Rodolfo el reno, estrella fugaz, galleta de jengibre, pingüino deslizándose,
- * oso polar, cascanueces real, búho nival o cristal de aurora boreal)
- * abriendo el regalo antes de mostrar el premio.
+ * Reproduce una escena animada navideña aleatoria (muñeco de nieve, trineo de Papá Noel,
+ * Grinch travieso, duende mágico, Rodolfo el reno o estrella fugaz) abriendo el regalo
+ * antes de mostrar el premio.
  * Respeta html[data-fx="full|soft|off"] y prefers-reduced-motion.
  *
  * @param {{
@@ -595,7 +593,6 @@ export function playGiftRevealAnimation({
     </div>
   `;
 
-  document.body.classList.add('is-gift-revealing');
   document.body.appendChild(overlay);
   const stageEl = overlay.querySelector('.gift-reveal-stage');
   const presentWrapEl = overlay.querySelector('.gift-reveal-present-wrap');
@@ -604,43 +601,17 @@ export function playGiftRevealAnimation({
   let revealed = false;
   let cleaned = false;
   let startRafId = null;
-  let startRafId2 = null;
   let lidTimerId = null;
   let revealTimerId = null;
   let fadeTimerId = null;
   let removeTimerId = null;
 
-  function handleIdleAnimationEnd(event) {
-    if (event.target === presentWrapEl && event.animationName === 'giftPresentIdle') {
-      triggerLidPop();
-    }
-  }
-
-  function clearPendingStarts() {
-    if (startRafId !== null) {
-      window.cancelAnimationFrame(startRafId);
-      startRafId = null;
-    }
-    if (startRafId2 !== null) {
-      window.cancelAnimationFrame(startRafId2);
-      startRafId2 = null;
-    }
-    if (presentWrapEl) {
-      presentWrapEl.removeEventListener('animationend', handleIdleAnimationEnd);
-    }
-  }
-
   function cleanupOverlay() {
     if (cleaned) return;
     cleaned = true;
-    clearPendingStarts();
-    if (lidTimerId !== null) {
-      window.clearTimeout(lidTimerId);
-      lidTimerId = null;
-    }
-    if (revealTimerId !== null) {
-      window.clearTimeout(revealTimerId);
-      revealTimerId = null;
+    if (startRafId !== null) {
+      window.cancelAnimationFrame(startRafId);
+      startRafId = null;
     }
     if (fadeTimerId !== null) {
       window.clearTimeout(fadeTimerId);
@@ -651,22 +622,12 @@ export function playGiftRevealAnimation({
       removeTimerId = null;
     }
     overlay.remove();
-    if (!document.querySelector('.gift-reveal-overlay')) {
-      document.body.classList.remove('is-gift-revealing');
-    }
     onFinish?.();
   }
 
   function triggerLidPop() {
     if (lidPopped || revealed) return;
     lidPopped = true;
-    if (lidTimerId !== null) {
-      window.clearTimeout(lidTimerId);
-      lidTimerId = null;
-    }
-    if (presentWrapEl) {
-      presentWrapEl.removeEventListener('animationend', handleIdleAnimationEnd);
-    }
     overlay.classList.add('is-opening');
     onLidPop?.(scene);
     if (presentWrapEl) {
@@ -677,7 +638,10 @@ export function playGiftRevealAnimation({
   function triggerReveal() {
     if (revealed) return;
     revealed = true;
-    clearPendingStarts();
+    if (startRafId !== null) {
+      window.cancelAnimationFrame(startRafId);
+      startRafId = null;
+    }
     if (lidTimerId !== null) {
       window.clearTimeout(lidTimerId);
       lidTimerId = null;
@@ -709,21 +673,13 @@ export function playGiftRevealAnimation({
     { once: true }
   );
 
-  // Doble rAF: permite que el navegador pinte y promueva las capas SVG en GPU
-  // antes de disparar el frame 0, evitando saltos iniciales al arrancar la escena.
+  // Espera al siguiente frame de composición GPU para arrancar sin tirones iniciales
   startRafId = window.requestAnimationFrame(() => {
     startRafId = null;
     if (revealed || cleaned) return;
-    startRafId2 = window.requestAnimationFrame(() => {
-      startRafId2 = null;
-      if (revealed || cleaned) return;
-      if (presentWrapEl) {
-        presentWrapEl.addEventListener('animationend', handleIdleAnimationEnd);
-      }
-      overlay.classList.add('is-running');
-      lidTimerId = window.setTimeout(triggerLidPop, popLidDelayMs + 32);
-      revealTimerId = window.setTimeout(triggerReveal, revealDelayMs);
-    });
+    overlay.classList.add('is-running');
+    lidTimerId = window.setTimeout(triggerLidPop, popLidDelayMs);
+    revealTimerId = window.setTimeout(triggerReveal, revealDelayMs);
   });
 
   return {

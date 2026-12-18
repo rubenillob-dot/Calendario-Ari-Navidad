@@ -505,7 +505,6 @@ function boot() {
             });
           }
 
-          snowAtmosphere.pause();
           const revealHandle = playGiftRevealAnimation({
             day,
             theme: dayObj?.theme || 'gold',
@@ -518,13 +517,10 @@ function boot() {
             },
             onFinish: () => {
               activeGiftReveal = null;
-              snowAtmosphere.resume();
             }
           });
           if (!revealHandle.skipped) {
             activeGiftReveal = revealHandle;
-          } else {
-            snowAtmosphere.resume();
           }
         } else {
           openAndNotify();
@@ -707,60 +703,6 @@ function boot() {
             lastFocusedBeforeModal = actionEl;
           }
           store.selectDay(day, { autoOpen: false });
-        }
-        break;
-      }
-
-      case 'mod-preview-reveal': {
-        if (activeGiftReveal) break;
-        const fxModeNow = getEffectiveFxMode();
-        if (fxModeNow === 'off') {
-          showToast('Activa los efectos visuales (Suaves o Completos) para ver las animaciones.', {
-            variant: 'warning'
-          });
-          break;
-        }
-
-        const requestedAnim = actionEl.getAttribute('data-anim');
-        const forceAnimationId =
-          requestedAnim && requestedAnim !== 'random' ? requestedAnim : undefined;
-        const stateNow = store.getState();
-        const statsNow = store.getStats();
-        const isSoftFx = fxModeNow === 'soft';
-
-        if (stateNow.soundEnabled) {
-          unlockAudioContext();
-          playGiftSuspenseSound({
-            enabled: true,
-            durationSec: isSoftFx ? 0.85 : 1.55
-          });
-        }
-
-        snowAtmosphere.pause();
-        const revealHandle = playGiftRevealAnimation({
-          day: statsNow.effectiveCurrentDay || 1,
-          theme: 'gold',
-          forceAnimationId,
-          onLidPop: () => {
-            playLidPopSound({ enabled: store.getState().soundEnabled });
-          },
-          onReveal: (scene) => {
-            activeGiftReveal = null;
-            playRandomChristmasSound({ enabled: store.getState().soundEnabled });
-            if (scene?.label) {
-              showToast(`Animación: ${scene.label}`, { variant: 'info', duration: 2200 });
-            }
-          },
-          onFinish: () => {
-            activeGiftReveal = null;
-            snowAtmosphere.resume();
-          }
-        });
-
-        if (!revealHandle.skipped) {
-          activeGiftReveal = revealHandle;
-        } else {
-          snowAtmosphere.resume();
         }
         break;
       }

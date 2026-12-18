@@ -113,29 +113,28 @@
   position: absolute;
   inset: -8% -6% auto -6%;
   height: 76%;
-  opacity: 0.36;
+  opacity: 0.34;
   background:
     radial-gradient(
-      44% 38% at 16% 24%,
+      40% 34% at 16% 24%,
       rgba(255, 214, 102, 0.14) 0%,
-      rgba(255, 214, 102, 0.04) 48%,
-      transparent 78%
-    ),
-    radial-gradient(
-      48% 42% at 84% 20%,
-      rgba(107, 209, 255, 0.16) 0%,
-      rgba(123, 58, 237, 0.08) 46%,
+      rgba(255, 214, 102, 0.03) 48%,
       transparent 76%
     ),
     radial-gradient(
-      56% 34% at 52% 14%,
+      44% 38% at 84% 20%,
+      rgba(107, 209, 255, 0.16) 0%,
+      rgba(123, 58, 237, 0.09) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      52% 30% at 52% 14%,
       rgba(62, 232, 156, 0.09) 0%,
-      rgba(107, 209, 255, 0.05) 44%,
-      transparent 78%
+      rgba(107, 209, 255, 0.06) 42%,
+      transparent 75%
     );
+  filter: blur(22px);
   transform-origin: center top;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
   animation: aurora-drift 18s var(--ease-smooth) infinite alternate;
 }
 
@@ -223,7 +222,7 @@
   width: 9px;
   height: 13px;
   border-radius: 50% 50% 55% 55% / 38% 38% 62% 62%;
-  transform: translate3d(-50%, 0, 0);
+  transform: translateX(-50%);
   background: radial-gradient(
     circle at 38% 34%,
     #ffffff 0%,
@@ -233,7 +232,6 @@
   box-shadow:
     0 0 10px 2px var(--bulb-glow, rgba(255, 214, 102, 0.7)),
     0 0 24px 5px var(--bulb-halo, rgba(255, 214, 102, 0.34));
-  will-change: transform, opacity;
   animation: fairy-twinkle 3.8s var(--ease-smooth) infinite alternate;
   animation-delay: var(--bd, 0s);
 }
@@ -337,24 +335,17 @@
 
 @keyframes fairy-twinkle {
   0% {
-    opacity: 0.62;
-    transform: translate3d(-50%, 0, 0) scale(0.95);
+    opacity: 0.66;
+    filter: brightness(0.9);
   }
   50% {
     opacity: 1;
-    transform: translate3d(-50%, 0, 0) scale(1.06);
+    filter: brightness(1.16);
   }
   100% {
-    opacity: 0.78;
-    transform: translate3d(-50%, 0, 0) scale(0.99);
+    opacity: 0.8;
+    filter: brightness(0.98);
   }
-}
-
-/* Pausar animaciones atmosféricas mientras se reproduce una escena de apertura de regalo */
-body.is-gift-revealing .winter-atmosphere *,
-body.is-gift-revealing .winter-atmosphere *::before,
-body.is-gift-revealing .winter-atmosphere *::after {
-  animation-play-state: paused !important;
 }
 
 /* ==========================================================================
