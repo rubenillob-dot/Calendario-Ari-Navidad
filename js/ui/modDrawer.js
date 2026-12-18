@@ -5,6 +5,7 @@
 
 import { CALENDAR_DAYS } from '../../data/calendarData.js';
 import { renderUiIcon } from '../../data/illustrations.js';
+import { GIFT_REVEAL_SCENES } from '../../data/revealScenes.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -270,6 +271,42 @@ export function renderModDrawer(
             </p>
             <div class="mod-day-grid" role="group" aria-label="Gestionar cualquier día del calendario del 1 al 24">
               ${dayButtonsHtml}
+            </div>
+          </section>
+
+          <section class="mod-section" aria-label="Probar animaciones de apertura de regalo">
+            <div class="mod-section-head">
+              <span class="mod-section-title">Animaciones de regalo</span>
+              <span class="mod-badge mod-badge--gold">${GIFT_REVEAL_SCENES.length} estilos</span>
+            </div>
+            <p class="mod-grid-hint">
+              Pulsa cualquier personaje para previsualizar su animación sin cambiar el estado de las casillas.
+            </p>
+            <button
+              type="button"
+              class="mod-btn mod-btn--primary"
+              data-action="mod-preview-reveal"
+              data-anim="random"
+            >
+              ${renderUiIcon('sparkles')}
+              <span>Probar animación aleatoria</span>
+            </button>
+            <div class="mod-anim-grid" role="group" aria-label="Elegir animación de apertura de regalo">
+              ${GIFT_REVEAL_SCENES.map(
+                (scene) => `
+                  <button
+                    type="button"
+                    class="mod-anim-btn"
+                    data-action="mod-preview-reveal"
+                    data-anim="${escapeHtml(scene.id)}"
+                    style="--anim-accent: ${escapeHtml(scene.accent)};"
+                    title="${escapeHtml(scene.caption)}"
+                  >
+                    <span class="mod-anim-dot" aria-hidden="true"></span>
+                    <span>${escapeHtml(scene.label)}</span>
+                  </button>
+                `
+              ).join('')}
             </div>
           </section>
 

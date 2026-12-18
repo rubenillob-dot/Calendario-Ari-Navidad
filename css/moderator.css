@@ -524,6 +524,63 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   4B. Selector rápido de animaciones de apertura de regalo
+   ========================================================================== */
+
+.mod-anim-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mod-anim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--surface-border);
+  background: rgba(10, 16, 43, 0.56);
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.2;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth);
+}
+
+.mod-anim-btn span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mod-anim-btn:hover {
+  background: rgba(215, 226, 248, 0.16);
+  border-color: var(--anim-accent, var(--gold-border));
+  color: var(--text-light);
+  transform: translate3d(0, -1px, 0);
+}
+
+.mod-anim-btn:active {
+  transform: scale(0.98);
+}
+
+.mod-anim-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--anim-accent, var(--gold-bright));
+  box-shadow: 0 0 8px var(--anim-accent, var(--gold-bright));
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
    5. Acciones Sandbox y Zona de Estado Real (confirmación en 2 pasos)
    ========================================================================== */
 
@@ -784,13 +841,16 @@ html[data-fx="off"] .mod-switch-track,
 html[data-fx="off"] .mod-switch-track::after,
 html[data-fx="off"] .mod-slider::-webkit-slider-thumb,
 html[data-fx="off"] .mod-day-btn,
+html[data-fx="off"] .mod-anim-btn,
 html[data-fx="off"] .mod-btn {
   animation: none !important;
   transition: none !important;
 }
 
 html[data-fx="off"] .mod-day-btn:hover,
+html[data-fx="off"] .mod-anim-btn:hover,
 html[data-fx="off"] .mod-btn:active,
+html[data-fx="off"] .mod-anim-btn:active,
 html[data-fx="off"] .mod-slider::-webkit-slider-thumb:hover {
   transform: none !important;
 }
@@ -804,13 +864,16 @@ html[data-fx="off"] .mod-slider::-webkit-slider-thumb:hover {
   .mod-switch-track::after,
   .mod-slider::-webkit-slider-thumb,
   .mod-day-btn,
+  .mod-anim-btn,
   .mod-btn {
     animation: none !important;
     transition: none !important;
   }
 
   .mod-day-btn:hover,
+  .mod-anim-btn:hover,
   .mod-btn:active,
+  .mod-anim-btn:active,
   .mod-slider::-webkit-slider-thumb:hover {
     transform: none !important;
   }

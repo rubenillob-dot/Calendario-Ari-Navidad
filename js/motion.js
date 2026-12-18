@@ -504,9 +504,11 @@ export function pickRandomGiftRevealAnimation(forceAnimationId) {
 }
 
 /**
- * Reproduce una escena animada navideña aleatoria (muñeco de nieve, trineo de Papá Noel,
- * Grinch travieso, duende mágico, Rodolfo el reno o estrella fugaz) abriendo el regalo
- * antes de mostrar el premio.
+ * Reproduce una escena animada navideña aleatoria entre las 12 disponibles
+ * (muñeco de nieve, trineo de Papá Noel, Grinch travieso, duende mágico,
+ * Rodolfo el reno, estrella fugaz, galleta de jengibre, pingüino deslizándose,
+ * oso polar, cascanueces real, búho nival o cristal de aurora boreal)
+ * abriendo el regalo antes de mostrar el premio.
  * Respeta html[data-fx="full|soft|off"] y prefers-reduced-motion.
  *
  * @param {{
