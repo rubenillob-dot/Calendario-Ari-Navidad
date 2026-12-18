@@ -734,17 +734,17 @@ html[data-fx="off"] .wood-control-btn:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wood-twitch-cta,
-  .wood-control-btn,
-  .tab-btn,
-  .footer-link,
-  .footer-mod-btn {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .wood-twitch-cta,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .wood-control-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .tab-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .footer-link,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .footer-mod-btn {
     transition: none !important;
   }
 
-  .wood-twitch-cta:hover,
-  .wood-twitch-cta:active,
-  .wood-control-btn:hover {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .wood-twitch-cta:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .wood-twitch-cta:active,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .wood-control-btn:hover {
     transform: none !important;
   }
 }

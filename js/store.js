@@ -7,7 +7,7 @@ import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendar
 
 export const STORAGE_KEYS = Object.freeze({
   OPENED_DAYS: 'imarixu_adviento_opened_v16',
-  FX_MODE: 'imarixu_adviento_fx_v2',
+  FX_MODE: 'imarixu_adviento_fx_v3',
   SOUND_ENABLED: 'imarixu_adviento_sound_v1'
 });
 
@@ -112,23 +112,6 @@ function safeWriteStorage(storage, key, value) {
 }
 
 /**
- * Detecta la preferencia del sistema para movimiento reducido.
- * @param {boolean} [override]
- * @returns {boolean}
- */
-function prefersReducedMotion(override) {
-  if (typeof override === 'boolean') return override;
-  try {
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-  } catch {
-    return false;
-  }
-  return false;
-}
-
-/**
  * Carga los días reales abiertos desde localStorage.
  * Si no existe clave guardada, arranca con DEFAULT_OPENED_DAYS ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] = 17/24 abiertos).
  * Si existe explícitamente '[]', respeta el array vacío.
@@ -152,17 +135,17 @@ function loadInitialOpenedDays(storage) {
 }
 
 /**
- * Carga el modo de efectos visuales desde localStorage o según prefers-reduced-motion.
+ * Carga el modo de efectos visuales desde localStorage.
+ * Por defecto siempre arranca en modo completo ('full').
  * @param {Storage | null} storage
- * @param {boolean} [reducedMotionOverride]
  * @returns {'full' | 'soft' | 'off'}
  */
-function loadInitialFxMode(storage, reducedMotionOverride) {
+function loadInitialFxMode(storage) {
   const raw = safeReadStorage(storage, STORAGE_KEYS.FX_MODE);
   if (raw && VALID_FX_MODES.includes(raw)) {
     return /** @type {'full' | 'soft' | 'off'} */ (raw);
   }
-  return prefersReducedMotion(reducedMotionOverride) ? 'soft' : 'full';
+  return 'full';
 }
 
 /**
@@ -185,7 +168,7 @@ export function createStore(options = {}) {
   const storage = resolveStorage(options.storage);
   const realCurrentDay = computeRealCurrentDay(options.now);
   const initialOpened = loadInitialOpenedDays(storage);
-  const initialFxMode = loadInitialFxMode(storage, options.reducedMotion);
+  const initialFxMode = loadInitialFxMode(storage);
   const initialSoundEnabled = loadInitialSoundEnabled(storage);
 
   const state = {

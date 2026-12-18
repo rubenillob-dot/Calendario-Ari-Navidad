@@ -693,16 +693,16 @@ html[data-fx="off"] .btn-modal-twitch:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .modal-close-btn,
-  .btn-modal-toggle,
-  .btn-modal-twitch,
-  .modal-mod-nav {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-close-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-modal-toggle,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-modal-twitch,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-mod-nav {
     transition: none !important;
   }
 
-  .modal-close-btn:hover,
-  .btn-modal-toggle:hover,
-  .btn-modal-twitch:hover {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-close-btn:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-modal-toggle:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-modal-twitch:hover {
     transform: none !important;
   }
 }

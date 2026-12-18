@@ -392,14 +392,14 @@ html[data-fx="off"] .village-glow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sky-backdrop::after,
-  .sky-aurora,
-  .sky-aurora::after,
-  .fairy-bulbs .bulb {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .sky-backdrop::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .sky-aurora,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .sky-aurora::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .fairy-bulbs .bulb {
     animation: none !important;
   }
 
-  .fairy-bulbs .bulb {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .fairy-bulbs .bulb {
     opacity: 0.86;
   }
 }

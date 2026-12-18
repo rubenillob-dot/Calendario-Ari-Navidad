@@ -250,12 +250,12 @@ html[data-fx="off"] .creator-code-copy-btn:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .creator-code-copy-btn {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .creator-code-copy-btn {
     transition: none !important;
   }
 
-  .creator-code-copy-btn:hover,
-  .creator-code-copy-btn:active {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .creator-code-copy-btn:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .creator-code-copy-btn:active {
     transform: none !important;
   }
 }
@@ -500,12 +500,12 @@ html[data-fx="off"] .twitch-follow-cta:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .twitch-follow-cta {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .twitch-follow-cta {
     transition: none !important;
   }
 
-  .twitch-follow-cta:hover,
-  .twitch-follow-cta:active {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .twitch-follow-cta:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .twitch-follow-cta:active {
     transform: none !important;
   }
 }
@@ -2270,27 +2270,27 @@ html[data-fx="off"] .btn-twitch-primary:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-bow,
-  .progress-fill,
-  .mod-banner-btn,
-  .filter-pill,
-  .summary-day-item,
-  .ticket-slot-btn,
-  .spotlight-card,
-  .btn-twitch-primary {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .card-bow,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .progress-fill,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-banner-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .filter-pill,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .summary-day-item,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .ticket-slot-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .spotlight-card,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-twitch-primary {
     transition: none !important;
   }
 
-  .advent-card-slot:hover .card-bow {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card-slot:hover .card-bow {
     transform: translate3d(-50%, 0, 0) !important;
   }
 
-  .mod-banner-btn:hover,
-  .filter-pill:hover,
-  .summary-day-item:hover,
-  .ticket-slot-btn:hover,
-  .spotlight-card:hover,
-  .btn-twitch-primary:hover {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-banner-btn:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .filter-pill:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .summary-day-item:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .ticket-slot-btn:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .spotlight-card:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-twitch-primary:hover {
     transform: none !important;
   }
 }

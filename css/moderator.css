@@ -796,22 +796,22 @@ html[data-fx="off"] .mod-slider::-webkit-slider-thumb:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mod-panel,
-  .mod-pill-trigger,
-  .mod-pill-exit,
-  .mod-close-btn,
-  .mod-switch-track,
-  .mod-switch-track::after,
-  .mod-slider::-webkit-slider-thumb,
-  .mod-day-btn,
-  .mod-btn {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-panel,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-pill-trigger,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-pill-exit,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-close-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-switch-track,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-switch-track::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-slider::-webkit-slider-thumb,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-day-btn,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-btn {
     animation: none !important;
     transition: none !important;
   }
 
-  .mod-day-btn:hover,
-  .mod-btn:active,
-  .mod-slider::-webkit-slider-thumb:hover {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-day-btn:hover,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-btn:active,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .mod-slider::-webkit-slider-thumb:hover {
     transform: none !important;
   }
 }

@@ -69,14 +69,11 @@ export function prefersReducedMotion() {
 }
 
 /**
- * Devuelve el modo de efectos efectivo ('full' | 'soft' | 'off').
- * Siempre devuelve 'off' cuando prefersReducedMotion() es true.
+ * Devuelve el modo de efectos efectivo ('full' | 'soft' | 'off')
+ * según el selector html[data-fx], usando 'full' por defecto.
  * @returns {'full' | 'soft' | 'off'}
  */
 export function getEffectiveFxMode() {
-  if (prefersReducedMotion()) {
-    return 'off';
-  }
   if (typeof document === 'undefined' || !document.documentElement) {
     return 'full';
   }

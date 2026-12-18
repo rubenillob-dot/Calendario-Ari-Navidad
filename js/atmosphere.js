@@ -100,13 +100,8 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
   }
 
   const sprites = createParticleSprites();
-  const motionQuery =
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)')
-      : null;
 
   let currentMode = normalizeMode(mode);
-  let prefersReducedMotion = Boolean(motionQuery && motionQuery.matches);
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -281,7 +276,7 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
       rafId = null;
       return;
     }
-    if (document.hidden || currentMode === 'off' || prefersReducedMotion) {
+    if (document.hidden || currentMode === 'off') {
       rafId = null;
       return;
     }
@@ -305,12 +300,6 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
       return;
     }
 
-    if (prefersReducedMotion) {
-      // Fallback estático sereno respetando prefers-reduced-motion
-      drawFrame(0);
-      return;
-    }
-
     if (!isRunning || document.hidden) {
       return;
     }
@@ -327,7 +316,7 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
     resizeTimer = window.setTimeout(() => {
       resizeTimer = null;
       resizeCanvas();
-      if (currentMode !== 'off' && (prefersReducedMotion || !isRunning)) {
+      if (currentMode !== 'off' && !isRunning) {
         drawFrame(elapsed);
       }
     }, RESIZE_DEBOUNCE_MS);
@@ -342,25 +331,10 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
     }
   }
 
-  function handleMotionPreferenceChange(event) {
-    prefersReducedMotion = Boolean(event.matches);
-    if (isRunning) {
-      renderOrAnimate();
-    }
-  }
-
   // Inicialización y listeners
   resizeCanvas();
   window.addEventListener('resize', handleResize, { passive: true });
   document.addEventListener('visibilitychange', handleVisibilityChange);
-
-  if (motionQuery) {
-    if (typeof motionQuery.addEventListener === 'function') {
-      motionQuery.addEventListener('change', handleMotionPreferenceChange);
-    } else if (typeof motionQuery.addListener === 'function') {
-      motionQuery.addListener(handleMotionPreferenceChange);
-    }
-  }
 
   return {
     start() {
@@ -386,8 +360,6 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
       }
       if (isRunning) {
         renderOrAnimate();
-      } else if (prefersReducedMotion) {
-        drawFrame(elapsed);
       }
     },
 
@@ -406,13 +378,6 @@ export function createSnowAtmosphere(canvas, { mode = 'full' } = {}) {
       }
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (motionQuery) {
-        if (typeof motionQuery.removeEventListener === 'function') {
-          motionQuery.removeEventListener('change', handleMotionPreferenceChange);
-        } else if (typeof motionQuery.removeListener === 'function') {
-          motionQuery.removeListener(handleMotionPreferenceChange);
-        }
-      }
       particles = [];
       clearCanvas();
     },

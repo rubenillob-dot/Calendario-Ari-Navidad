@@ -233,7 +233,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-fx="full"]):not([data-fx="soft"]) {
     scroll-behavior: auto;
   }
 }

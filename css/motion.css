@@ -1545,59 +1545,59 @@ html[data-fx="off"] .burst-particle {
   animation: none !important;
 }
 
-/* Preferencia del sistema: prefers-reduced-motion: reduce */
+/* Preferencia del sistema: prefers-reduced-motion: reduce (solo si FX no está en full/soft) */
 @media (prefers-reduced-motion: reduce) {
-  .advent-card.is-entering,
-  .golden-pass-card.is-entering,
-  .advent-card.theme-gold::after,
-  .golden-pass-card::after,
-  .advent-card.theme-finale::after,
-  .sparkle-dot,
-  .today-pulse,
-  .advent-card.is-today .today-badge,
-  .advent-card.is-just-opened .opened-stamp,
-  .modal-stamp.is-fresh-stamp,
-  .tab-panel.is-entering,
-  .modal-backdrop.is-open,
-  .modal-backdrop.is-closing,
-  .modal-dialog.is-open,
-  .modal-dialog.is-closing,
-  .modal-dialog.is-open .modal-artwork,
-  .modal-artwork.is-entering,
-  .btn-copy.is-copied,
-  .toast-item,
-  .toast-item.is-leaving {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.is-entering,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card.is-entering,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.theme-gold::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.theme-finale::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .sparkle-dot,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .today-pulse,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.is-today .today-badge,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.is-just-opened .opened-stamp,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-stamp.is-fresh-stamp,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .tab-panel.is-entering,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-backdrop.is-open,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-backdrop.is-closing,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-dialog.is-open,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-dialog.is-closing,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-dialog.is-open .modal-artwork,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .modal-artwork.is-entering,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-copy.is-copied,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .toast-item,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .toast-item.is-leaving {
     animation: none !important;
   }
 
-  .advent-card,
-  .golden-pass-card,
-  .advent-card .card-artwork,
-  .golden-pass-card .card-artwork,
-  .btn-copy,
-  .tab-indicator[data-ready="true"] {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card .card-artwork,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card .card-artwork,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .btn-copy,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .tab-indicator[data-ready="true"] {
     transition-duration: 0.01ms !important;
   }
 
-  .advent-card:hover:not(:disabled),
-  .golden-pass-card:hover:not(:disabled),
-  .advent-card:active:not(:disabled),
-  .golden-pass-card:active:not(:disabled),
-  .advent-card:hover:not(:disabled) .card-artwork,
-  .golden-pass-card:hover:not(:disabled) .card-artwork {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card:hover:not(:disabled),
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card:hover:not(:disabled),
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card:active:not(:disabled),
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card:active:not(:disabled),
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card:hover:not(:disabled) .card-artwork,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card:hover:not(:disabled) .card-artwork {
     transform: none !important;
   }
 
-  .advent-card::before,
-  .golden-pass-card::before,
-  .advent-card.theme-gold::after,
-  .golden-pass-card::after,
-  .advent-card.theme-finale::after {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card::before,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card::before,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.theme-gold::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .golden-pass-card::after,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .advent-card.theme-finale::after {
     opacity: 0 !important;
   }
 
-  .burst-layer,
-  .burst-particle {
+  html:not([data-fx="full"]):not([data-fx="soft"]) .burst-layer,
+  html:not([data-fx="full"]):not([data-fx="soft"]) .burst-particle {
     display: none !important;
     animation: none !important;
   }
