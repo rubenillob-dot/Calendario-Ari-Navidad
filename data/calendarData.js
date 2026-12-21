@@ -25,7 +25,7 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
 
 export const CATEGORIES = {
   setup: {
@@ -488,7 +488,7 @@ export const CALENDAR_DAYS = [
     category: 'special',
     theme: 'frost',
     icon: 'emoteDance',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Premio Fortnite',
     ticketEntries: 0,
@@ -511,7 +511,7 @@ export const CALENDAR_DAYS = [
     category: 'setup',
     theme: 'setup',
     icon: 'redGoldGift',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Setup Navideño',
     ticketEntries: 0,
