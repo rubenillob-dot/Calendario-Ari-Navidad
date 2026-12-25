@@ -6,7 +6,7 @@
 import { CALENDAR_DAYS, DEFAULT_OPENED_DAYS, CATEGORIES } from '../data/calendarData.js';
 
 export const STORAGE_KEYS = Object.freeze({
-  OPENED_DAYS: 'imarixu_adviento_opened_v18',
+  OPENED_DAYS: 'imarixu_adviento_opened_v19',
   FX_MODE: 'imarixu_adviento_fx_v3',
   SOUND_ENABLED: 'imarixu_adviento_sound_v1'
 });
@@ -113,7 +113,7 @@ function safeWriteStorage(storage, key, value) {
 
 /**
  * Carga los días reales abiertos desde localStorage.
- * Si no existe clave guardada, arranca con DEFAULT_OPENED_DAYS ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] = 21/24 abiertos).
+ * Si no existe clave guardada, arranca con DEFAULT_OPENED_DAYS ([1..24] = 24/24 abiertos).
  * Si existe explícitamente '[]', respeta el array vacío.
  * @param {Storage | null} storage
  * @returns {number[]}

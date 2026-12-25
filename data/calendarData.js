@@ -25,7 +25,9 @@ export const TWITCH_PARTICIPATION_INFO = {
   ctaLabel: 'Seguir a ImArixu en Twitch'
 };
 
-export const DEFAULT_OPENED_DAYS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+export const DEFAULT_OPENED_DAYS = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24
+];
 
 export const CATEGORIES = {
   setup: {
@@ -534,7 +536,7 @@ export const CALENDAR_DAYS = [
     category: 'gold',
     theme: 'gold',
     icon: 'goldenTicket',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Ticket 3 de 3',
     ticketEntries: 1,
@@ -557,7 +559,7 @@ export const CALENDAR_DAYS = [
     category: 'special',
     theme: 'frost',
     icon: 'emoteDance',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: null,
     badge: 'Víspera · Fortnite',
     ticketEntries: 0,
@@ -580,7 +582,7 @@ export const CALENDAR_DAYS = [
     category: 'special',
     theme: 'finale',
     icon: 'horusXGlasses',
-    defaultOpened: false,
+    defaultOpened: true,
     valueTag: 'HORUS X',
     badge: 'GRAN PREMIO FINAL',
     ticketEntries: 0,
